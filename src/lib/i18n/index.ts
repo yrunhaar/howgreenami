@@ -10,6 +10,7 @@
  * `LanguageProvider` so the active locale flows through React context.
  */
 
+import { tokenizeLocaleTable } from "@family/i18n/country-phrases";
 import type { Dictionary } from "./dictionary";
 import {
   DEFAULT_LOCALE,
@@ -37,7 +38,7 @@ const RAW_DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = {
   it,
 };
 
-const DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = withDataYears(RAW_DICTIONARIES);
+const DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = tokenizeLocaleTable(withDataYears(RAW_DICTIONARIES));
 
 export function getDictionary(locale: string | LocaleCode): Dictionary {
   if (isLocaleCode(locale)) return DICTIONARIES[locale];

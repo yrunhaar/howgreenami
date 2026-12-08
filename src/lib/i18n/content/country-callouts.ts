@@ -1,4 +1,5 @@
 /** Country-page callout templates (copy deck #6–8) in all eight locales. Placeholders are filled from data. */
+import { tokenizeLocaleTable } from "@family/i18n/country-phrases";
 import type { LocaleCode } from "@family/i18n/locales";
 
 export interface CountryCalloutCopy {
@@ -10,7 +11,7 @@ export interface CountryCalloutCopy {
   readonly imports: string;
 }
 
-export const COUNTRY_CALLOUTS: Readonly<Record<LocaleCode, CountryCalloutCopy>> = {
+const RAW_COUNTRY_CALLOUTS: Readonly<Record<LocaleCode, CountryCalloutCopy>> = {
   en: {
     grid: "Electricity in {country}: {grid} g CO₂/kWh. In {other}: {otherGrid} g. Boil the same kettle in {dirtier} and it emits about {ratio}× as much.",
     since: "{country} emitted {base} t of CO₂ per person in {baseYear} and {latest} t in {year}.",
@@ -52,3 +53,5 @@ export const COUNTRY_CALLOUTS: Readonly<Record<LocaleCode, CountryCalloutCopy>> 
     imports: "{country} emette {terr} t di CO₂ a persona sul proprio territorio ({terrYear}), ma {cons} t contando le importazioni ({consYear}).",
   },
 };
+
+export const COUNTRY_CALLOUTS: Readonly<Record<LocaleCode, CountryCalloutCopy>> = tokenizeLocaleTable(RAW_COUNTRY_CALLOUTS);

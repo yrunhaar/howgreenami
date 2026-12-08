@@ -2,7 +2,7 @@
 
 import { SITE_COPY } from "@/lib/i18n/site-copy";
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { COUNTRIES, GLOBAL_ANCHORS, type CountryCode } from "@/data/carbon-data";
 import provenance from "@/generated/provenance.json";
 import CarbonCalculator from "./CarbonCalculator";

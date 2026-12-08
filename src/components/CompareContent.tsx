@@ -1,5 +1,6 @@
 "use client";
 
+import { fillTemplate } from "@family/i18n/country-phrases";
 import { localizedCountryName } from "@/site/countries";
 import DatasetBadges from "./DatasetBadges";
 import { useMemo, useState } from "react";
@@ -45,7 +46,7 @@ export default function CompareContent() {
             key={code}
             type="button"
             onClick={() => removeCountry(code)}
-            aria-label={t.compare.removeAria.replace("{country}", nm(code))}
+            aria-label={fillTemplate(t.compare.removeAria, { country: nm(code) })}
             className="inline-flex items-center gap-1 rounded-full border border-hairline px-3 py-1 text-sm hover:border-accent"
           >
             <span>{COUNTRIES[code].flag}</span>
