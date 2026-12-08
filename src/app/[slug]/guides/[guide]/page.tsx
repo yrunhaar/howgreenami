@@ -27,5 +27,5 @@ export default async function LocaleGuidePage({ params }: Props) {
   if (!isLocaleCode(slug) || slug === "en") notFound();
   const g = guides(slug).find((x) => x.slug === guide);
   if (!g) notFound();
-  return <GuideArticle guide={g} related={relatedGuides(guides(slug), g)} chrome={guideChrome(slug)} locale={slug} />;
+  return <GuideArticle guide={g} related={relatedGuides(guides(slug), g)} chrome={guideChrome(slug)} locale={slug} available={new Set(guides(slug).map((x) => x.slug))} />;
 }

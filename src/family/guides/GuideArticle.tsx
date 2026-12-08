@@ -45,8 +45,16 @@ const components = {
 };
 
 /** `[[n]]` -> `<Cite n={n} />` before MDX compilation. */
-export const withCiteComponents = (body: string, locale: LocaleCode = "en") =>
-  body.replace(CITE_RE, (_m, n: string) => `<Cite n={${n}} />`).replace(/\]\((\/[^)\s]*)\)/g, (_m, p: string) => `](${localePath(locale, p)})`);
+/**
+ * `[[n]]` -> `<Cite n={n} />`, and internal links get the locale prefix. A link to a guide
+ * that has no translation in this locale falls back to the English page.
+ */
+export const withCiteComponents = (body: string, locale: LocaleCode = "en", available?: ReadonlySet<string>) =>
+  body.replace(CITE_RE, (_m, n: string) => `<Cite n={${n}} />`).replace(/\]\((\/[^)\s]*)\)/g, (_m, p: string) => {
+    const slug = /^\/guides\/([^/#?]+)/.exec(p)?.[1];
+    const target = slug && available && !available.has(slug) ? "en" : locale;
+    return `](${localePath(target, p)})`;
+  });
 
 export function guideJsonLd(guide: Guide, chrome: GuideChrome, locale: LocaleCode = "en") {
   const url = `${chrome.siteUrl}${localePath(locale, `/guides/${guide.slug}`)}`;
@@ -65,7 +73,7 @@ export function guideJsonLd(guide: Guide, chrome: GuideChrome, locale: LocaleCod
   ];
 }
 
-export function GuideArticle({ guide, related, chrome, locale = "en" }: { guide: Guide; related: readonly Guide[]; chrome: GuideChrome; locale?: LocaleCode }) {
+export function GuideArticle({ guide, related, chrome, locale = "en", available }: { guide: Guide; related: readonly Guide[]; chrome: GuideChrome; locale?: LocaleCode; available?: ReadonlySet<string> }) {
   const l = chrome.labels;
   const lp = (path: string) => localePath(locale, path);
   return (
@@ -98,7 +106,7 @@ export function GuideArticle({ guide, related, chrome, locale = "en" }: { guide:
               <p className="text-xs uppercase tracking-widest text-[color:var(--accent)] mb-1">{l.inShort}</p>
               <p className="text-text-primary leading-relaxed">{guide.inShort}</p>
             </div>
-            <MDXRemote source={withCiteComponents(guide.body, locale)} components={components} />
+            <MDXRemote source={withCiteComponents(guide.body, locale, available)} components={components} />
             <section id="faq" className="mt-14 scroll-mt-24">
               <h2 className="font-[family-name:var(--font-heading)] text-2xl mb-4">{l.faq}</h2>
               {guide.faq.map((f) => (
