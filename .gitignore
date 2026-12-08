@@ -49,3 +49,7 @@ AGENTS.md
 .cursor/
 .aider*
 copilot-*
+
+# generated data models
+/src/generated
+data/.refresh-result.json
