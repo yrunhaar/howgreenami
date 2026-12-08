@@ -18,6 +18,7 @@ import type { ContentSection } from "@/site.config";
 import { JsonLd } from "@family/ui/JsonLd";
 import { catalogBlock } from "@/lib/jsonld-site";
 import MethodologyDataSection from "@/components/MethodologyDataSection";
+import AboutV2 from "@/lib/about";
 
 const CONTENT: Readonly<Record<ContentSection, ComponentType>> = {
   compare: CompareContent,
@@ -46,7 +47,7 @@ export default function SectionPage({ section, locale }: Readonly<{ section: Con
         ]}
       />
       {section === "methodology" && <JsonLd blocks={[catalogBlock(locale, "/methodology", seo.sections.methodology[0], seo.sections.methodology[1])]} />}
-      <Content />
+      {section === "about" ? <AboutV2 locale={locale} /> : <Content />}
       {section === "methodology" && <MethodologyDataSection locale={locale} />}
     </>
   );

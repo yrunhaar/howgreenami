@@ -1,0 +1,22 @@
+import type { AboutCopy } from "./types";
+
+export const ABOUT_EN: AboutCopy = {
+  title: "About howgreenami.org",
+  description: "howgreenami.org is a free, open educational tool that estimates a personal carbon footprint and puts it in context: your country, the world and a 1.5 °C-compatible level.",
+  inShort: "howgreenami.org is a free, open educational tool that estimates a personal carbon footprint and puts it in context: your country, the world and a 1.5 °C-compatible level.",
+  publisherDefault: "an independent, non-commercial project",
+  citeHeading: "How to cite",
+  quoteLabel: "Source",
+  cite: "{publisher} ({year}). howgreenami.org: personal carbon footprint calculator. Data from Global Carbon Project, Ember and DESNZ. {url} (accessed on the date you read it).",
+  sections: [
+    { id: "mission", heading: "Our mission", paragraphs: ["Climate change is caused overwhelmingly by greenhouse-gas emissions, and our everyday lives are part of that story: how we travel, what we eat, how we heat our homes. But individual numbers only mean something next to the systems around them. Our mission is to help people understand both: the size of their own footprint, which parts of it are large or small, and how much depends on electricity grids, transport and housing that no single person controls. We want people to leave better informed, not ashamed."] },
+    { id: "what-we-believe", heading: "What we believe", paragraphs: ["We believe the evidence on climate change is clear and that everyone deserves honest numbers about it. We believe responsibility grows with emissions: the highest-emitting households, often the wealthiest, contribute a far larger share than the rest. These views shape the questions we ask. They never change a number."] },
+    { id: "who", heading: "Who is behind it", paragraphs: ["howgreenami.org is published by {publisher}. It is part of a small family of open tools with howpoorami.org (income and wealth) and howaffordable.org (housing). The code is open source under the MIT licence and the text is licensed CC BY 4.0."] },
+    { id: "how-it-works", heading: "How it works, and what it is not", paragraphs: ["You answer short questions about diet, transport, home energy and consumption. We multiply your answers by published emission factors and add them up. This is an estimate good enough to compare lifestyles and see what matters most. It is not a life-cycle assessment of your household, and it does not account for every product you buy. The Methodology page lists every factor and assumption."] },
+    { id: "editorial-standards", heading: "Editorial standards", bullets: ["Every factor and country figure has a source, a year and a link.", "We label what is counted: CO₂ only, or CO₂-equivalent including other gases and land use.", "We distinguish emissions produced in a country (territorial) from those embodied in what it consumes.", "The 1.5 °C reference level is an illustrative equal-share figure derived from IPCC AR6 pathways, and we say so wherever it appears.", "We do not sell or recommend carbon offsets."] },
+    { id: "sources", heading: "Sources and update cadence", bullets: ["Global Carbon Project via Our World in Data: national CO₂ per person, territorial and consumption-based (annual).", "Ember via Our World in Data: carbon intensity of electricity by country (annual).", "UK Department for Energy Security and Net Zero: greenhouse-gas conversion factors (annual).", "Poore and Nemecek (2018) via Our World in Data: food and diet emissions.", "EDGAR (European Commission JRC) via World Bank: cross-check of national totals."], paragraphs: ["An automated pipeline checks each source, validates changes and logs them in the public changelog."] },
+    { id: "corrections", heading: "Corrections", paragraphs: ["If you find an error, open an issue on GitHub ({repo}/issues). Corrections are logged in the changelog with a date and the pages affected. We do not silently edit numbers."] },
+    { id: "independence", heading: "Independence and money", paragraphs: ["No advertising, no sponsored content, no offset partnerships. The site is supported by voluntary donations through Ko-fi. Outbound links carry no affiliate or referral parameters."] },
+    { id: "privacy", heading: "Privacy", paragraphs: ["Your answers are processed in your browser and never sent to a server. The site uses no analytics and sets no tracking cookies."] },
+  ],
+};

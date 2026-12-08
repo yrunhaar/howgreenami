@@ -32,6 +32,7 @@ export default function Footer() {
         { href: p("/compare"), label: t.nav.compare },
         { href: p("/map"), label: t.nav.map },
         { href: p("/report"), label: t.nav.report },
+        ...(locale === "en" ? [{ href: p("/insights"), label: "Insights" }] : []),
       ],
     },
     {

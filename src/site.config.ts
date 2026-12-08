@@ -48,3 +48,7 @@ export function createSiteRouter(source: PublishedCountrySource = currentDataset
 }
 
 export const router = createSiteRouter();
+
+/** Publisher text shown on About and in citations. The single place to change it; no placeholder may ship. */
+export const publisher = "an independent, non-commercial project";
+export const REPO_URL = "https://github.com/yrunhaar/howgreenami";

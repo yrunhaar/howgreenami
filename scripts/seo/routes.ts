@@ -14,6 +14,10 @@ import { CATALOG } from "@/lib/catalog";
 import { countryMetadata, sectionMetadata } from "@/lib/page-meta";
 import { loadGuides } from "@family/guides/loader";
 import { GUIDES_HUB } from "@/lib/guides-hub";
+import { loadInsights, insightReviewed } from "@family/insights/loader";
+import { LANDING_DEFS } from "@/lib/landings/defs";
+import { resolveLanding } from "@/lib/landings";
+import { INSIGHTS_HUB } from "@/lib/insights";
 
 const guidesHub = GUIDES_HUB.en;
 import { lastmodOf } from "@family/seo/sitemap";
@@ -86,6 +90,28 @@ if (all.length > 0) {
       title: g.title, description: g.description, datasets: [], facts: 0, words: 0, links: g.related.length,
     });
   }
+}
+
+const insightPosts = loadInsights(process.cwd());
+if (insightPosts.length > 0) {
+  entries.push({
+    key: "insights", kind: "insights-hub", path: "/insights", locales: ["en"], indexable: true,
+    lastmod: insightPosts.map(insightReviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "home", title: "Insights", description: INSIGHTS_HUB.description,
+    datasets: [], facts: 0, words: 0, links: insightPosts.length,
+  });
+  for (const p of insightPosts) {
+    entries.push({
+      key: `insights-${p.slug}`, kind: "insight", path: `/insights/${p.slug}`, locales: ["en"], indexable: true, lastmod: insightReviewed(p), og: "home",
+      title: p.title, description: p.description, datasets: [], facts: 3, words: p.body.split(/\s+/).length, links: p.links.length,
+    });
+  }
+}
+for (const def of LANDING_DEFS) {
+  const l = resolveLanding(def.slug, "en");
+  entries.push({
+    key: def.slug, kind: "landing", path: `/${def.slug}`, locales: LOCALE_CODES, indexable: true, lastmod: def.updated, og: "home",
+    title: l.title, description: l.description, datasets: CORE_DATASETS, facts: 3, words: l.words, links: l.related.length,
+  });
 }
 
 writeFileSync(join(process.cwd(), "src/generated/routes.json"), JSON.stringify(entries));

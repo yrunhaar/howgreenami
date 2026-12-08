@@ -23,21 +23,24 @@ import { formatTons } from "@/lib/format";
 import { interpolate } from "@/lib/i18n";
 import { decodeShareState } from "@/lib/share-state";
 import CarbonResult from "./CarbonResult";
+import { PRESETS, type PresetKey } from "@/lib/landings/presets";
 
 interface Props {
   readonly initialCountry: CountryCode;
+  /** Intent-landing scenario: opens on the relevant step with the scenario applied. */
+  readonly preset?: PresetKey;
 }
 
 const STEP_KEYS = ["diet", "transport", "home", "stuff"] as const;
 type StepKey = (typeof STEP_KEYS)[number];
 
-export default function CarbonCalculator({ initialCountry }: Props) {
+export default function CarbonCalculator({ initialCountry, preset = "default" }: Props) {
   const t = useDictionary();
   const { locale } = useLanguage();
   const [countryCode, setCountryCode] = useState<CountryCode>(initialCountry);
   const country: CountryData = COUNTRIES[countryCode];
-  const [inputs, setInputs] = useState<FootprintInputs>(() => defaultInputs(country));
-  const [stepIndex, setStepIndex] = useState<number>(0);
+  const [inputs, setInputs] = useState<FootprintInputs>(() => PRESETS[preset].apply(defaultInputs(country)));
+  const [stepIndex, setStepIndex] = useState<number>(PRESETS[preset].step);
   const [showResult, setShowResult] = useState<boolean>(false);
 
   // A shared link (?c=..&d=..) restores the calculator and opens its result.
