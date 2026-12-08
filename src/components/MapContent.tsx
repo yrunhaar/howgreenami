@@ -9,6 +9,7 @@ import {
 } from "@/data/carbon-data";
 import WorldMap from "@family/ui/WorldMap";
 import { localePath } from "@family/i18n/urls";
+import { countrySlug } from "@/site/countries";
 
 type Metric = "perCapita" | "grid" | "total";
 
@@ -113,7 +114,7 @@ export default function MapContent() {
             }}
             unit={cfg.unit}
             formatValue={cfg.format}
-            hrefForCountry={(code) => localePath(locale, `/${code.toLowerCase()}`)}
+            hrefForCountry={(code) => localePath(locale, `/${countrySlug(code)}`)}
             noDataLabel={t.map.noDataLabel}
             belowLabel={t.map.legendLow}
             aboveLabel={t.map.legendHigh}

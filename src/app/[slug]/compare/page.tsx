@@ -1,15 +1,25 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import CompareContent from "@/components/CompareContent";
-import { isLocaleCode, NON_DEFAULT_LOCALES } from "@/lib/i18n";
+import { sectionMetadata } from "@/lib/page-meta";
+import { router } from "@/site.config";
+import SectionPage from "@/site/section-pages";
+import { isLocaleCode } from "@family/i18n/locales";
 
-export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((slug) => ({ slug }));
+interface PageProps {
+  readonly params: Promise<{ slug: string }>;
 }
+
+export const generateStaticParams = () => router.localeParams();
 
 export const dynamicParams = false;
 
-export default async function LocaleCompare({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return isLocaleCode(slug) ? sectionMetadata(slug, "compare") : {};
+}
+
+export default async function Page({ params }: PageProps) {
   const { slug } = await params;
   if (!isLocaleCode(slug)) notFound();
-  return <CompareContent />;
+  return <SectionPage section="compare" locale={slug} />;
 }

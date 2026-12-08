@@ -1,27 +1,25 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ReportContent from "@/components/ReportContent";
-import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-import { isLocaleCode, NON_DEFAULT_LOCALES } from "@/lib/i18n";
-import { localePath } from "@family/i18n/urls";
+import { sectionMetadata } from "@/lib/page-meta";
+import { router } from "@/site.config";
+import SectionPage from "@/site/section-pages";
+import { isLocaleCode } from "@family/i18n/locales";
 
-export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((slug) => ({ slug }));
+interface PageProps {
+  readonly params: Promise<{ slug: string }>;
 }
+
+export const generateStaticParams = () => router.localeParams();
 
 export const dynamicParams = false;
 
-export default async function LocaleReport({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  return isLocaleCode(slug) ? sectionMetadata(slug, "report") : {};
+}
+
+export default async function Page({ params }: PageProps) {
   const { slug } = await params;
   if (!isLocaleCode(slug)) notFound();
-  return (
-    <>
-      <BreadcrumbJsonLd
-        crumbs={[
-          { name: "Home", path: localePath(slug, "/") },
-          { name: "Report", path: localePath(slug, "/report") },
-        ]}
-      />
-      <ReportContent />
-    </>
-  );
+  return <SectionPage section="report" locale={slug} />;
 }
