@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "./LanguageProvider";
+import { ACTIVITY_COMMON } from "@/lib/i18n/content/activity-common";
 import { METHODOLOGY } from "@/lib/i18n/content/methodology";
 
 export default function MethodologyContent() {
@@ -42,7 +43,7 @@ export default function MethodologyContent() {
 
         <section className="mb-10">
           <h2 className="font-display text-2xl font-semibold mb-4">
-            Sources
+            {ACTIVITY_COMMON[locale].sources}
           </h2>
           <ul className="list-none text-fg/80 leading-relaxed space-y-3 ml-2">
             {c.sources.map((s) => (
