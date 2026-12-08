@@ -70,15 +70,17 @@ for (const slug of router.config.countrySlugs) {
 }
 
 const all = loadGuides();
+const localesWith = (slug?: string): typeof LOCALE_CODES[number][] =>
+  LOCALE_CODES.filter((l) => l === "en" || loadGuides(process.cwd(), undefined, l).some((g) => slug === undefined || g.slug === slug));
 if (all.length > 0) {
   entries.push({
-    key: "guides", kind: "guides-hub", path: "/guides", locales: ["en"], indexable: true,
+    key: "guides", kind: "guides-hub", path: "/guides", locales: localesWith(), indexable: true,
     lastmod: all.map((g) => g.reviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "own", title: guidesHub.title, description: guidesHub.description,
     datasets: [], facts: 0, words: 0, links: 0,
   });
   for (const g of all) {
     entries.push({
-      key: `guides-${g.slug}`, kind: "guide", path: `/guides/${g.slug}`, locales: ["en"], indexable: true, lastmod: g.reviewed, og: "own",
+      key: `guides-${g.slug}`, kind: "guide", path: `/guides/${g.slug}`, locales: localesWith(g.slug), indexable: true, lastmod: g.reviewed, og: "own",
       title: g.title, description: g.description, datasets: [], facts: 0, words: 0, links: g.related.length,
     });
   }

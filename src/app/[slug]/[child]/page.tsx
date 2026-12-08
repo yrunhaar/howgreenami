@@ -8,6 +8,7 @@ import { router } from "@/site.config";
 import { JsonLd } from "@family/ui/JsonLd";
 import { countryBlocks } from "@/lib/jsonld-site";
 import CountryCrossLinks from "@/components/CountryCrossLinks";
+import CountryGuides from "@/components/CountryGuides";
 import { getCountryBySlug } from "@/site/countries";
 import { isLocaleCode } from "@family/i18n/locales";
 
@@ -38,6 +39,7 @@ export default async function LocaleCountryPage({ params }: ChildPageProps) {
   return (
     <>
       <CountryHome country={COUNTRIES[code]} />
+      <CountryGuides locale={slug} />
       <CountryCrossLinks slug={siteCountry.slug} locale={slug} />
       <JsonLd blocks={countryBlocks(slug, siteCountry, code)} />
     </>

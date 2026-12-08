@@ -8,6 +8,7 @@ import { resolveCountryCode } from "@/lib/seo";
 import { JsonLd } from "@family/ui/JsonLd";
 import { countryBlocks, homeBlocks } from "@/lib/jsonld-site";
 import CountryCrossLinks from "@/components/CountryCrossLinks";
+import CountryGuides from "@/components/CountryGuides";
 import { router } from "@/site.config";
 import { getCountryBySlug } from "@/site/countries";
 
@@ -56,6 +57,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
   return (
     <>
       <CountryHome country={COUNTRIES[code]} />
+      <CountryGuides locale={route.locale} />
       <CountryCrossLinks slug={siteCountry.slug} locale={route.locale} />
       <JsonLd blocks={countryBlocks(route.locale, siteCountry, code)} />
     </>
