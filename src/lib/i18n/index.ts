@@ -24,8 +24,9 @@ import { zhCn } from "./translations/zh-cn";
 import { ja } from "./translations/ja";
 import { pt } from "./translations/pt";
 import { it } from "./translations/it";
+import { withDataYears } from "./content/years";
 
-const DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = {
+const RAW_DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = {
   en,
   es,
   de,
@@ -35,6 +36,8 @@ const DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = {
   pt,
   it,
 };
+
+const DICTIONARIES: Readonly<Record<LocaleCode, Dictionary>> = withDataYears(RAW_DICTIONARIES);
 
 export function getDictionary(locale: string | LocaleCode): Dictionary {
   if (isLocaleCode(locale)) return DICTIONARIES[locale];

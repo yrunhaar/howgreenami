@@ -2,6 +2,7 @@
  * Methodology-page long-form content per locale.
  */
 
+import { withDataYears } from "./years";
 import type { LocaleCode } from "@family/i18n/locales";
 
 export interface MethodologyContent {
@@ -33,7 +34,7 @@ const en: MethodologyContent = {
     {
       heading: "2. Driving",
       body: [
-        "Per-km factors from UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Per-km factors from UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}:",
         "Petrol/diesel average: 0.171 kg CO2e/km. Hybrid: 0.121. Plug-in hybrid: 0.084.",
         "For electric cars we apply 0.18 kWh/km consumption and multiply by your country's grid carbon intensity, so the same EV in France emits roughly 6x less than in Poland.",
       ],
@@ -63,8 +64,8 @@ const en: MethodologyContent = {
     {
       heading: "6. Country comparisons",
       body: [
-        "Per-capita country averages are territorial CO2 (production-based) for 2022 from the Global Carbon Project via Our World in Data. Consumption-based (importing the embodied carbon of imports) values would be a few percent higher for net importers like the UK and a few percent lower for big exporters like China.",
-        "Population values are from the World Bank for 2023.",
+        "Per-capita country averages are territorial CO2 (production-based) for {co2Year} from the Global Carbon Project via Our World in Data. Consumption-based (importing the embodied carbon of imports) values would be a few percent higher for net importers like the UK and a few percent lower for big exporters like China.",
+        "Population values are from the World Bank for {popYear}.",
         "Grid carbon intensity is from Ember (via Our World in Data).",
       ],
     },
@@ -88,8 +89,8 @@ const en: MethodologyContent = {
       note: "Source for the OWID country series.",
     },
     {
-      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
-      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}",
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-{desnzYear}",
       note: "Activity emission factors for transport, fuels, heating. Open Government Licence v3.0.",
     },
     {
@@ -110,7 +111,7 @@ const en: MethodologyContent = {
     {
       title: "World Bank — Population",
       url: "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      note: "Country populations, 2023.",
+      note: "Country populations, {popYear}.",
     },
     {
       title: "World Inequality Lab — Climate Inequality Report 2023",
@@ -150,7 +151,7 @@ const es: MethodologyContent = {
     {
       heading: "2. Conducción",
       body: [
-        "Factores por km de los UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Factores por km de los UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}:",
         "Gasolina/diésel media: 0,171 kg CO2e/km. Híbrido: 0,121. Híbrido enchufable: 0,084.",
         "Para coches eléctricos aplicamos un consumo de 0,18 kWh/km y lo multiplicamos por la intensidad de carbono de la red de tu país, de modo que el mismo coche eléctrico en Francia emite cerca de 6 veces menos que en Polonia.",
       ],
@@ -180,8 +181,8 @@ const es: MethodologyContent = {
     {
       heading: "6. Comparaciones por país",
       body: [
-        "Las medias per cápita por país son CO2 territorial (basado en producción) para 2022, del Global Carbon Project vía Our World in Data. Los valores basados en consumo (que añaden el carbono incorporado en las importaciones) serían algunos puntos porcentuales mayores para importadores netos como el Reino Unido, y algunos puntos menores para grandes exportadores como China.",
-        "Los datos de población son del Banco Mundial para 2023.",
+        "Las medias per cápita por país son CO2 territorial (basado en producción) para {co2Year}, del Global Carbon Project vía Our World in Data. Los valores basados en consumo (que añaden el carbono incorporado en las importaciones) serían algunos puntos porcentuales mayores para importadores netos como el Reino Unido, y algunos puntos menores para grandes exportadores como China.",
+        "Los datos de población son del Banco Mundial para {popYear}.",
         "La intensidad de carbono de la red proviene de Ember (via Our World in Data).",
       ],
     },
@@ -205,8 +206,8 @@ const es: MethodologyContent = {
       note: "Fuente de la serie por país de OWID.",
     },
     {
-      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
-      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}",
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-{desnzYear}",
       note: "Factores de emisión por actividad para transporte, combustibles y calefacción. Open Government Licence v3.0.",
     },
     {
@@ -227,7 +228,7 @@ const es: MethodologyContent = {
     {
       title: "Banco Mundial, población",
       url: "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      note: "Poblaciones por país, 2023.",
+      note: "Poblaciones por país, {popYear}.",
     },
     {
       title: "World Inequality Lab, Climate Inequality Report 2023",
@@ -267,7 +268,7 @@ const de: MethodologyContent = {
     {
       heading: "2. Autofahren",
       body: [
-        "Faktoren pro km aus den UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Faktoren pro km aus den UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}:",
         "Benzin/Diesel im Mittel: 0,171 kg CO2e/km. Hybrid: 0,121. Plug-in-Hybrid: 0,084.",
         "Für Elektroautos setzen wir 0,18 kWh/km Verbrauch an und multiplizieren mit der Netz-CO2-Intensität Ihres Landes, sodass dasselbe E-Auto in Frankreich rund 6-mal weniger emittiert als in Polen.",
       ],
@@ -297,8 +298,8 @@ const de: MethodologyContent = {
     {
       heading: "6. Ländervergleiche",
       body: [
-        "Pro-Kopf-Länderdurchschnitte sind territoriale CO2-Emissionen (produktionsbasiert) für 2022 aus dem Global Carbon Project über Our World in Data. Konsumbasierte Werte (mit dem in Importen verkörperten Kohlenstoff) wären für Nettoimporteure wie das Vereinigte Königreich einige Prozent höher und für große Exporteure wie China einige Prozent niedriger.",
-        "Bevölkerungswerte stammen von der Weltbank für 2023.",
+        "Pro-Kopf-Länderdurchschnitte sind territoriale CO2-Emissionen (produktionsbasiert) für {co2Year} aus dem Global Carbon Project über Our World in Data. Konsumbasierte Werte (mit dem in Importen verkörperten Kohlenstoff) wären für Nettoimporteure wie das Vereinigte Königreich einige Prozent höher und für große Exporteure wie China einige Prozent niedriger.",
+        "Bevölkerungswerte stammen von der Weltbank für {popYear}.",
         "Die Netz-CO2-Intensität stammt aus Ember (via Our World in Data).",
       ],
     },
@@ -322,8 +323,8 @@ const de: MethodologyContent = {
       note: "Quelle der OWID-Länderzeitreihe.",
     },
     {
-      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
-      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}",
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-{desnzYear}",
       note: "Aktivitätsemissionsfaktoren für Verkehr, Brennstoffe, Heizung. Open Government Licence v3.0.",
     },
     {
@@ -344,7 +345,7 @@ const de: MethodologyContent = {
     {
       title: "Weltbank, Bevölkerung",
       url: "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      note: "Länderbevölkerungen, 2023.",
+      note: "Länderbevölkerungen, {popYear}.",
     },
     {
       title: "World Inequality Lab, Climate Inequality Report 2023",
@@ -384,7 +385,7 @@ const fr: MethodologyContent = {
     {
       heading: "2. Voiture",
       body: [
-        "Facteurs par km issus des UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024 :",
+        "Facteurs par km issus des UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear} :",
         "Essence/diesel moyen : 0,171 kg CO2e/km. Hybride : 0,121. Hybride rechargeable : 0,084.",
         "Pour les voitures électriques, nous appliquons une consommation de 0,18 kWh/km et multiplions par l'intensité carbone du réseau de votre pays, de sorte que la même voiture électrique en France émet environ 6 fois moins qu'en Pologne.",
       ],
@@ -414,8 +415,8 @@ const fr: MethodologyContent = {
     {
       heading: "6. Comparaisons par pays",
       body: [
-        "Les moyennes par habitant et par pays sont les émissions territoriales de CO2 (basées sur la production) pour 2022, issues du Global Carbon Project via Our World in Data. Les valeurs basées sur la consommation (qui ajoutent le carbone incorporé dans les importations) seraient quelques pour cent plus élevées pour les importateurs nets comme le Royaume-Uni, et quelques pour cent plus faibles pour les grands exportateurs comme la Chine.",
-        "Les valeurs de population proviennent de la Banque mondiale pour 2023.",
+        "Les moyennes par habitant et par pays sont les émissions territoriales de CO2 (basées sur la production) pour {co2Year}, issues du Global Carbon Project via Our World in Data. Les valeurs basées sur la consommation (qui ajoutent le carbone incorporé dans les importations) seraient quelques pour cent plus élevées pour les importateurs nets comme le Royaume-Uni, et quelques pour cent plus faibles pour les grands exportateurs comme la Chine.",
+        "Les valeurs de population proviennent de la Banque mondiale pour {popYear}.",
         "L'intensité carbone du réseau provient d'Ember (via Our World in Data).",
       ],
     },
@@ -439,8 +440,8 @@ const fr: MethodologyContent = {
       note: "Source de la série par pays d'OWID.",
     },
     {
-      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
-      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}",
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-{desnzYear}",
       note: "Facteurs d'émission d'activité pour les transports, combustibles, chauffage. Open Government Licence v3.0.",
     },
     {
@@ -461,7 +462,7 @@ const fr: MethodologyContent = {
     {
       title: "Banque mondiale, population",
       url: "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      note: "Populations par pays, 2023.",
+      note: "Populations par pays, {popYear}.",
     },
     {
       title: "World Inequality Lab, Climate Inequality Report 2023",
@@ -501,7 +502,7 @@ const it: MethodologyContent = {
     {
       heading: "2. Auto",
       body: [
-        "Fattori per km dai UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Fattori per km dai UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}:",
         "Benzina/diesel media: 0,171 kg CO2e/km. Ibrida: 0,121. Ibrida plug-in: 0,084.",
         "Per le auto elettriche applichiamo un consumo di 0,18 kWh/km e moltiplichiamo per l'intensità di carbonio della rete del tuo paese, così la stessa auto elettrica in Francia emette circa 6 volte meno che in Polonia.",
       ],
@@ -531,8 +532,8 @@ const it: MethodologyContent = {
     {
       heading: "6. Confronti tra paesi",
       body: [
-        "Le medie pro capite per paese sono CO2 territoriali (basate sulla produzione) per il 2022, dal Global Carbon Project tramite Our World in Data. I valori basati sui consumi (che aggiungono il carbonio incorporato nelle importazioni) sarebbero qualche punto percentuale più alti per importatori netti come il Regno Unito e qualche punto più bassi per grandi esportatori come la Cina.",
-        "I dati di popolazione sono della Banca Mondiale per il 2023.",
+        "Le medie pro capite per paese sono CO2 territoriali (basate sulla produzione) per il {co2Year}, dal Global Carbon Project tramite Our World in Data. I valori basati sui consumi (che aggiungono il carbonio incorporato nelle importazioni) sarebbero qualche punto percentuale più alti per importatori netti come il Regno Unito e qualche punto più bassi per grandi esportatori come la Cina.",
+        "I dati di popolazione sono della Banca Mondiale per il {popYear}.",
         "L'intensità di carbonio della rete proviene da Ember (via Our World in Data).",
       ],
     },
@@ -556,8 +557,8 @@ const it: MethodologyContent = {
       note: "Fonte della serie per paese di OWID.",
     },
     {
-      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
-      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}",
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-{desnzYear}",
       note: "Fattori di emissione per attività relativi a trasporti, combustibili, riscaldamento. Open Government Licence v3.0.",
     },
     {
@@ -578,7 +579,7 @@ const it: MethodologyContent = {
     {
       title: "Banca Mondiale, popolazione",
       url: "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      note: "Popolazioni per paese, 2023.",
+      note: "Popolazioni per paese, {popYear}.",
     },
     {
       title: "World Inequality Lab, Climate Inequality Report 2023",
@@ -618,7 +619,7 @@ const pt: MethodologyContent = {
     {
       heading: "2. Conduzir",
       body: [
-        "Fatores por km dos UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Fatores por km dos UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}:",
         "Gasolina/gasóleo média: 0,171 kg CO2e/km. Híbrido: 0,121. Híbrido plug-in: 0,084.",
         "Para carros elétricos aplicamos um consumo de 0,18 kWh/km e multiplicamos pela intensidade de carbono da rede do seu país, pelo que o mesmo elétrico em França emite cerca de 6 vezes menos do que na Polónia.",
       ],
@@ -648,8 +649,8 @@ const pt: MethodologyContent = {
     {
       heading: "6. Comparações entre países",
       body: [
-        "As médias per capita por país são CO2 territoriais (com base na produção) para 2022, do Global Carbon Project via Our World in Data. Os valores baseados no consumo (que somam o carbono incorporado nas importações) seriam alguns pontos percentuais maiores para importadores líquidos como o Reino Unido e alguns pontos menores para grandes exportadores como a China.",
-        "Os valores de população são do Banco Mundial para 2023.",
+        "As médias per capita por país são CO2 territoriais (com base na produção) para {co2Year}, do Global Carbon Project via Our World in Data. Os valores baseados no consumo (que somam o carbono incorporado nas importações) seriam alguns pontos percentuais maiores para importadores líquidos como o Reino Unido e alguns pontos menores para grandes exportadores como a China.",
+        "Os valores de população são do Banco Mundial para {popYear}.",
         "A intensidade de carbono da rede provém de Ember (via Our World in Data).",
       ],
     },
@@ -673,8 +674,8 @@ const pt: MethodologyContent = {
       note: "Fonte da série por país do OWID.",
     },
     {
-      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
-      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}",
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-{desnzYear}",
       note: "Fatores de emissão por atividade para transportes, combustíveis e aquecimento. Open Government Licence v3.0.",
     },
     {
@@ -695,7 +696,7 @@ const pt: MethodologyContent = {
     {
       title: "Banco Mundial, população",
       url: "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      note: "Populações por país, 2023.",
+      note: "Populações por país, {popYear}.",
     },
     {
       title: "World Inequality Lab, Climate Inequality Report 2023",
@@ -735,7 +736,7 @@ const ja: MethodologyContent = {
     {
       heading: "2. 自動車",
       body: [
-        "km あたりの係数は UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024 から取得しています。",
+        "km あたりの係数は UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear} から取得しています。",
         "ガソリン/ディーゼル平均: 0.171 kg CO2e/km。ハイブリッド: 0.121。プラグインハイブリッド: 0.084。",
         "電気自動車については 0.18 kWh/km の消費量を用い、あなたの国の電力網の炭素強度を掛け合わせます。そのため同じ電気自動車でも、フランスでの排出量はポーランドの約 6 分の 1 になります。",
       ],
@@ -765,8 +766,8 @@ const ja: MethodologyContent = {
     {
       heading: "6. 国別比較",
       body: [
-        "国別 1 人あたり平均は、領域内 CO2 (生産ベース) で 2022 年のもの、出典は Global Carbon Project (Our World in Data 経由)。消費ベース (輸入品の体化炭素を含める) の値だと、英国のような純輸入国では数 % 高く、中国のような大輸出国では数 % 低くなります。",
-        "人口は世界銀行 2023 年のデータです。",
+        "国別 1 人あたり平均は、領域内 CO2 (生産ベース) で {co2Year} 年のもの、出典は Global Carbon Project (Our World in Data 経由)。消費ベース (輸入品の体化炭素を含める) の値だと、英国のような純輸入国では数 % 高く、中国のような大輸出国では数 % 低くなります。",
+        "人口は世界銀行 {popYear} 年のデータです。",
         "電力網の炭素強度は Ember (via Our World in Data)を用いています。",
       ],
     },
@@ -790,8 +791,8 @@ const ja: MethodologyContent = {
       note: "OWID 国別シリーズの一次ソース。",
     },
     {
-      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
-      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}",
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-{desnzYear}",
       note: "交通、燃料、暖房に関する活動排出係数。Open Government Licence v3.0。",
     },
     {
@@ -812,7 +813,7 @@ const ja: MethodologyContent = {
     {
       title: "World Bank, Population",
       url: "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      note: "国別人口、2023 年。",
+      note: "国別人口、{popYear} 年。",
     },
     {
       title: "World Inequality Lab, Climate Inequality Report 2023",
@@ -852,7 +853,7 @@ const zhCn: MethodologyContent = {
     {
       heading: "2. 开车",
       body: [
-        "每公里系数取自 UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024：",
+        "每公里系数取自 UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}：",
         "汽油/柴油平均：0.171 kg CO2e/km。混合动力：0.121。插电式混合动力：0.084。",
         "对于电动汽车，我们采用 0.18 kWh/km 的耗电量，并乘以你所在国家电网的碳强度，因此同一辆电动车在法国的排放约比波兰少 6 倍。",
       ],
@@ -882,8 +883,8 @@ const zhCn: MethodologyContent = {
     {
       heading: "6. 国家对比",
       body: [
-        "各国人均均值采用 2022 年的领土排放（生产口径）CO2，来源是 Global Carbon Project（经 Our World in Data 提供）。基于消费的数据（把进口品所体现的碳计入）会让英国这样的净进口国高出几个百分点，让中国这样的大出口国低几个百分点。",
-        "人口数据来自 2023 年的世界银行。",
+        "各国人均均值采用 {co2Year} 年的领土排放（生产口径）CO2，来源是 Global Carbon Project（经 Our World in Data 提供）。基于消费的数据（把进口品所体现的碳计入）会让英国这样的净进口国高出几个百分点，让中国这样的大出口国低几个百分点。",
+        "人口数据来自 {popYear} 年的世界银行。",
         "电网碳强度来自 Ember (via Our World in Data) 年。",
       ],
     },
@@ -907,8 +908,8 @@ const zhCn: MethodologyContent = {
       note: "OWID 国别序列的源头。",
     },
     {
-      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
-      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}",
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-{desnzYear}",
       note: "交通、燃料、取暖等活动排放系数。Open Government Licence v3.0。",
     },
     {
@@ -929,7 +930,7 @@ const zhCn: MethodologyContent = {
     {
       title: "世界银行，人口",
       url: "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      note: "各国人口，2023 年。",
+      note: "各国人口，{popYear} 年。",
     },
     {
       title: "World Inequality Lab，Climate Inequality Report 2023",
@@ -954,7 +955,7 @@ const zhCn: MethodologyContent = {
   },
 };
 
-export const METHODOLOGY: Readonly<Record<LocaleCode, MethodologyContent>> = {
+const METHODOLOGY_RAW: Readonly<Record<LocaleCode, MethodologyContent>> = {
   en,
   es,
   de,
@@ -964,3 +965,5 @@ export const METHODOLOGY: Readonly<Record<LocaleCode, MethodologyContent>> = {
   pt,
   it,
 };
+
+export const METHODOLOGY: Readonly<Record<LocaleCode, MethodologyContent>> = withDataYears(METHODOLOGY_RAW);

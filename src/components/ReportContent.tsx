@@ -1,5 +1,6 @@
 "use client";
 
+import DatasetBadges from "./DatasetBadges";
 import { useState } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import {
@@ -136,6 +137,7 @@ export default function ReportContent() {
               : t.report.landingPicker.generateButton}
           </button>
         </div>
+        <DatasetBadges ids={["owid-co2", "ember-grid", "desnz-factors", "diet-scarborough"]} />
       </article>
     </main>
   );

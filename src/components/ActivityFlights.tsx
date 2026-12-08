@@ -1,5 +1,6 @@
 "use client";
 
+import { DATA_YEARS } from "@/lib/i18n/content/years";
 import { FLIGHT_KG_CO2_PER_KM, FLIGHT_TYPICAL_DISTANCE_KM } from "@/data/emission-factors";
 import { GLOBAL_ANCHORS } from "@/data/carbon-data";
 
@@ -142,12 +143,12 @@ export default function ActivityFlights() {
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             <li>
               <a
-                href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024"
+                href={`https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-${DATA_YEARS.desnzYear}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent-periwinkle hover:underline"
               >
-                UK DESNZ GHG Reporting Conversion Factors 2024
+                UK DESNZ GHG Reporting Conversion Factors {DATA_YEARS.desnzYear}
               </a>{" "}
               — per-passenger-km factors
             </li>

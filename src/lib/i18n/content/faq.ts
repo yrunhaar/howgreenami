@@ -2,6 +2,7 @@
  * FAQ-page content per locale.
  */
 
+import { withDataYears } from "./years";
 import type { LocaleCode } from "@family/i18n/locales";
 
 export interface FaqEntry {
@@ -28,7 +29,7 @@ const en: FaqContent = {
     {
       question: "Why does my country average differ from what I see elsewhere?",
       answer: [
-        "We use territorial (production-based) emissions for 2022 from Our World in Data. Some calculators use consumption-based emissions, which add the carbon embedded in imports. Net importers like the UK and Switzerland look bigger under consumption-based; big exporters like China look smaller.",
+        "We use territorial (production-based) emissions for {co2Year} from Our World in Data. Some calculators use consumption-based emissions, which add the carbon embedded in imports. Net importers like the UK and Switzerland look bigger under consumption-based; big exporters like China look smaller.",
         "Production-based numbers are the comparable apples-to-apples baseline used by the IPCC and UNFCCC.",
       ],
     },
@@ -100,7 +101,7 @@ const es: FaqContent = {
     {
       question: "¿Por qué la media de mi país difiere de la que veo en otros sitios?",
       answer: [
-        "Usamos emisiones territoriales (basadas en producción) para 2022 de Our World in Data. Algunas calculadoras usan emisiones basadas en consumo, que añaden el carbono incorporado en las importaciones. Los importadores netos como Reino Unido y Suiza aparecen más altos en consumo; los grandes exportadores como China aparecen más bajos.",
+        "Usamos emisiones territoriales (basadas en producción) para {co2Year} de Our World in Data. Algunas calculadoras usan emisiones basadas en consumo, que añaden el carbono incorporado en las importaciones. Los importadores netos como Reino Unido y Suiza aparecen más altos en consumo; los grandes exportadores como China aparecen más bajos.",
         "Los números basados en producción son la base comparable, manzanas con manzanas, que usan el IPCC y la CMNUCC.",
       ],
     },
@@ -172,7 +173,7 @@ const de: FaqContent = {
     {
       question: "Warum unterscheidet sich der Durchschnitt meines Landes von dem, was ich anderswo sehe?",
       answer: [
-        "Wir verwenden territoriale (produktionsbasierte) Emissionen für 2022 von Our World in Data. Manche Rechner nutzen konsumbasierte Emissionen, die den in Importen eingebetteten Kohlenstoff hinzurechnen. Nettoimporteure wie das Vereinigte Königreich und die Schweiz sehen unter Konsumbasis größer aus; große Exporteure wie China sehen kleiner aus.",
+        "Wir verwenden territoriale (produktionsbasierte) Emissionen für {co2Year} von Our World in Data. Manche Rechner nutzen konsumbasierte Emissionen, die den in Importen eingebetteten Kohlenstoff hinzurechnen. Nettoimporteure wie das Vereinigte Königreich und die Schweiz sehen unter Konsumbasis größer aus; große Exporteure wie China sehen kleiner aus.",
         "Produktionsbasierte Zahlen sind die vergleichbare Apfel-mit-Apfel-Basis, die IPCC und UNFCCC verwenden.",
       ],
     },
@@ -244,7 +245,7 @@ const fr: FaqContent = {
     {
       question: "Pourquoi la moyenne de mon pays diffère de ce que je vois ailleurs ?",
       answer: [
-        "Nous utilisons les émissions territoriales (basées sur la production) pour 2022 d'Our World in Data. Certains calculateurs utilisent des émissions basées sur la consommation, qui ajoutent le carbone incorporé dans les importations. Les importateurs nets comme le Royaume-Uni et la Suisse paraissent plus élevés en base consommation ; les grands exportateurs comme la Chine paraissent plus faibles.",
+        "Nous utilisons les émissions territoriales (basées sur la production) pour {co2Year} d'Our World in Data. Certains calculateurs utilisent des émissions basées sur la consommation, qui ajoutent le carbone incorporé dans les importations. Les importateurs nets comme le Royaume-Uni et la Suisse paraissent plus élevés en base consommation ; les grands exportateurs comme la Chine paraissent plus faibles.",
         "Les chiffres basés sur la production sont la base comparable, à pommes-pour-pommes, utilisée par le GIEC et la CCNUCC.",
       ],
     },
@@ -316,7 +317,7 @@ const it: FaqContent = {
     {
       question: "Perché la media del mio paese è diversa da quella che vedo altrove?",
       answer: [
-        "Usiamo emissioni territoriali (basate sulla produzione) per il 2022 da Our World in Data. Alcuni calcolatori usano emissioni basate sui consumi, che aggiungono il carbonio incorporato nelle importazioni. Gli importatori netti come Regno Unito e Svizzera risultano più alti in base consumi; i grandi esportatori come la Cina risultano più bassi.",
+        "Usiamo emissioni territoriali (basate sulla produzione) per il {co2Year} da Our World in Data. Alcuni calcolatori usano emissioni basate sui consumi, che aggiungono il carbonio incorporato nelle importazioni. Gli importatori netti come Regno Unito e Svizzera risultano più alti in base consumi; i grandi esportatori come la Cina risultano più bassi.",
         "I numeri basati sulla produzione sono la base comparabile, mele con mele, usata da IPCC e UNFCCC.",
       ],
     },
@@ -388,7 +389,7 @@ const pt: FaqContent = {
     {
       question: "Porque é que a média do meu país difere da que vejo noutros lados?",
       answer: [
-        "Usamos emissões territoriais (com base na produção) para 2022, do Our World in Data. Algumas calculadoras usam emissões com base no consumo, que somam o carbono incorporado nas importações. Importadores líquidos como o Reino Unido e a Suíça parecem maiores em base consumo; grandes exportadores como a China parecem menores.",
+        "Usamos emissões territoriais (com base na produção) para {co2Year}, do Our World in Data. Algumas calculadoras usam emissões com base no consumo, que somam o carbono incorporado nas importações. Importadores líquidos como o Reino Unido e a Suíça parecem maiores em base consumo; grandes exportadores como a China parecem menores.",
         "Os números com base na produção são a referência comparável, maçãs com maçãs, usada pelo IPCC e pela UNFCCC.",
       ],
     },
@@ -460,7 +461,7 @@ const ja: FaqContent = {
     {
       question: "国平均が他で見る数値と違うのはなぜですか？",
       answer: [
-        "私たちは Our World in Data の 2022 年の領域内排出量 (生産ベース) を使用しています。一部の計算ツールは消費ベースの排出量を使い、輸入品に体化した炭素を加算します。英国やスイスのような純輸入国は消費ベースだとより大きく、中国のような大輸出国はより小さく見えます。",
+        "私たちは Our World in Data の {co2Year} 年の領域内排出量 (生産ベース) を使用しています。一部の計算ツールは消費ベースの排出量を使い、輸入品に体化した炭素を加算します。英国やスイスのような純輸入国は消費ベースだとより大きく、中国のような大輸出国はより小さく見えます。",
         "生産ベースの数値は IPCC や UNFCCC が用いる、リンゴ同士で比較できるベースラインです。",
       ],
     },
@@ -532,7 +533,7 @@ const zhCn: FaqContent = {
     {
       question: "为什么我国家的平均值和其他地方看到的不一样？",
       answer: [
-        "我们使用 Our World in Data 提供的 2022 年领土排放（生产口径）。一些计算器使用基于消费的排放数据，把进口品中所体现的碳也算进来。英国、瑞士这样的净进口国在消费口径下看起来更高；中国这样的出口大国看起来更低。",
+        "我们使用 Our World in Data 提供的 {co2Year} 年领土排放（生产口径）。一些计算器使用基于消费的排放数据，把进口品中所体现的碳也算进来。英国、瑞士这样的净进口国在消费口径下看起来更高；中国这样的出口大国看起来更低。",
         "生产口径数据是 IPCC 与 UNFCCC 所采用的、可在统一基准上做苹果对苹果比较的基线。",
       ],
     },
@@ -591,7 +592,7 @@ const zhCn: FaqContent = {
   ],
 };
 
-export const FAQ: Readonly<Record<LocaleCode, FaqContent>> = {
+const FAQ_RAW: Readonly<Record<LocaleCode, FaqContent>> = {
   en,
   es,
   de,
@@ -601,3 +602,5 @@ export const FAQ: Readonly<Record<LocaleCode, FaqContent>> = {
   pt,
   it,
 };
+
+export const FAQ: Readonly<Record<LocaleCode, FaqContent>> = withDataYears(FAQ_RAW);

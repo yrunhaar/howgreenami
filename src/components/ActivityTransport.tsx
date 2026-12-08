@@ -1,5 +1,6 @@
 "use client";
 
+import { DATA_YEARS } from "@/lib/i18n/content/years";
 import {
   CAR_KG_CO2_PER_KM,
   TRANSIT_KG_CO2_PER_KM,
@@ -89,8 +90,8 @@ export default function ActivityTransport() {
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">Sources</h2>
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             <li>
-              <a href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024" target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
-                UK DESNZ GHG Reporting Conversion Factors 2024
+              <a href={`https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-${DATA_YEARS.desnzYear}`} target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
+                UK DESNZ GHG Reporting Conversion Factors {DATA_YEARS.desnzYear}
               </a>
             </li>
             <li>

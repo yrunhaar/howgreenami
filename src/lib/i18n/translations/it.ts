@@ -374,7 +374,7 @@ export const it: Dictionary = {
       "L'azione personale è parte del quadro, non tutto il quadro. La leva più grande è collettiva: come si costruisce la rete, come si pianificano le città, come si tassa l'inquinamento. Votare e la banca dove tieni i risparmi plasmano il sistema in cui vivi.",
     pdfMethodologyTitle: "Metodologia",
     pdfMethodologyBody:
-      "Dieta da Scarborough et al. 2023 (Nature Food). Trasporti e riscaldamento dai Greenhouse Gas Reporting Conversion Factors 2024 di DESNZ (Regno Unito). Emissioni nazionali pro capite da Our World in Data / Global Carbon Project. Intensità della rete elettrica da Ember (via Our World in Data). Il calcolo viene eseguito interamente nel browser; nulla viene inviato a un server.",
+      "Dieta da Scarborough et al. 2023 (Nature Food). Trasporti e riscaldamento dai Greenhouse Gas Reporting Conversion Factors {desnzYear} di DESNZ (Regno Unito). Emissioni nazionali pro capite da Our World in Data / Global Carbon Project. Intensità della rete elettrica da Ember (via Our World in Data). Il calcolo viene eseguito interamente nel browser; nulla viene inviato a un server.",
     pdfTipTitle: "Ti è piaciuto questo rapporto?",
     pdfTipBody:
       "È gratis e senza pubblicità. Se ti è utile, una piccola mancia su Ko-fi mi permette di continuare a costruire strumenti educativi aperti.",

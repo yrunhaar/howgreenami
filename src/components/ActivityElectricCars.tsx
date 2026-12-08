@@ -1,5 +1,7 @@
 "use client";
 
+import { DATA_YEARS } from "@/lib/i18n/content/years";
+import DatasetBadges from "./DatasetBadges";
 import {
   CAR_KG_CO2_PER_KM,
   EV_KWH_PER_KM,
@@ -187,7 +189,7 @@ export default function ActivityElectricCars() {
             </li>
             <li>
               <a
-                href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024"
+                href={`https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-${DATA_YEARS.desnzYear}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent-periwinkle hover:underline"
@@ -198,6 +200,7 @@ export default function ActivityElectricCars() {
             </li>
           </ul>
         </section>
+        <DatasetBadges ids={["ember-grid", "desnz-factors"]} />
       </article>
     </main>
   );

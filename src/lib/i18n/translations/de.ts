@@ -374,7 +374,7 @@ export const de: Dictionary = {
       "Persönliches Handeln ist Teil des Bildes, nicht das ganze Bild. Der größere Hebel ist kollektiv: wie das Netz aufgebaut wird, wie Städte geplant werden, wie Verschmutzung besteuert wird. Wahlen und die Bank, bei der Sie sind, prägen das System, in dem Sie leben.",
     pdfMethodologyTitle: "Methodik",
     pdfMethodologyBody:
-      "Ernährung nach Scarborough et al. 2023 (Nature Food). Verkehr und Heizen nach den Greenhouse Gas Reporting Conversion Factors 2024 von UK DESNZ. Pro-Kopf-Emissionen der Länder von Our World in Data / Global Carbon Project. Stromnetz-Intensität nach Ember (via Our World in Data). Die Berechnung läuft vollständig im Browser; nichts wird an einen Server gesendet.",
+      "Ernährung nach Scarborough et al. 2023 (Nature Food). Verkehr und Heizen nach den Greenhouse Gas Reporting Conversion Factors {desnzYear} von UK DESNZ. Pro-Kopf-Emissionen der Länder von Our World in Data / Global Carbon Project. Stromnetz-Intensität nach Ember (via Our World in Data). Die Berechnung läuft vollständig im Browser; nichts wird an einen Server gesendet.",
     pdfTipTitle: "Hat Ihnen dieser Bericht gefallen?",
     pdfTipBody:
       "Er ist kostenlos und werbefrei. Wenn er nützlich war, lässt mich ein kleiner Ko-fi-Beitrag weiter offene Bildungswerkzeuge bauen.",

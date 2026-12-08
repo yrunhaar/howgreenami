@@ -1,5 +1,7 @@
 "use client";
 
+import { DATA_YEARS } from "@/lib/i18n/content/years";
+import DatasetBadges from "./DatasetBadges";
 import { HEATING_KG_CO2_PER_KWH } from "@/data/emission-factors";
 import { COUNTRIES, type CountryCode } from "@/data/carbon-data";
 
@@ -11,8 +13,8 @@ export default function ActivityHeating() {
   const fuelRows = [
     { name: "Heat pump (electric, mild climate, COP 3)", factor: 0.061, note: "kg CO2 per kWh of heat delivered, on a typical EU grid" },
     { name: "District heating (EU average)", factor: HEATING_KG_CO2_PER_KWH.district, note: "varies widely by country" },
-    { name: "Natural gas boiler", factor: HEATING_KG_CO2_PER_KWH.gas, note: "DESNZ 2024" },
-    { name: "Oil boiler", factor: HEATING_KG_CO2_PER_KWH.oil, note: "DESNZ 2024" },
+    { name: "Natural gas boiler", factor: HEATING_KG_CO2_PER_KWH.gas, note: `DESNZ ${DATA_YEARS.desnzYear}` },
+    { name: "Oil boiler", factor: HEATING_KG_CO2_PER_KWH.oil, note: `DESNZ ${DATA_YEARS.desnzYear}` },
     { name: "Wood / biomass", factor: HEATING_KG_CO2_PER_KWH.wood, note: "short-cycle, treated as non-fossil" },
   ] as const;
 
@@ -128,8 +130,8 @@ export default function ActivityHeating() {
           </h2>
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             <li>
-              <a href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024" target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
-                UK DESNZ GHG Reporting Conversion Factors 2024
+              <a href={`https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-${DATA_YEARS.desnzYear}`} target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
+                UK DESNZ GHG Reporting Conversion Factors {DATA_YEARS.desnzYear}
               </a>
             </li>
             <li>
@@ -139,6 +141,7 @@ export default function ActivityHeating() {
             </li>
           </ul>
         </section>
+        <DatasetBadges ids={["ember-grid", "desnz-factors"]} />
       </article>
     </main>
   );

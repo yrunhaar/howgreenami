@@ -374,7 +374,7 @@ export const es: Dictionary = {
       "La acción individual es parte del cuadro, no todo el cuadro. La palanca más grande es colectiva: cómo se construye la red, cómo se planifican las ciudades, cómo se grava la contaminación. Votar y dónde tienes el banco moldean el sistema en el que vives.",
     pdfMethodologyTitle: "Metodología",
     pdfMethodologyBody:
-      "Dieta de Scarborough et al. 2023 (Nature Food). Transporte y calefacción de los Greenhouse Gas Reporting Conversion Factors 2024 de DESNZ (Reino Unido). Emisiones nacionales per cápita de Our World in Data / Global Carbon Project. Intensidad de la red eléctrica de Ember (via Our World in Data). El cálculo se realiza íntegramente en el navegador; no se envía nada a ningún servidor.",
+      "Dieta de Scarborough et al. 2023 (Nature Food). Transporte y calefacción de los Greenhouse Gas Reporting Conversion Factors {desnzYear} de DESNZ (Reino Unido). Emisiones nacionales per cápita de Our World in Data / Global Carbon Project. Intensidad de la red eléctrica de Ember (via Our World in Data). El cálculo se realiza íntegramente en el navegador; no se envía nada a ningún servidor.",
     pdfTipTitle: "¿Te ha sido útil este informe?",
     pdfTipBody:
       "Es gratis y sin publicidad. Si te resulta útil, una pequeña aportación en Ko-fi me permite seguir construyendo herramientas educativas abiertas.",

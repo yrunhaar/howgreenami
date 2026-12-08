@@ -374,7 +374,7 @@ export const ja: Dictionary = {
       "個人の行動は全体像の一部であり、すべてではありません。より大きなレバーは集合的なもの。系統の構築、都市の区画、汚染への課税。投票やどの銀行を使うかが、あなたの暮らすシステムを形づくります。",
     pdfMethodologyTitle: "方法論",
     pdfMethodologyBody:
-      "食事は Scarborough et al. 2023 (Nature Food)。交通と暖房は英国 DESNZ の Greenhouse Gas Reporting Conversion Factors 2024。国別一人あたり排出量は Our World in Data / Global Carbon Project。電力系統強度は Ember (via Our World in Data)。計算はすべてブラウザ内で実行され、サーバーには何も送信されません。",
+      "食事は Scarborough et al. 2023 (Nature Food)。交通と暖房は英国 DESNZ の Greenhouse Gas Reporting Conversion Factors {desnzYear}。国別一人あたり排出量は Our World in Data / Global Carbon Project。電力系統強度は Ember (via Our World in Data)。計算はすべてブラウザ内で実行され、サーバーには何も送信されません。",
     pdfTipTitle: "このレポートは役に立ちましたか？",
     pdfTipBody:
       "無料、広告なしで提供しています。お役に立ったなら、Ko-fi でのささやかな支援が、オープンな教育ツールの開発を続ける助けになります。",

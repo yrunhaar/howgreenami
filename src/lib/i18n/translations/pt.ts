@@ -374,7 +374,7 @@ export const pt: Dictionary = {
       "A ação individual é parte do quadro, não o quadro todo. A maior alavanca é coletiva: como se constrói a rede, como se planeiam as cidades, como se taxa a poluição. Votar e o banco onde tem conta moldam o sistema em que vive.",
     pdfMethodologyTitle: "Metodologia",
     pdfMethodologyBody:
-      "Dieta a partir de Scarborough et al. 2023 (Nature Food). Transportes e aquecimento a partir dos Greenhouse Gas Reporting Conversion Factors 2024 da DESNZ (Reino Unido). Emissões nacionais per capita da Our World in Data / Global Carbon Project. Intensidade da rede elétrica da Ember (via Our World in Data). O cálculo corre inteiramente no browser; nada é enviado para um servidor.",
+      "Dieta a partir de Scarborough et al. 2023 (Nature Food). Transportes e aquecimento a partir dos Greenhouse Gas Reporting Conversion Factors {desnzYear} da DESNZ (Reino Unido). Emissões nacionais per capita da Our World in Data / Global Carbon Project. Intensidade da rede elétrica da Ember (via Our World in Data). O cálculo corre inteiramente no browser; nada é enviado para um servidor.",
     pdfTipTitle: "Gostou deste relatório?",
     pdfTipBody:
       "É gratuito e sem publicidade. Se for útil, uma pequena contribuição no Ko-fi permite-me continuar a construir ferramentas educativas abertas.",

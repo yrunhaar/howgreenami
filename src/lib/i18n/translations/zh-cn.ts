@@ -374,7 +374,7 @@ export const zhCn: Dictionary = {
       "个人行动是图景的一部分，并非全部。更大的杠杆是集体性的：电网如何建设、城市如何规划、污染如何征税。投票和你把钱存在哪家银行，塑造着你所生活的系统。",
     pdfMethodologyTitle: "方法论",
     pdfMethodologyBody:
-      "饮食数据来自 Scarborough et al. 2023 (Nature Food)。交通和取暖来自英国 DESNZ 的 Greenhouse Gas Reporting Conversion Factors 2024。各国人均排放来自 Our World in Data / Global Carbon Project。电网碳强度来自 Ember (via Our World in Data)。计算完全在浏览器内运行，不向任何服务器发送数据。",
+      "饮食数据来自 Scarborough et al. 2023 (Nature Food)。交通和取暖来自英国 DESNZ 的 Greenhouse Gas Reporting Conversion Factors {desnzYear}。各国人均排放来自 Our World in Data / Global Carbon Project。电网碳强度来自 Ember (via Our World in Data)。计算完全在浏览器内运行，不向任何服务器发送数据。",
     pdfTipTitle: "喜欢这份报告吗？",
     pdfTipBody:
       "它免费、无广告。如果你觉得有用，在 Ko-fi 上的小额支持能让我继续构建开放的教育工具。",

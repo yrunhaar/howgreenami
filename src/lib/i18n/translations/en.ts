@@ -375,7 +375,7 @@ export const en: Dictionary = {
       "Personal action is part of the picture, not the whole picture. The bigger lever is collective: how the grid is built, how cities are zoned, how pollution is taxed. Voting and where you bank shape the system you live in.",
     pdfMethodologyTitle: "Methodology",
     pdfMethodologyBody:
-      "Diet from Scarborough et al. 2023 (Nature Food). Transport and heating from UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024. Per-capita country emissions from Our World in Data / Global Carbon Project. Electricity grid intensity from Ember (via Our World in Data). Computation runs entirely client-side; nothing is sent to a server.",
+      "Diet from Scarborough et al. 2023 (Nature Food). Transport and heating from UK DESNZ Greenhouse Gas Reporting Conversion Factors {desnzYear}. Per-capita country emissions from Our World in Data / Global Carbon Project. Electricity grid intensity from Ember (via Our World in Data). Computation runs entirely client-side; nothing is sent to a server.",
     pdfTipTitle: "Like this report?",
     pdfTipBody:
       "It's free and ad-free. If it's useful, a small Ko-fi tip lets me keep building open educational tools.",

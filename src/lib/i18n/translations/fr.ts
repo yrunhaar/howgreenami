@@ -374,7 +374,7 @@ export const fr: Dictionary = {
       "L'action individuelle fait partie du tableau, pas tout le tableau. Le levier le plus grand est collectif : comment le réseau est construit, comment les villes sont aménagées, comment la pollution est taxée. Voter et la banque où vous êtes façonnent le système dans lequel vous vivez.",
     pdfMethodologyTitle: "Méthodologie",
     pdfMethodologyBody:
-      "Alimentation d'après Scarborough et al. 2023 (Nature Food). Transport et chauffage d'après les Greenhouse Gas Reporting Conversion Factors 2024 de DESNZ (Royaume-Uni). Émissions nationales par habitant d'après Our World in Data / Global Carbon Project. Intensité du réseau électrique d'après Ember (via Our World in Data). Le calcul s'exécute entièrement dans le navigateur ; rien n'est envoyé à un serveur.",
+      "Alimentation d'après Scarborough et al. 2023 (Nature Food). Transport et chauffage d'après les Greenhouse Gas Reporting Conversion Factors {desnzYear} de DESNZ (Royaume-Uni). Émissions nationales par habitant d'après Our World in Data / Global Carbon Project. Intensité du réseau électrique d'après Ember (via Our World in Data). Le calcul s'exécute entièrement dans le navigateur ; rien n'est envoyé à un serveur.",
     pdfTipTitle: "Vous avez aimé ce rapport ?",
     pdfTipBody:
       "Il est gratuit et sans publicité. S'il est utile, un petit pourboire sur Ko-fi me permet de continuer à construire des outils pédagogiques ouverts.",

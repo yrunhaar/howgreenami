@@ -1,5 +1,6 @@
 "use client";
 
+import DatasetBadges from "./DatasetBadges";
 import { useMemo, useState } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { COUNTRIES, COUNTRY_CODES, type CountryCode } from "@/data/carbon-data";
@@ -102,9 +103,7 @@ export default function CompareContent() {
         </table>
       </div>
 
-      <p className="mt-6 text-xs text-text-muted">
-        Data: Our World in Data / Global Carbon Project and Ember (via Our World in Data).
-      </p>
+      <DatasetBadges ids={["owid-co2", "ember-grid"]} />
       </article>
     </main>
   );

@@ -8,7 +8,7 @@
  * (multiple of the world average).
  */
 import type { LocaleCode } from "@family/i18n/locales";
-import type { Section } from "@/site.config";
+import type { ContentSection } from "@/site.config";
 
 export type SectionMeta = readonly [title: string, description: string];
 
@@ -19,7 +19,7 @@ export interface SeoStrings {
   /** Grammar-free title for countries without curated in/of phrases. */
   readonly countryTitleNeutral: string;
   readonly countryDescription: string;
-  readonly sections: Readonly<Record<Section, SectionMeta>>;
+  readonly sections: Readonly<Record<ContentSection, SectionMeta>>;
 }
 
 export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {

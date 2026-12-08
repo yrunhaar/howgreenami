@@ -7,11 +7,11 @@
   "checked_at": "2026-12-08",
   "latest_year": 2023,
   "vintage": "e2023",
-  "sha256": "3d5dc06b1ca3e8d1b496ce492b66d0803edf50b436bf6944d764f0fe42e977b9",
-  "snapshot_sha256": "8a1ced8887c38153c4ecc74a8fedc66a73f3ddcb912242e04bb6314d2145bdb9",
+  "sha256": "ac8190e7c9157b18152593e76cb60c8a7e44bde4a226b0f1140a64dc1f25b40b",
+  "snapshot_sha256": "eadf2612b5458d95435a58d7719430f6cf5d0f53feda06dacdf219bf2852b199",
   "rows": 6,
   "countries": 1,
   "schema_v": 1,
-  "fetcher_v": 1,
+  "fetcher_v": 2,
   "updated_at": "2026-12-08"
 }

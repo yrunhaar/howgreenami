@@ -49,20 +49,20 @@
     {
       "id": "desnz-factors",
       "publisher": "UK Department for Energy Security and Net Zero",
-      "title": "Greenhouse gas reporting: conversion factors 2024",
-      "url_human": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      "title": "Greenhouse gas reporting: conversion factors (flat file)",
+      "url_human": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
       "licence": "Open Government Licence v3.0",
       "cadence": "annual (June)",
-      "citation": "UK DESNZ greenhouse gas reporting conversion factors 2024. OGL v3.0. Manual snapshot, reviewed per edition."
+      "citation": "UK Department for Energy Security and Net Zero, Greenhouse gas reporting: conversion factors 2026 (flat format). Open Government Licence v3.0."
     },
     {
       "id": "diet-scarborough",
       "publisher": "Scarborough et al.",
-      "title": "Per-capita annual diet emissions",
+      "title": "Per-capita annual diet emissions (GWP100, 2,000 kcal per day)",
       "url_human": "https://doi.org/10.1038/s43016-023-00795-w",
       "licence": "CC BY 4.0",
       "cadence": "static (2023 study)",
-      "citation": "Scarborough et al. (2023), Nature Food 4, 565-574. Manual snapshot carried over from the previous site version."
+      "citation": "Scarborough et al. (2023), Nature Food 4, 565-574, Table 3 (GWP100 kgCO2e per day at 2,000 kcal, times 365). CC BY 4.0."
     }
   ],
   "dropped": [

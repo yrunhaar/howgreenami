@@ -1,5 +1,6 @@
 "use client";
 
+import DatasetBadges from "./DatasetBadges";
 import { useState, useMemo } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import {
@@ -122,6 +123,7 @@ export default function MapContent() {
         </div>
 
         <p className="text-xs text-text-muted mt-4 text-center">{t.map.source}</p>
+        <DatasetBadges ids={["owid-co2"]} />
       </article>
     </main>
   );

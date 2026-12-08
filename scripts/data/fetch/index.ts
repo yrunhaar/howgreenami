@@ -1,5 +1,6 @@
 import type { Fetcher } from "@family/data";
-import { desnzFactors, dietModel } from "./manual";
+import { desnzFactors } from "./desnz";
+import { dietModel } from "./diet";
 import { emberGrid, owidConsumption, owidCo2, owidFood } from "./owid";
 import { wbEdgar } from "./wb-edgar";
 

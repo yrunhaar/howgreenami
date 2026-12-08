@@ -1,17 +1,17 @@
 {
   "dataset": "desnz-factors",
   "source_id": "desnz-factors",
-  "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+  "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
   "licence": "Open Government Licence v3.0",
   "retrieved_at": "2026-12-08",
   "checked_at": "2026-12-08",
-  "latest_year": 2024,
-  "vintage": "e2024",
-  "sha256": "3079ce3233d19ab020cab4894a559d5f23fa315fdc8e5dd675f30fb6218dff28",
-  "snapshot_sha256": "6abab094322a27a1168b160647ff4c4f5adab4bc86e10078da5746e7cd3dcd29",
+  "latest_year": 2026,
+  "vintage": "e2026",
+  "sha256": "a384205c82c152000a8dce20029b17635f90ffd51f00f262b37f041f9e4ea44b",
+  "snapshot_sha256": "0560d498ff239b1b89b82ab2262b9c7f941b8df5154371ddd34318504da78007",
   "rows": 15,
   "countries": 1,
   "schema_v": 1,
-  "fetcher_v": 1,
+  "fetcher_v": 2,
   "updated_at": "2026-12-08"
 }
