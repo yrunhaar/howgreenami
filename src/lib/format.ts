@@ -2,7 +2,7 @@
  * Locale-aware formatters for numbers, percentages, and tCO2 quantities.
  */
 
-import type { LocaleCode } from "./i18n/locales";
+import type { LocaleCode } from "@family/i18n/locales";
 
 const LOCALE_TO_BCP47: Readonly<Record<LocaleCode, string>> = {
   en: "en-US",

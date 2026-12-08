@@ -12,7 +12,7 @@ import {
 } from "@/data/historical-emissions";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { interpolate } from "@/lib/i18n";
-import { localizedCountryName } from "@/lib/i18n/country-names";
+import { localizedCountryName } from "@/site/countries";
 import CarbonCalculator from "./CarbonCalculator";
 
 interface Props {

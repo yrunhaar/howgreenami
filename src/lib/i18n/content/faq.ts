@@ -2,7 +2,7 @@
  * FAQ-page content per locale.
  */
 
-import type { LocaleCode } from "../locales";
+import type { LocaleCode } from "@family/i18n/locales";
 
 export interface FaqEntry {
   readonly question: string;

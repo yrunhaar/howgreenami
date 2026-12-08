@@ -6,7 +6,7 @@
  */
 
 import type { CountryCode } from "@/data/carbon-data";
-import type { LocaleCode } from "@/lib/i18n/locales";
+import type { LocaleCode } from "@family/i18n/locales";
 import type { FootprintInputs, FootprintResult } from "@/lib/carbon-estimate";
 
 export interface ReportInputs {

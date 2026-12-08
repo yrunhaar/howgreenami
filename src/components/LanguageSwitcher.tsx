@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
-import { LOCALES, LOCALE_CODES, type LocaleCode } from "@/lib/i18n/locales";
+import { LOCALES, LOCALE_CODES, type LocaleCode } from "@family/i18n/locales";
 
 /**
  * Compact language switcher rendered next to the theme toggle in the nav bar.

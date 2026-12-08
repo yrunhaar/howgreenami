@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { interpolate } from "@/lib/i18n/dictionary";
-import { localePath } from "@/lib/i18n/urls";
+import { localePath } from "@family/i18n/urls";
 
 const BUILD_DATE = new Date().toISOString().split("T")[0];
 

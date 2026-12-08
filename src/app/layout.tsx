@@ -4,9 +4,9 @@ import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SupportRail from "@/components/SupportRail";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { ThemeProvider } from "@family/ui/ThemeProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import { buildHreflangAlternates } from "@/lib/i18n/urls";
+import { buildHreflangAlternates } from "@family/i18n/urls";
 import { SITE_URL } from "@/lib/seo";
 
 const playfairDisplay = Playfair_Display({

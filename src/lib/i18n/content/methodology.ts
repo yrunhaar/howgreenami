@@ -2,7 +2,7 @@
  * Methodology-page long-form content per locale.
  */
 
-import type { LocaleCode } from "../locales";
+import type { LocaleCode } from "@family/i18n/locales";
 
 export interface MethodologyContent {
   readonly h1: string;

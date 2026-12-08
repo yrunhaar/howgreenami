@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@family/ui/ThemeProvider";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { localePath, stripLocale } from "@/lib/i18n/urls";
+import { localePath, stripLocale } from "@family/i18n/urls";
 
 const NAV_KEYS = ["home", "compare", "map", "report"] as const;
 

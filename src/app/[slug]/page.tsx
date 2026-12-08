@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocaleCode, NON_DEFAULT_LOCALES } from "@/lib/i18n";
-import { buildHreflangAlternates, localePath } from "@/lib/i18n/urls";
+import { buildHreflangAlternates, localePath } from "@family/i18n/urls";
 import {
   getAllCountrySeo,
   resolveCountryCode,

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LOCALE_CODES, NON_DEFAULT_LOCALES } from "@/lib/i18n";
-import { localePath } from "@/lib/i18n/urls";
+import { localePath } from "@family/i18n/urls";
 import { getAllCountrySeo, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";

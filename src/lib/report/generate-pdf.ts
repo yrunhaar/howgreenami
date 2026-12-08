@@ -30,7 +30,7 @@ import { HISTORICAL_PER_CAPITA } from "@/data/historical-emissions";
 import { computeFootprint } from "@/lib/carbon-estimate";
 import { getDictionary } from "@/lib/i18n";
 import { interpolate } from "@/lib/i18n/dictionary";
-import { localizedCountryName } from "@/lib/i18n/country-names";
+import { localizedCountryName } from "@/site/countries";
 import type { ReportInputs } from "./types";
 
 const KOFI_URL = "https://ko-fi.com/yrunhaar";
