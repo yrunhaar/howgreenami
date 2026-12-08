@@ -20,6 +20,7 @@ import { localePath } from "@family/i18n/urls";
 import { fmtNumber } from "@family/lib/format";
 import { SITE_URL } from "@/site.config";
 import { citationFor } from "@/lib/citation";
+import { provenanceLabel } from "@/lib/i18n/provenance-labels";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { interpolate } from "@/lib/i18n";
 import { countrySlug, localizedCountryName } from "@/site/countries";
@@ -99,12 +100,12 @@ export default function CountryHome({ country }: Props) {
   const labels = { source: t.country.sourceLabel, updated: t.country.updatedLabel };
   const badge = (key: "owid-co2" | "ember-grid" | "owid-consumption", year: number) => (
     <SourceBadge
-      source={provenance[key].label}
+      source={provenanceLabel(locale, key) ?? provenance[key].label}
       year={year}
       updated={provenance[key].updated}
       href={provenance[key].url}
       labels={labels}
-      citation={citationFor(key)}
+      citation={citationFor(key, locale)}
       locale={locale}
     />
   );

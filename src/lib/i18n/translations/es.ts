@@ -88,6 +88,7 @@ export const es: Dictionary = {
     intro:
       "Cuatro pasos cortos. Salta lo que no sepas. Los valores por defecto reflejan un estilo de vida típico en tu país.",
     stepLabel: "Paso {current} de {total}",
+    anchorLine: "Referencia: promedio mundial {avg} tCO2/año · alineado con París en 2030: {paris} tCO2/año.",
     steps: {
       diet: "Dieta",
       transport: "Transporte",

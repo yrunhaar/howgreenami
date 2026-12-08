@@ -88,6 +88,7 @@ export const fr: Dictionary = {
     intro:
       "Quatre étapes courtes. Sautez ce que vous ignorez. Les valeurs par défaut reflètent un mode de vie typique dans votre pays.",
     stepLabel: "Étape {current} sur {total}",
+    anchorLine: "Repère : moyenne mondiale {avg} tCO2/an · compatible avec Paris en 2030 : {paris} tCO2/an.",
     steps: {
       diet: "Alimentation",
       transport: "Transports",

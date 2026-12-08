@@ -17,6 +17,7 @@ import { localePath } from "@family/i18n/urls";
 import { fmtNumber } from "@family/lib/format";
 import { FAQ } from "@/lib/i18n/content/faq";
 import { citationFor } from "@/lib/citation";
+import { provenanceLabel } from "@/lib/i18n/provenance-labels";
 import { getCountryByIso2 } from "@/site/countries";
 
 const EXPLORE = ["US", "DE", "FR", "GB", "JP", "CN", "IN", "BR", "AU", "ES", "MX", "ZA"] as const;
@@ -57,12 +58,12 @@ export default function HomeClient({ initialCountry, topics }: HomeClientProps) 
             </dl>
             <div className="mt-4">
               <SourceBadge
-                source={prov.label}
+                source={provenanceLabel(locale, "owid-co2") ?? prov.label}
                 year={prov.year}
                 updated={prov.updated}
                 href={prov.url}
                 labels={{ source: ui.source, updated: ui.updated }}
-                citation={citationFor("owid-co2")}
+                citation={citationFor("owid-co2", locale)}
                 locale={locale}
               />
             </div>

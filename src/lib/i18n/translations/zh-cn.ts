@@ -88,6 +88,7 @@ export const zhCn: Dictionary = {
     intro:
       "四个简短步骤。不知道的可以跳过。默认值反映你所在国家的典型生活方式。",
     stepLabel: "第 {current} 步，共 {total} 步",
+    anchorLine: "参考：世界平均 {avg} tCO2/年 · 符合巴黎协定的 2030 年水平：{paris} tCO2/年。",
     steps: {
       diet: "饮食",
       transport: "出行",

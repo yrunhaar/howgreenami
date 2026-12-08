@@ -88,6 +88,7 @@ export const ja: Dictionary = {
     intro:
       "短い4ステップです。わからないところは飛ばしてください。デフォルト値はお住まいの国の典型的なライフスタイルを反映しています。",
     stepLabel: "ステップ {current} / {total}",
+    anchorLine: "目安：世界平均 {avg} tCO2/年 · パリ協定に整合する2030年水準：{paris} tCO2/年。",
     steps: {
       diet: "食生活",
       transport: "移動",

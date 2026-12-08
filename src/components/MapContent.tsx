@@ -9,6 +9,7 @@ import {
   type CountryCode,
 } from "@/data/carbon-data";
 import WorldMap from "@family/ui/WorldMap";
+import { MAP_ARIA_LABEL } from "@/lib/i18n/map-labels";
 import { localePath } from "@family/i18n/urls";
 import { countrySlug } from "@/site/countries";
 
@@ -117,6 +118,7 @@ export default function MapContent() {
             formatValue={cfg.format}
             hrefForCountry={(code) => localePath(locale, `/${countrySlug(code)}`)}
             noDataLabel={t.map.noDataLabel}
+            ariaLabel={MAP_ARIA_LABEL[locale]}
             belowLabel={t.map.legendLow}
             aboveLabel={t.map.legendHigh}
           />

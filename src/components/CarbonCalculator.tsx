@@ -149,8 +149,9 @@ export default function CarbonCalculator({ initialCountry }: Props) {
       </div>
 
       <div className="mt-6 text-center text-sm text-fg-muted">
-        Anchor: world average {formatTons(GLOBAL_ANCHORS.worldAverage, locale)} tCO2/yr · Paris-aligned 2030: {" "}
-        {formatTons(GLOBAL_ANCHORS.parisAligned2030, locale)} tCO2/yr.
+        {t.calculator.anchorLine
+          .replace("{avg}", formatTons(GLOBAL_ANCHORS.worldAverage, locale))
+          .replace("{paris}", formatTons(GLOBAL_ANCHORS.parisAligned2030, locale))}
       </div>
     </section>
   );

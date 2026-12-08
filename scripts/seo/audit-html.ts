@@ -10,6 +10,7 @@ import { LOCALE_CODES } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";
 import { validateBlock } from "@family/seo/jsonld";
 import type { ManifestEntry } from "@family/seo/manifest";
+import { QUALITY_BAR } from "@family/seo/quality";
 
 const root = process.cwd();
 const entries = JSON.parse(readFileSync(join(root, "src/generated/routes.json"), "utf8")) as ManifestEntry[];
@@ -43,6 +44,16 @@ for (const e of entries) {
     const text = body.replace(/<head[\s\S]*?<\/head>/, "").replace(/<[^>]+>/g, " ");
     const hit = BAD.exec(text);
     if (hit) fail(url, `placeholder text "${hit[0]}"`);
+    if (e.kind === "country" && e.indexable) {
+      // Thin-page gate on the rendered page: visible words (CJK counted per character) and internal links.
+      const main = /<main[\s\S]*<\/main>/.exec(body)?.[0] ?? body;
+      const visible = main.replace(/<[^>]+>/g, " ");
+      const cjk = (visible.match(/[\u3040-\u30ff\u3400-\u9fff]/g) ?? []).length;
+      const words = (visible.replace(/[\u3040-\u30ff\u3400-\u9fff]/g, " ").match(/\S+/g) ?? []).length + Math.round(cjk / 2);
+      const links = (main.match(/<a\s[^>]*href="[^"]+"/g) ?? []).length;
+      if (words < QUALITY_BAR.words) fail(url, `rendered words ${words} < ${QUALITY_BAR.words}`);
+      if (links < QUALITY_BAR.links) fail(url, `rendered links ${links} < ${QUALITY_BAR.links}`);
+    }
     const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
     if (canonical !== `${SITE_URL}${url === "/" ? "" : url}` && canonical !== `${SITE_URL}${url}`) fail(url, `canonical ${canonical ?? "missing"}`);
     const alts = new Map<string, string>();

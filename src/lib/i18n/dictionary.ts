@@ -101,6 +101,8 @@ export interface Dictionary {
     readonly heading: string;
     readonly intro: string;
     readonly stepLabel: string;
+    /** Reference line under the calculator; `{avg}` and `{paris}` are tCO2/yr values. */
+    readonly anchorLine: string;
     /** Step labels */
     readonly steps: {
       readonly diet: string;

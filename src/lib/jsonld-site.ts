@@ -10,12 +10,14 @@ import type { CatalogEntry } from "@family/seo/catalog";
 import { COUNTRIES, isCountryCode } from "@/data/carbon-data";
 import { CATALOG, catalogEntry } from "@/lib/catalog";
 import { getDictionary } from "@/lib/i18n";
+import { COUNTRY_DATASET_DESCRIPTION, provenanceLabel } from "@/lib/i18n/provenance-labels";
 
 const SITE = SITES.howgreenami;
 
-export function datasetInput(e: CatalogEntry, overrides: Partial<DatasetInput> = {}): DatasetInput {
+export function datasetInput(e: CatalogEntry, overrides: Partial<DatasetInput> = {}, locale: LocaleCode = "en"): DatasetInput {
+  const label = provenanceLabel(locale, e.id);
   return {
-    name: e.title, description: e.metric, url: `${SITE_URL}/data#${e.id}`, sourceUrl: e.sourceUrl, publisher: e.publisher,
+    name: label ?? e.title, description: label ?? e.metric, url: `${SITE_URL}/data#${e.id}`, sourceUrl: e.sourceUrl, publisher: e.publisher,
     licence: e.licence, citation: e.citation, dateModified: e.updatedAt, temporalCoverage: `/${e.latestYear}`, ...overrides,
   };
 }
@@ -37,7 +39,7 @@ export function sectionBlocks(locale: LocaleCode, section: string, title: string
 
 export function catalogBlock(locale: LocaleCode, path: string, name: string, description: string): JsonLdBlock {
   const url = `${SITE_URL}${localePath(locale, path)}`;
-  return dataCatalog({ name, url, description, datasets: CATALOG.map((e) => datasetInput(e, { url: `${SITE_URL}${localePath(locale, "/data")}#${e.id}` })) });
+  return dataCatalog({ name, url, description, datasets: CATALOG.map((e) => datasetInput(e, { url: `${SITE_URL}${localePath(locale, "/data")}#${e.id}` }, locale)) });
 }
 
 export function dataPageBlocks(locale: LocaleCode): JsonLdBlock[] {
@@ -57,9 +59,10 @@ export function countryBlocks(locale: LocaleCode, country: Country, code: string
     ]),
     ...(entry && year !== null
       ? [dataset(datasetInput(entry, {
-          name: `${country.forms.en.name}: ${entry.title}`, description: `Per-person CO2 emissions for ${country.forms.en.name}, ${year}.`,
-          url, spatialCoverage: country.forms.en.name, inLanguage: LOCALES[locale].bcp47, temporalCoverage: `${year}/${year}`,
-        }))]
+          name: `${form.name}: ${provenanceLabel(locale, entry.id) ?? entry.title}`,
+          description: COUNTRY_DATASET_DESCRIPTION[locale].replace("{country}", form.name).replace("{year}", String(year)),
+          url, spatialCoverage: form.name, inLanguage: LOCALES[locale].bcp47, temporalCoverage: `${year}/${year}`,
+        }, locale))]
       : []),
   ];
 }
