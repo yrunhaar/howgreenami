@@ -44,7 +44,7 @@ export const ja: Dictionary = {
     legendLow: "Lower",
     legendHigh: "Higher",
     noDataLabel: "No data",
-    source: "Per-capita CO2 from Our World in Data / Global Carbon Project (2022). Grid carbon intensity from IEA Electricity Information.",
+    source: "Per-capita CO2 from Our World in Data / Global Carbon Project. Grid carbon intensity from Ember (via Our World in Data).",
     previewTitle: "Where countries sit on the world map",
     previewCta: "Open the full map",
   },
@@ -66,6 +66,13 @@ export const ja: Dictionary = {
     statTotalSub: "人口 {population} 百万人",
     statGridLabel: "電力系統",
     statGridSub: "電力 1 kWh あたりの CO2",
+    statConsumptionLabel: "消費ベースのCO2",
+    statConsumptionSub: "1人あたり年間、輸入分を含む",
+    statGhgLabel: "すべての温室効果ガス",
+    statGhgSub: "1人あたり年間 tCO2e",
+    sourceLabel: "出典",
+    updatedLabel: "更新日",
+    liveGridLabel: "現在値（英国の電力網）",
     historyHeading: "{country} の排出量の推移",
     historyBodyTemplate:
       "{country} の一人あたり排出量は {peakYear} 年に {peakValue} tCO2 でピークに達しました。現在：{todayValue} tCO2。{trend} 同じ期間に世界平均は {worldYear} 年の {worldStart} tCO2 から現在の {worldToday} tCO2 まで変化しました。",
@@ -299,7 +306,7 @@ export const ja: Dictionary = {
     landingFeatureA: {
       title: "あなたのトン数を、文脈とともに",
       body:
-        "DEFRA の排出係数と、お住まいの国の電力系統の炭素強度から計算します。あなたの国、世界、パリ協定目標と比較します。",
+        "DESNZ の排出係数と、お住まいの国の電力系統の炭素強度から計算します。あなたの国、世界、パリ協定目標と比較します。",
     },
     landingFeatureB: {
       title: "国別および歴史的な文脈",
@@ -367,7 +374,7 @@ export const ja: Dictionary = {
       "個人の行動は全体像の一部であり、すべてではありません。より大きなレバーは集合的なもの。系統の構築、都市の区画、汚染への課税。投票やどの銀行を使うかが、あなたの暮らすシステムを形づくります。",
     pdfMethodologyTitle: "方法論",
     pdfMethodologyBody:
-      "食事は Scarborough et al. 2023 (Nature Food)。交通と暖房は英国 DEFRA の Greenhouse Gas Reporting Conversion Factors 2024。国別一人あたり排出量は Our World in Data / Global Carbon Project 2022。電力系統強度は IEA Electricity Information 2023。計算はすべてブラウザ内で実行され、サーバーには何も送信されません。",
+      "食事は Scarborough et al. 2023 (Nature Food)。交通と暖房は英国 DESNZ の Greenhouse Gas Reporting Conversion Factors 2024。国別一人あたり排出量は Our World in Data / Global Carbon Project。電力系統強度は Ember (via Our World in Data)。計算はすべてブラウザ内で実行され、サーバーには何も送信されません。",
     pdfTipTitle: "このレポートは役に立ちましたか？",
     pdfTipBody:
       "無料、広告なしで提供しています。お役に立ったなら、Ko-fi でのささやかな支援が、オープンな教育ツールの開発を続ける助けになります。",

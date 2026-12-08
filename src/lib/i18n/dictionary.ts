@@ -79,6 +79,13 @@ export interface Dictionary {
     readonly statTotalSub: string;
     readonly statGridLabel: string;
     readonly statGridSub: string;
+    readonly statConsumptionLabel: string;
+    readonly statConsumptionSub: string;
+    readonly statGhgLabel: string;
+    readonly statGhgSub: string;
+    readonly sourceLabel: string;
+    readonly updatedLabel: string;
+    readonly liveGridLabel: string;
     /** Historical block */
     readonly historyHeading: string;
     /** "{country} per-capita emissions peaked at {peakValue} tCO2 in {peakYear}. Today: {todayValue} tCO2. {trend}. The world average over the same period went from {worldStart} tCO2 in {worldYear} to {worldToday} tCO2 today." */

@@ -44,7 +44,7 @@ export const zhCn: Dictionary = {
     legendLow: "Lower",
     legendHigh: "Higher",
     noDataLabel: "No data",
-    source: "Per-capita CO2 from Our World in Data / Global Carbon Project (2022). Grid carbon intensity from IEA Electricity Information.",
+    source: "Per-capita CO2 from Our World in Data / Global Carbon Project. Grid carbon intensity from Ember (via Our World in Data).",
     previewTitle: "Where countries sit on the world map",
     previewCta: "Open the full map",
   },
@@ -66,6 +66,13 @@ export const zhCn: Dictionary = {
     statTotalSub: "{population} 百万人口",
     statGridLabel: "电网",
     statGridSub: "每 kWh 电的 CO2",
+    statConsumptionLabel: "基于消费的二氧化碳",
+    statConsumptionSub: "人均每年，含进口",
+    statGhgLabel: "全部温室气体",
+    statGhgSub: "人均每年 tCO2e",
+    sourceLabel: "来源",
+    updatedLabel: "更新于",
+    liveGridLabel: "实时（英国电网）",
     historyHeading: "{country} 的排放量如何随时间变化",
     historyBodyTemplate:
       "{country} 的人均排放量在 {peakYear} 年达到峰值 {peakValue} tCO2。如今：{todayValue} tCO2。{trend} 同期世界平均水平从 {worldYear} 年的 {worldStart} tCO2 变为如今的 {worldToday} tCO2。",
@@ -299,7 +306,7 @@ export const zhCn: Dictionary = {
     landingFeatureA: {
       title: "你的吨数，配上参照",
       body:
-        "基于 DEFRA 排放因子和你所在国家的电网碳强度计算。与你所在国家、世界以及巴黎协定目标进行对比。",
+        "基于 DESNZ 排放因子和你所在国家的电网碳强度计算。与你所在国家、世界以及巴黎协定目标进行对比。",
     },
     landingFeatureB: {
       title: "国家与历史背景",
@@ -367,7 +374,7 @@ export const zhCn: Dictionary = {
       "个人行动是图景的一部分，并非全部。更大的杠杆是集体性的：电网如何建设、城市如何规划、污染如何征税。投票和你把钱存在哪家银行，塑造着你所生活的系统。",
     pdfMethodologyTitle: "方法论",
     pdfMethodologyBody:
-      "饮食数据来自 Scarborough et al. 2023 (Nature Food)。交通和取暖来自英国 DEFRA 的 Greenhouse Gas Reporting Conversion Factors 2024。各国人均排放来自 Our World in Data / Global Carbon Project 2022。电网碳强度来自 IEA Electricity Information 2023。计算完全在浏览器内运行，不向任何服务器发送数据。",
+      "饮食数据来自 Scarborough et al. 2023 (Nature Food)。交通和取暖来自英国 DESNZ 的 Greenhouse Gas Reporting Conversion Factors 2024。各国人均排放来自 Our World in Data / Global Carbon Project。电网碳强度来自 Ember (via Our World in Data)。计算完全在浏览器内运行，不向任何服务器发送数据。",
     pdfTipTitle: "喜欢这份报告吗？",
     pdfTipBody:
       "它免费、无广告。如果你觉得有用，在 Ko-fi 上的小额支持能让我继续构建开放的教育工具。",

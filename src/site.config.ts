@@ -2,7 +2,6 @@
  * Site-level configuration for howgreenami. The only place that knows which
  * countries are published; everything else asks the router.
  */
-import { COUNTRIES as DATASET } from "@/data/carbon-data";
 import type { Country } from "@family/i18n/countries";
 import { createRouter } from "@family/i18n/routes";
 import { SITE_COUNTRIES } from "@/site/countries";
@@ -31,15 +30,10 @@ export type Section = (typeof SECTIONS)[number];
 /** howgreenami has no `/{section}/{country}` pages. */
 export const NESTED_COUNTRY_SECTIONS: readonly string[] = [];
 
-/**
- * Which countries get pages. Today: every country in the bundled dataset.
- * WP G2 swaps this for the 196 countries with sourced data in the registry
- * (`SITE_COUNTRIES`); nothing else needs to change.
- */
+/** Which countries get pages: those with a complete sourced dataset (`SITE_COUNTRIES`). */
 export type PublishedCountrySource = () => readonly Country[];
 
-export const currentDatasetCountries: PublishedCountrySource = () =>
-  SITE_COUNTRIES.filter((c) => c.iso2 in DATASET);
+export const currentDatasetCountries: PublishedCountrySource = () => SITE_COUNTRIES;
 
 export function createSiteRouter(source: PublishedCountrySource = currentDatasetCountries) {
   return createRouter({

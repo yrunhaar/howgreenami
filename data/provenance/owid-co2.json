@@ -1,0 +1,17 @@
+{
+  "dataset": "owid-co2",
+  "source_id": "owid-co2",
+  "source_url": "https://ourworldindata.org/co2-emissions",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2023,
+  "vintage": "y2023",
+  "sha256": "f659db45a92b7cd295e950c4ee9733104000a331657a96e630e00e1ec95076ca",
+  "snapshot_sha256": "d6f173c6742685a8c69407d7480bca0122e23668cbccfeb961b6760afae1c3c8",
+  "rows": 2542,
+  "countries": 199,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

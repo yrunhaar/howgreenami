@@ -1,0 +1,17 @@
+{
+  "dataset": "ember-grid",
+  "source_id": "ember-grid",
+  "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "a52414c5bcb6777440540b225cbb6afdbd344e146604b1505080ad8dd78e62ec",
+  "snapshot_sha256": "3377424024e4e3265a11a9f5ba0d97f4a37512f88adf326de3a879e8881d82f9",
+  "rows": 199,
+  "countries": 199,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

@@ -4,12 +4,12 @@ import {
   COUNTRIES,
   COUNTRY_CODES,
   GLOBAL_ANCHORS,
+  HISTORICAL_WORLD,
   type CountryData,
 } from "@/data/carbon-data";
-import {
-  HISTORICAL_PER_CAPITA,
-  HISTORICAL_WORLD,
-} from "@/data/historical-emissions";
+import provenance from "@/generated/provenance.json";
+import LiveGbGrid from "./LiveGbGrid";
+import { SourceBadge } from "@family/ui/SourceBadge";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { interpolate } from "@/lib/i18n";
 import { localizedCountryName } from "@/site/countries";
@@ -57,7 +57,7 @@ export default function CountryHome({ country }: Props) {
       ? interpolate(t.country.bodyParisAbove, { factor: vsParis.toFixed(1) })
       : t.country.bodyParisBelow;
 
-  const histSeries = HISTORICAL_PER_CAPITA[country.code] ?? [];
+  const histSeries = country.history;
   const peakPoint = histSeries.length > 0
     ? histSeries.reduce(
         (peak, p) => (p.perCapitaCO2 > peak.perCapitaCO2 ? p : peak),
@@ -134,6 +134,46 @@ export default function CountryHome({ country }: Props) {
             value={`${country.gridIntensityGCO2PerKWh} g/kWh`}
             sub={t.country.statGridSub}
           />
+          {country.consumptionCO2PerCapita !== null && (
+            <StatCard
+              label={t.country.statConsumptionLabel}
+              value={`${country.consumptionCO2PerCapita} tCO2`}
+              sub={t.country.statConsumptionSub}
+            />
+          )}
+          {country.ghgPerCapita !== null && (
+            <StatCard
+              label={t.country.statGhgLabel}
+              value={`${country.ghgPerCapita} tCO2e`}
+              sub={t.country.statGhgSub}
+            />
+          )}
+        </div>
+        <div className="max-w-4xl mx-auto mt-2">
+          <SourceBadge
+            source={provenance["owid-co2"].label}
+            year={country.co2Year}
+            updated={provenance["owid-co2"].updated}
+            href={provenance["owid-co2"].url}
+            labels={{ source: t.country.sourceLabel, updated: t.country.updatedLabel }}
+          />
+          <SourceBadge
+            source={provenance["ember-grid"].label}
+            year={country.gridYear}
+            updated={provenance["ember-grid"].updated}
+            href={provenance["ember-grid"].url}
+            labels={{ source: t.country.sourceLabel, updated: t.country.updatedLabel }}
+          />
+          {country.code === "GB" && <LiveGbGrid label={t.country.liveGridLabel} source="Carbon Intensity API (National Grid ESO)" />}
+          {country.consumptionYear !== null && (
+            <SourceBadge
+              source={provenance["owid-consumption"].label}
+              year={country.consumptionYear}
+              updated={provenance["owid-consumption"].updated}
+              href={provenance["owid-consumption"].url}
+              labels={{ source: t.country.sourceLabel, updated: t.country.updatedLabel }}
+            />
+          )}
         </div>
 
         {histSeries.length > 0 && peakPoint && (

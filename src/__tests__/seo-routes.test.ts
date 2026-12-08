@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LOCALE_CODES } from "@family/i18n/locales";
+import { legacyIso2ToSlug } from "@/lib/legacy-countries";
 import { buildRedirects, legacyToNew, renderRedirectsFile, toPathname } from "@family/seo/redirects";
 import { COUNTRIES as DATASET } from "@/data/carbon-data";
 import { resolveCountryCode } from "@/lib/seo";
@@ -11,13 +12,13 @@ import { SITE_COUNTRIES, countrySlug, getCountryByIso2, getCountryBySlug, locali
 
 const root = resolve(__dirname, "../..");
 const legacy = readFileSync(resolve(root, "data/legacy-urls.txt"), "utf8").split("\n").filter(Boolean);
-const iso2ToSlug = Object.fromEntries(SITE_COUNTRIES.map((c) => [c.iso2.toLowerCase(), c.slug]));
+const iso2ToSlug = legacyIso2ToSlug(legacy);
 const ctx = { router, iso2ToSlug };
 const existing = new Set(router.routes().map((r) => r.url));
-const published = SITE_COUNTRIES.filter((c) => c.iso2 in DATASET);
+const published = SITE_COUNTRIES;
 
 describe("country list", () => {
-  it("has the 196-country core set with unique slugs and codes", () => {
+  it("has the 196 sourced countries with unique slugs and codes", () => {
     expect(SITE_COUNTRIES).toHaveLength(196);
     expect(new Set(SITE_COUNTRIES.map((c) => c.slug)).size).toBe(196);
     expect(new Set(SITE_COUNTRIES.map((c) => c.iso2)).size).toBe(196);
@@ -27,7 +28,7 @@ describe("country list", () => {
     }
   });
 
-  it("publishes exactly the countries in today's dataset", () => {
+  it("publishes exactly the countries in the generated dataset", () => {
     expect(published).toHaveLength(Object.keys(DATASET).length);
     expect(router.config.countrySlugs).toHaveLength(published.length);
   });
@@ -129,7 +130,13 @@ describe("page metadata", () => {
     expect(title(countryMetadata("de", "germany"))).toContain("in Deutschland");
     expect(title(countryMetadata("en", "united-states"))).toContain("in the United States");
     expect(title(countryMetadata("ja", "germany"))).toContain("ドイツで");
-    expect(title(countryMetadata("de", "turkey"))).toContain("in der Türkei");
+  });
+
+  it("uses a grammar-free title for countries without curated in/of phrases", () => {
+    const t = title(countryMetadata("de", "turkey"));
+    expect(t).toContain("Türkei");
+    expect(t).not.toContain("in Türkei");
+    expect(title(countryMetadata("en", "kenya"))).toContain("Carbon footprint · Kenya");
   });
 
   it("localizes titles and descriptions for every locale", () => {

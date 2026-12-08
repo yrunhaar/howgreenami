@@ -24,7 +24,7 @@ export default function ActivityFlights() {
         <p className="text-text-secondary text-lg leading-relaxed mb-10">
           The fastest way to ruin a careful low-carbon year is one long-haul return
           flight. Here&apos;s how flying compares to the rest of your footprint, with
-          DEFRA emission factors and the multiplier for high-altitude effects.
+          DESNZ emission factors and the multiplier for high-altitude effects.
         </p>
 
         <section className="mb-10">
@@ -32,7 +32,7 @@ export default function ActivityFlights() {
             How we count it
           </h2>
           <p className="text-text-secondary leading-relaxed mb-3">
-            DEFRA publishes per-passenger-km factors that include a 1.9× multiplier
+            DESNZ publishes per-passenger-km factors that include a 1.9× multiplier
             for non-CO2 effects at altitude (contrails, NOx). We follow that
             convention. If you want to count CO2 only, divide by 1.9.
           </p>
@@ -147,7 +147,7 @@ export default function ActivityFlights() {
                 rel="noopener noreferrer"
                 className="text-accent-periwinkle hover:underline"
               >
-                UK DEFRA GHG Reporting Conversion Factors 2024
+                UK DESNZ GHG Reporting Conversion Factors 2024
               </a>{" "}
               — per-passenger-km factors
             </li>

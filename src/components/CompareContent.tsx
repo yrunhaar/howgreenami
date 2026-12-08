@@ -103,7 +103,7 @@ export default function CompareContent() {
       </div>
 
       <p className="mt-6 text-xs text-text-muted">
-        Data: Our World in Data / Global Carbon Project (2022) and IEA Electricity Information.
+        Data: Our World in Data / Global Carbon Project and Ember (via Our World in Data).
       </p>
       </article>
     </main>

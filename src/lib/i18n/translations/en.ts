@@ -44,7 +44,7 @@ export const en: Dictionary = {
     legendLow: "Lower",
     legendHigh: "Higher",
     noDataLabel: "No data",
-    source: "Per-capita CO2 from Our World in Data / Global Carbon Project (2022). Grid carbon intensity from IEA Electricity Information.",
+    source: "Per-capita CO2 from Our World in Data / Global Carbon Project. Grid carbon intensity from Ember (via Our World in Data).",
     previewTitle: "Where countries sit on the world map",
     previewCta: "Open the full map",
   },
@@ -66,6 +66,13 @@ export const en: Dictionary = {
     statTotalSub: "{population}M people",
     statGridLabel: "Electricity grid",
     statGridSub: "CO2 per kWh of electricity",
+    statConsumptionLabel: "Consumption-based CO2",
+    statConsumptionSub: "per person, per year, incl. imports",
+    statGhgLabel: "All greenhouse gases",
+    statGhgSub: "tCO2e per person, per year",
+    sourceLabel: "Source",
+    updatedLabel: "Updated",
+    liveGridLabel: "Live now (GB grid)",
     historyHeading: "How {country}'s emissions changed over time",
     historyBodyTemplate:
       "{country} per-capita emissions peaked at {peakValue} tCO2 in {peakYear}. Today: {todayValue} tCO2. {trend} The world average over the same period went from {worldStart} tCO2 in {worldYear} to {worldToday} tCO2 today.",
@@ -300,7 +307,7 @@ export const en: Dictionary = {
     landingFeatureA: {
       title: "Your tonnes, in context",
       body:
-        "Computed from DEFRA emission factors and your country's electricity grid intensity. Compared to your country, the world, and the Paris-aligned target.",
+        "Computed from DESNZ emission factors and your country's electricity grid intensity. Compared to your country, the world, and the Paris-aligned target.",
     },
     landingFeatureB: {
       title: "Country and historical context",
@@ -368,7 +375,7 @@ export const en: Dictionary = {
       "Personal action is part of the picture, not the whole picture. The bigger lever is collective: how the grid is built, how cities are zoned, how pollution is taxed. Voting and where you bank shape the system you live in.",
     pdfMethodologyTitle: "Methodology",
     pdfMethodologyBody:
-      "Diet from Scarborough et al. 2023 (Nature Food). Transport and heating from UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024. Per-capita country emissions from Our World in Data / Global Carbon Project 2022. Electricity grid intensity from IEA Electricity Information 2023. Computation runs entirely client-side; nothing is sent to a server.",
+      "Diet from Scarborough et al. 2023 (Nature Food). Transport and heating from UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024. Per-capita country emissions from Our World in Data / Global Carbon Project. Electricity grid intensity from Ember (via Our World in Data). Computation runs entirely client-side; nothing is sent to a server.",
     pdfTipTitle: "Like this report?",
     pdfTipBody:
       "It's free and ad-free. If it's useful, a small Ko-fi tip lets me keep building open educational tools.",

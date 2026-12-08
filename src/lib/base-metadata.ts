@@ -19,7 +19,7 @@ export const baseMetadata: Metadata = {
     "household emissions",
     "carbon footprint by country",
     "Our World in Data",
-    "DEFRA emission factors",
+    "DESNZ emission factors",
     "carbon inequality",
     "climate inequality",
   ],

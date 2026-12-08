@@ -15,7 +15,7 @@ const SOURCES: readonly FooterLink[] = [
   { label: "Our World in Data", href: "https://ourworldindata.org/co2-emissions", external: true },
   { label: "Global Carbon Project", href: "https://globalcarbonbudget.org", external: true },
   { label: "Ember", href: "https://ember-energy.org", external: true },
-  { label: "UK DEFRA", href: "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting", external: true },
+  { label: "UK DESNZ factors", href: "https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting", external: true },
 ];
 
 /** howgreenami's footer: the family SiteFooter fed with this site's links. */

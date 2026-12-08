@@ -35,7 +35,7 @@ const en: AboutContent = {
     heading: "How it works",
     body: [
       "You answer four short questions: what you eat, how you travel, how your home is heated and lit, and roughly how much stuff you buy.",
-      "Each answer turns into kilograms of CO2 using emission factors from public sources. Diet uses peer-reviewed cohort estimates. Transport and heating use the UK DEFRA conversion factors. Electricity uses your country grid's carbon intensity from the IEA.",
+      "Each answer turns into kilograms of CO2 using emission factors from public sources. Diet uses peer-reviewed cohort estimates. Transport and heating use the UK DESNZ conversion factors. Electricity uses your country grid's carbon intensity from the Ember (via Our World in Data).",
       "We sum the categories, divide household energy by household size, and round to one decimal place.",
       "The percentile is an estimate of where your number falls in your country's personal-footprint distribution, modelled as a log-normal around the country mean. It is a ranking signal, not a survey.",
     ],
@@ -71,7 +71,7 @@ const es: AboutContent = {
     heading: "Cómo funciona",
     body: [
       "Respondes cuatro preguntas breves: qué comes, cómo te desplazas, cómo se calienta e ilumina tu hogar y, a grandes rasgos, cuántas cosas compras.",
-      "Cada respuesta se traduce en kilogramos de CO2 usando factores de emisión de fuentes públicas. La dieta usa estimaciones de cohorte revisadas por pares. El transporte y la calefacción utilizan los factores de conversión del DEFRA del Reino Unido. La electricidad usa la intensidad de carbono de la red de tu país según la IEA.",
+      "Cada respuesta se traduce en kilogramos de CO2 usando factores de emisión de fuentes públicas. La dieta usa estimaciones de cohorte revisadas por pares. El transporte y la calefacción utilizan los factores de conversión del DESNZ del Reino Unido. La electricidad usa la intensidad de carbono de la red de tu país según la Ember (via Our World in Data).",
       "Sumamos las categorías, dividimos la energía del hogar entre el tamaño del hogar y redondeamos a un decimal.",
       "El percentil es una estimación de dónde se sitúa tu número dentro de la distribución personal de huella de carbono de tu país, modelada como una log-normal en torno a la media nacional. Es una señal de posicionamiento, no una encuesta.",
     ],
@@ -107,7 +107,7 @@ const de: AboutContent = {
     heading: "So funktioniert es",
     body: [
       "Sie beantworten vier kurze Fragen: was Sie essen, wie Sie reisen, wie Ihre Wohnung beheizt und beleuchtet wird und ungefähr, wie viele Dinge Sie kaufen.",
-      "Jede Antwort wird über Emissionsfaktoren aus öffentlichen Quellen in Kilogramm CO2 umgerechnet. Die Ernährung nutzt peer-reviewte Kohortenschätzungen. Verkehr und Heizung verwenden die Umrechnungsfaktoren der britischen DEFRA. Strom nutzt die Kohlenstoffintensität Ihres Landesnetzes laut IEA.",
+      "Jede Antwort wird über Emissionsfaktoren aus öffentlichen Quellen in Kilogramm CO2 umgerechnet. Die Ernährung nutzt peer-reviewte Kohortenschätzungen. Verkehr und Heizung verwenden die Umrechnungsfaktoren der britischen DESNZ. Strom nutzt die Kohlenstoffintensität Ihres Landesnetzes laut Ember (via Our World in Data).",
       "Wir summieren die Kategorien, teilen die Haushaltsenergie durch die Haushaltsgröße und runden auf eine Nachkommastelle.",
       "Das Perzentil ist eine Schätzung, wo Ihre Zahl in der landesspezifischen Verteilung persönlicher Fußabdrücke liegt, modelliert als Log-Normalverteilung um den Landesmittelwert. Es ist ein Rangsignal, keine Erhebung.",
     ],
@@ -143,7 +143,7 @@ const fr: AboutContent = {
     heading: "Comment ça marche",
     body: [
       "Vous répondez à quatre courtes questions : ce que vous mangez, comment vous vous déplacez, comment votre logement est chauffé et éclairé, et grosso modo combien de choses vous achetez.",
-      "Chaque réponse est convertie en kilogrammes de CO2 à l'aide de facteurs d'émission issus de sources publiques. L'alimentation utilise des estimations de cohorte évaluées par les pairs. Le transport et le chauffage utilisent les facteurs de conversion du DEFRA britannique. L'électricité utilise l'intensité carbone du réseau de votre pays selon l'IEA.",
+      "Chaque réponse est convertie en kilogrammes de CO2 à l'aide de facteurs d'émission issus de sources publiques. L'alimentation utilise des estimations de cohorte évaluées par les pairs. Le transport et le chauffage utilisent les facteurs de conversion du DESNZ britannique. L'électricité utilise l'intensité carbone du réseau de votre pays selon l'Ember (via Our World in Data).",
       "Nous additionnons les catégories, divisons l'énergie du foyer par la taille du ménage, et arrondissons à une décimale.",
       "Le centile est une estimation de la position de votre chiffre dans la distribution des empreintes personnelles de votre pays, modélisée comme une log-normale autour de la moyenne nationale. C'est un signal de classement, pas une enquête.",
     ],
@@ -179,7 +179,7 @@ const it: AboutContent = {
     heading: "Come funziona",
     body: [
       "Rispondi a quattro brevi domande: cosa mangi, come ti sposti, come la tua casa viene riscaldata e illuminata, e grossomodo quanta roba compri.",
-      "Ogni risposta diventa chilogrammi di CO2 usando fattori di emissione da fonti pubbliche. La dieta usa stime di coorte sottoposte a peer review. Trasporti e riscaldamento usano i fattori di conversione del DEFRA del Regno Unito. L'elettricità usa l'intensità di carbonio della rete del tuo paese secondo l'IEA.",
+      "Ogni risposta diventa chilogrammi di CO2 usando fattori di emissione da fonti pubbliche. La dieta usa stime di coorte sottoposte a peer review. Trasporti e riscaldamento usano i fattori di conversione del DESNZ del Regno Unito. L'elettricità usa l'intensità di carbonio della rete del tuo paese secondo l'Ember (via Our World in Data).",
       "Sommiamo le categorie, dividiamo l'energia domestica per la dimensione del nucleo familiare e arrotondiamo a un decimale.",
       "Il percentile è una stima di dove cade il tuo numero nella distribuzione delle impronte personali del tuo paese, modellata come una log-normale attorno alla media nazionale. È un segnale di posizionamento, non un sondaggio.",
     ],
@@ -215,7 +215,7 @@ const pt: AboutContent = {
     heading: "Como funciona",
     body: [
       "Responde a quatro perguntas breves: o que come, como se desloca, como a sua casa é aquecida e iluminada, e, grosso modo, quantas coisas compra.",
-      "Cada resposta transforma-se em quilogramas de CO2 usando fatores de emissão de fontes públicas. A dieta usa estimativas de coorte revistas por pares. Transportes e aquecimento usam os fatores de conversão do DEFRA do Reino Unido. A eletricidade usa a intensidade de carbono da rede do seu país segundo a IEA.",
+      "Cada resposta transforma-se em quilogramas de CO2 usando fatores de emissão de fontes públicas. A dieta usa estimativas de coorte revistas por pares. Transportes e aquecimento usam os fatores de conversão do DESNZ do Reino Unido. A eletricidade usa a intensidade de carbono da rede do seu país segundo a Ember (via Our World in Data).",
       "Somamos as categorias, dividimos a energia da casa pelo tamanho do agregado e arredondamos a uma casa decimal.",
       "O percentil é uma estimativa de onde o seu número se situa na distribuição das pegadas pessoais do seu país, modelada como uma log-normal em torno da média nacional. É um sinal de posicionamento, não um inquérito.",
     ],
@@ -251,7 +251,7 @@ const ja: AboutContent = {
     heading: "仕組み",
     body: [
       "短い 4 つの質問にお答えいただきます。何を食べるか、どのように移動するか、住まいがどう暖房・照明されるか、そしてだいたいどれくらいの物を買うかです。",
-      "各回答は、公開ソースの排出係数を用いて二酸化炭素のキログラム数に変換されます。食生活は査読済みのコホート推定値を使用します。交通と暖房は英国 DEFRA の換算係数を使用します。電力はあなたの国の送電網の炭素強度を IEA から取得します。",
+      "各回答は、公開ソースの排出係数を用いて二酸化炭素のキログラム数に変換されます。食生活は査読済みのコホート推定値を使用します。交通と暖房は英国 DESNZ の換算係数を使用します。電力はあなたの国の送電網の炭素強度を Ember (via Our World in Data) から取得します。",
       "カテゴリーを合計し、世帯エネルギーを世帯人数で割り、小数第 1 位に丸めます。",
       "パーセンタイルは、あなたの数値が自国の個人カーボンフットプリント分布のどこに位置するかの推定値で、国の平均値を中心とする対数正規分布としてモデル化しています。順位の目安であり、調査値ではありません。",
     ],
@@ -287,7 +287,7 @@ const zhCn: AboutContent = {
     heading: "工作原理",
     body: [
       "你回答四个简短问题：你吃什么、怎么出行、家里如何取暖与照明，以及大致买了多少东西。",
-      "每个答案都会通过公开来源的排放因子换算为千克二氧化碳。饮食使用经同行评议的队列研究估计值。交通与取暖使用英国 DEFRA 的换算系数。电力则按 IEA 提供的本国电网碳强度计算。",
+      "每个答案都会通过公开来源的排放因子换算为千克二氧化碳。饮食使用经同行评议的队列研究估计值。交通与取暖使用英国 DESNZ 的换算系数。电力则按 Ember (via Our World in Data) 提供的本国电网碳强度计算。",
       "我们将各类别求和，把家庭能耗按家庭人数平均，最后保留一位小数。",
       "百分位是一个估计值，表示你的数字在本国个人碳足迹分布中所处的位置，采用以国家均值为中心的对数正态分布建模。它是排名信号，不是调查统计。",
     ],

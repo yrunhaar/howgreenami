@@ -10,17 +10,17 @@ const ROW = (label: string, kgPerKm: number, note?: string) => ({ label, kgPerKm
 
 export default function ActivityTransport() {
   const rows = [
-    ROW("Flight (long-haul)", FLIGHT_KG_CO2_PER_KM.long, "DEFRA, with radiative forcing"),
+    ROW("Flight (long-haul)", FLIGHT_KG_CO2_PER_KM.long, "DESNZ, with radiative forcing"),
     ROW("Flight (medium-haul)", FLIGHT_KG_CO2_PER_KM.medium, "1500-5000 km"),
     ROW("Flight (short-haul)", FLIGHT_KG_CO2_PER_KM.short, "<1500 km"),
-    ROW("Petrol car (alone)", CAR_KG_CO2_PER_KM.petrol, "DEFRA, average"),
+    ROW("Petrol car (alone)", CAR_KG_CO2_PER_KM.petrol, "DESNZ, average"),
     ROW("Petrol car (4 passengers)", CAR_KG_CO2_PER_KM.petrol / 4, "per-person split"),
-    ROW("Plug-in hybrid (alone)", CAR_KG_CO2_PER_KM.plugin_hybrid, "DEFRA"),
-    ROW("Hybrid (alone)", CAR_KG_CO2_PER_KM.hybrid, "DEFRA"),
-    ROW("Bus (per passenger)", TRANSIT_KG_CO2_PER_KM.bus, "DEFRA"),
-    ROW("Taxi (per passenger)", TRANSIT_KG_CO2_PER_KM.taxi, "DEFRA"),
-    ROW("Rail (per passenger)", TRANSIT_KG_CO2_PER_KM.rail, "DEFRA, average"),
-    ROW("Metro (per passenger)", TRANSIT_KG_CO2_PER_KM.metro, "DEFRA"),
+    ROW("Plug-in hybrid (alone)", CAR_KG_CO2_PER_KM.plugin_hybrid, "DESNZ"),
+    ROW("Hybrid (alone)", CAR_KG_CO2_PER_KM.hybrid, "DESNZ"),
+    ROW("Bus (per passenger)", TRANSIT_KG_CO2_PER_KM.bus, "DESNZ"),
+    ROW("Taxi (per passenger)", TRANSIT_KG_CO2_PER_KM.taxi, "DESNZ"),
+    ROW("Rail (per passenger)", TRANSIT_KG_CO2_PER_KM.rail, "DESNZ, average"),
+    ROW("Metro (per passenger)", TRANSIT_KG_CO2_PER_KM.metro, "DESNZ"),
   ];
   rows.sort((a, b) => b.kgPerKm - a.kgPerKm);
   const max = rows[0].kgPerKm;
@@ -90,7 +90,7 @@ export default function ActivityTransport() {
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             <li>
               <a href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024" target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
-                UK DEFRA GHG Reporting Conversion Factors 2024
+                UK DESNZ GHG Reporting Conversion Factors 2024
               </a>
             </li>
             <li>

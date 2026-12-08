@@ -1,0 +1,24 @@
+{
+  "edition": 2024,
+  "publisher": "UK Department for Energy Security and Net Zero (DESNZ)",
+  "title": "Greenhouse gas reporting: conversion factors 2024",
+  "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+  "licence": "Open Government Licence v3.0",
+  "factors": {
+    "car_petrol_kg_km": 0.171,
+    "car_diesel_kg_km": 0.171,
+    "car_hybrid_kg_km": 0.121,
+    "car_plugin_hybrid_kg_km": 0.084,
+    "flight_short_kg_km": 0.158,
+    "flight_medium_kg_km": 0.149,
+    "flight_long_kg_km": 0.146,
+    "transit_bus_kg_km": 0.105,
+    "transit_rail_kg_km": 0.041,
+    "transit_metro_kg_km": 0.029,
+    "transit_taxi_kg_km": 0.15,
+    "heat_gas_kg_kwh": 0.183,
+    "heat_oil_kg_kwh": 0.247,
+    "heat_district_kg_kwh": 0.14,
+    "heat_wood_kg_kwh": 0.02
+  }
+}

@@ -44,7 +44,7 @@ export const fr: Dictionary = {
     legendLow: "Lower",
     legendHigh: "Higher",
     noDataLabel: "No data",
-    source: "Per-capita CO2 from Our World in Data / Global Carbon Project (2022). Grid carbon intensity from IEA Electricity Information.",
+    source: "Per-capita CO2 from Our World in Data / Global Carbon Project. Grid carbon intensity from Ember (via Our World in Data).",
     previewTitle: "Where countries sit on the world map",
     previewCta: "Open the full map",
   },
@@ -66,6 +66,13 @@ export const fr: Dictionary = {
     statTotalSub: "{population} M d'habitants",
     statGridLabel: "Réseau électrique",
     statGridSub: "CO2 par kWh d'électricité",
+    statConsumptionLabel: "CO2 lié à la consommation",
+    statConsumptionSub: "par personne et par an, importations incluses",
+    statGhgLabel: "Tous les gaz à effet de serre",
+    statGhgSub: "tCO2e par personne et par an",
+    sourceLabel: "Source",
+    updatedLabel: "Mis à jour",
+    liveGridLabel: "En direct (réseau GB)",
     historyHeading: "Comment les émissions de {country} ont évolué",
     historyBodyTemplate:
       "Les émissions par habitant de {country} ont atteint un pic de {peakValue} tCO2 en {peakYear}. Aujourd'hui : {todayValue} tCO2. {trend} Sur la même période, la moyenne mondiale est passée de {worldStart} tCO2 en {worldYear} à {worldToday} tCO2 aujourd'hui.",
@@ -299,7 +306,7 @@ export const fr: Dictionary = {
     landingFeatureA: {
       title: "Vos tonnes, dans leur contexte",
       body:
-        "Calculé à partir des facteurs d'émission DEFRA et de l'intensité carbone du réseau électrique de votre pays. Comparé à votre pays, au monde et à l'objectif Paris.",
+        "Calculé à partir des facteurs d'émission DESNZ et de l'intensité carbone du réseau électrique de votre pays. Comparé à votre pays, au monde et à l'objectif Paris.",
     },
     landingFeatureB: {
       title: "Contexte national et historique",
@@ -367,7 +374,7 @@ export const fr: Dictionary = {
       "L'action individuelle fait partie du tableau, pas tout le tableau. Le levier le plus grand est collectif : comment le réseau est construit, comment les villes sont aménagées, comment la pollution est taxée. Voter et la banque où vous êtes façonnent le système dans lequel vous vivez.",
     pdfMethodologyTitle: "Méthodologie",
     pdfMethodologyBody:
-      "Alimentation d'après Scarborough et al. 2023 (Nature Food). Transport et chauffage d'après les Greenhouse Gas Reporting Conversion Factors 2024 de DEFRA (Royaume-Uni). Émissions nationales par habitant d'après Our World in Data / Global Carbon Project 2022. Intensité du réseau électrique d'après IEA Electricity Information 2023. Le calcul s'exécute entièrement dans le navigateur ; rien n'est envoyé à un serveur.",
+      "Alimentation d'après Scarborough et al. 2023 (Nature Food). Transport et chauffage d'après les Greenhouse Gas Reporting Conversion Factors 2024 de DESNZ (Royaume-Uni). Émissions nationales par habitant d'après Our World in Data / Global Carbon Project. Intensité du réseau électrique d'après Ember (via Our World in Data). Le calcul s'exécute entièrement dans le navigateur ; rien n'est envoyé à un serveur.",
     pdfTipTitle: "Vous avez aimé ce rapport ?",
     pdfTipBody:
       "Il est gratuit et sans publicité. S'il est utile, un petit pourboire sur Ko-fi me permet de continuer à construire des outils pédagogiques ouverts.",

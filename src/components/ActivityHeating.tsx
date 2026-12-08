@@ -11,8 +11,8 @@ export default function ActivityHeating() {
   const fuelRows = [
     { name: "Heat pump (electric, mild climate, COP 3)", factor: 0.061, note: "kg CO2 per kWh of heat delivered, on a typical EU grid" },
     { name: "District heating (EU average)", factor: HEATING_KG_CO2_PER_KWH.district, note: "varies widely by country" },
-    { name: "Natural gas boiler", factor: HEATING_KG_CO2_PER_KWH.gas, note: "DEFRA 2024" },
-    { name: "Oil boiler", factor: HEATING_KG_CO2_PER_KWH.oil, note: "DEFRA 2024" },
+    { name: "Natural gas boiler", factor: HEATING_KG_CO2_PER_KWH.gas, note: "DESNZ 2024" },
+    { name: "Oil boiler", factor: HEATING_KG_CO2_PER_KWH.oil, note: "DESNZ 2024" },
     { name: "Wood / biomass", factor: HEATING_KG_CO2_PER_KWH.wood, note: "short-cycle, treated as non-fossil" },
   ] as const;
 
@@ -31,7 +31,7 @@ export default function ActivityHeating() {
             Per-kWh emissions, by fuel
           </h2>
           <p className="text-text-secondary leading-relaxed mb-4">
-            DEFRA factors per kWh of heat delivered to the home (gas/oil) or per kWh of heat output (heat pump / district).
+            DESNZ factors per kWh of heat delivered to the home (gas/oil) or per kWh of heat output (heat pump / district).
           </p>
           <div className="overflow-x-auto rounded-2xl border border-border-subtle bg-bg-card shadow-card">
             <table className="w-full text-sm">
@@ -129,12 +129,12 @@ export default function ActivityHeating() {
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             <li>
               <a href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024" target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
-                UK DEFRA GHG Reporting Conversion Factors 2024
+                UK DESNZ GHG Reporting Conversion Factors 2024
               </a>
             </li>
             <li>
-              <a href="https://www.iea.org/data-and-statistics/data-product/electricity-information" target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
-                IEA Electricity Information
+              <a href="https://ourworldindata.org/grapher/carbon-intensity-electricity" target="_blank" rel="noopener noreferrer" className="text-accent-periwinkle hover:underline">
+                Ember (via Our World in Data)
               </a> — country grid carbon intensity.
             </li>
           </ul>

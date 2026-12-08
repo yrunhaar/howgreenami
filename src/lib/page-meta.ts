@@ -56,7 +56,7 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
   const strings = SEO_META[locale];
   return buildMetadata({
     ...common(locale, `/${countrySlug}`),
-    title: interpolate(strings.countryTitle, vars),
+    title: interpolate(country.grammar === "neutral" ? strings.countryTitleNeutral : strings.countryTitle, vars),
     description: interpolate(strings.countryDescription, vars),
   });
 }

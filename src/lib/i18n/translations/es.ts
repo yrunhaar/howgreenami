@@ -44,7 +44,7 @@ export const es: Dictionary = {
     legendLow: "Lower",
     legendHigh: "Higher",
     noDataLabel: "No data",
-    source: "Per-capita CO2 from Our World in Data / Global Carbon Project (2022). Grid carbon intensity from IEA Electricity Information.",
+    source: "Per-capita CO2 from Our World in Data / Global Carbon Project. Grid carbon intensity from Ember (via Our World in Data).",
     previewTitle: "Where countries sit on the world map",
     previewCta: "Open the full map",
   },
@@ -66,6 +66,13 @@ export const es: Dictionary = {
     statTotalSub: "{population} M de habitantes",
     statGridLabel: "Red eléctrica",
     statGridSub: "CO2 por kWh de electricidad",
+    statConsumptionLabel: "CO2 basado en el consumo",
+    statConsumptionSub: "por persona y año, con importaciones",
+    statGhgLabel: "Todos los gases de efecto invernadero",
+    statGhgSub: "tCO2e por persona y año",
+    sourceLabel: "Fuente",
+    updatedLabel: "Actualizado",
+    liveGridLabel: "Ahora mismo (red de GB)",
     historyHeading: "Cómo cambiaron las emisiones de {country} con el tiempo",
     historyBodyTemplate:
       "Las emisiones per cápita de {country} alcanzaron su máximo de {peakValue} tCO2 en {peakYear}. Hoy: {todayValue} tCO2. {trend} La media mundial pasó de {worldStart} tCO2 en {worldYear} a {worldToday} tCO2 hoy.",
@@ -299,7 +306,7 @@ export const es: Dictionary = {
     landingFeatureA: {
       title: "Tus toneladas, en contexto",
       body:
-        "Calculado a partir de los factores de emisión de DEFRA y la intensidad de carbono de la red eléctrica de tu país. Comparado con tu país, el mundo y el objetivo París.",
+        "Calculado a partir de los factores de emisión de DESNZ y la intensidad de carbono de la red eléctrica de tu país. Comparado con tu país, el mundo y el objetivo París.",
     },
     landingFeatureB: {
       title: "Contexto nacional e histórico",
@@ -367,7 +374,7 @@ export const es: Dictionary = {
       "La acción individual es parte del cuadro, no todo el cuadro. La palanca más grande es colectiva: cómo se construye la red, cómo se planifican las ciudades, cómo se grava la contaminación. Votar y dónde tienes el banco moldean el sistema en el que vives.",
     pdfMethodologyTitle: "Metodología",
     pdfMethodologyBody:
-      "Dieta de Scarborough et al. 2023 (Nature Food). Transporte y calefacción de los Greenhouse Gas Reporting Conversion Factors 2024 de DEFRA (Reino Unido). Emisiones nacionales per cápita de Our World in Data / Global Carbon Project 2022. Intensidad de la red eléctrica de IEA Electricity Information 2023. El cálculo se realiza íntegramente en el navegador; no se envía nada a ningún servidor.",
+      "Dieta de Scarborough et al. 2023 (Nature Food). Transporte y calefacción de los Greenhouse Gas Reporting Conversion Factors 2024 de DESNZ (Reino Unido). Emisiones nacionales per cápita de Our World in Data / Global Carbon Project. Intensidad de la red eléctrica de Ember (via Our World in Data). El cálculo se realiza íntegramente en el navegador; no se envía nada a ningún servidor.",
     pdfTipTitle: "¿Te ha sido útil este informe?",
     pdfTipBody:
       "Es gratis y sin publicidad. Si te resulta útil, una pequeña aportación en Ko-fi me permite seguir construyendo herramientas educativas abiertas.",

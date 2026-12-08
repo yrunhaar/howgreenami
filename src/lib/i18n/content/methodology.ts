@@ -33,7 +33,7 @@ const en: MethodologyContent = {
     {
       heading: "2. Driving",
       body: [
-        "Per-km factors from UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Per-km factors from UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
         "Petrol/diesel average: 0.171 kg CO2e/km. Hybrid: 0.121. Plug-in hybrid: 0.084.",
         "For electric cars we apply 0.18 kWh/km consumption and multiply by your country's grid carbon intensity, so the same EV in France emits roughly 6x less than in Poland.",
       ],
@@ -41,14 +41,14 @@ const en: MethodologyContent = {
     {
       heading: "3. Flying",
       body: [
-        "Per-passenger-km factors from DEFRA, including a 1.9x multiplier for non-CO2 high-altitude effects (radiative forcing): short 0.158, medium 0.149, long 0.146 kg CO2e/passenger-km.",
+        "Per-passenger-km factors from DESNZ, including a 1.9x multiplier for non-CO2 high-altitude effects (radiative forcing): short 0.158, medium 0.149, long 0.146 kg CO2e/passenger-km.",
         "Typical round-trip distances: short 1500 km, medium 5000 km, long 18000 km. So one long-haul return is roughly 2.6 tCO2 by itself.",
       ],
     },
     {
       heading: "4. Home heating + electricity",
       body: [
-        "Heating fuels (DEFRA, kg CO2e/kWh): natural gas 0.183, oil 0.247, district heat 0.140 (EU average), wood/biomass 0.020 (short-cycle).",
+        "Heating fuels (DESNZ, kg CO2e/kWh): natural gas 0.183, oil 0.247, district heat 0.140 (EU average), wood/biomass 0.020 (short-cycle).",
         "If your heating is electric, we apply your country's grid intensity instead. Electric resistive heating in France emits ~3 g CO2/kWh of heat; in Poland it emits ~119 g.",
         "Defaults if you skip the kWh fields: 12,000 kWh/yr heating, 3,800 kWh/yr electricity. Both are then divided by household size.",
       ],
@@ -65,7 +65,7 @@ const en: MethodologyContent = {
       body: [
         "Per-capita country averages are territorial CO2 (production-based) for 2022 from the Global Carbon Project via Our World in Data. Consumption-based (importing the embodied carbon of imports) values would be a few percent higher for net importers like the UK and a few percent lower for big exporters like China.",
         "Population values are from the World Bank for 2023.",
-        "Grid carbon intensity is from IEA Electricity Information for 2023.",
+        "Grid carbon intensity is from Ember (via Our World in Data).",
       ],
     },
     {
@@ -88,7 +88,7 @@ const en: MethodologyContent = {
       note: "Source for the OWID country series.",
     },
     {
-      title: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
       note: "Activity emission factors for transport, fuels, heating. Open Government Licence v3.0.",
     },
@@ -103,8 +103,8 @@ const en: MethodologyContent = {
       note: "Foundational meta-analysis of food-system emissions.",
     },
     {
-      title: "IEA Electricity Information",
-      url: "https://www.iea.org/data-and-statistics/data-product/electricity-information",
+      title: "Ember (via Our World in Data)",
+      url: "https://ourworldindata.org/grapher/carbon-intensity-electricity",
       note: "Country-level grid carbon intensity.",
     },
     {
@@ -150,7 +150,7 @@ const es: MethodologyContent = {
     {
       heading: "2. Conducción",
       body: [
-        "Factores por km de los UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Factores por km de los UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
         "Gasolina/diésel media: 0,171 kg CO2e/km. Híbrido: 0,121. Híbrido enchufable: 0,084.",
         "Para coches eléctricos aplicamos un consumo de 0,18 kWh/km y lo multiplicamos por la intensidad de carbono de la red de tu país, de modo que el mismo coche eléctrico en Francia emite cerca de 6 veces menos que en Polonia.",
       ],
@@ -158,14 +158,14 @@ const es: MethodologyContent = {
     {
       heading: "3. Vuelos",
       body: [
-        "Factores por pasajero-km de DEFRA, incluyendo un multiplicador 1,9x por los efectos no-CO2 a gran altitud (forzamiento radiativo): corto 0,158, medio 0,149, largo 0,146 kg CO2e/pasajero-km.",
+        "Factores por pasajero-km de DESNZ, incluyendo un multiplicador 1,9x por los efectos no-CO2 a gran altitud (forzamiento radiativo): corto 0,158, medio 0,149, largo 0,146 kg CO2e/pasajero-km.",
         "Distancias típicas de ida y vuelta: corto 1500 km, medio 5000 km, largo 18000 km. Así, un solo vuelo de largo recorrido ida y vuelta supone por sí mismo unas 2,6 tCO2.",
       ],
     },
     {
       heading: "4. Calefacción del hogar + electricidad",
       body: [
-        "Combustibles de calefacción (DEFRA, kg CO2e/kWh): gas natural 0,183, gasóleo 0,247, calefacción de distrito 0,140 (media UE), madera/biomasa 0,020 (ciclo corto).",
+        "Combustibles de calefacción (DESNZ, kg CO2e/kWh): gas natural 0,183, gasóleo 0,247, calefacción de distrito 0,140 (media UE), madera/biomasa 0,020 (ciclo corto).",
         "Si tu calefacción es eléctrica, aplicamos en su lugar la intensidad de la red de tu país. La calefacción eléctrica resistiva en Francia emite ~3 g CO2/kWh de calor; en Polonia emite ~119 g.",
         "Valores por defecto si te saltas los campos de kWh: 12.000 kWh/año de calefacción, 3.800 kWh/año de electricidad. Después se dividen entre el tamaño del hogar.",
       ],
@@ -182,7 +182,7 @@ const es: MethodologyContent = {
       body: [
         "Las medias per cápita por país son CO2 territorial (basado en producción) para 2022, del Global Carbon Project vía Our World in Data. Los valores basados en consumo (que añaden el carbono incorporado en las importaciones) serían algunos puntos porcentuales mayores para importadores netos como el Reino Unido, y algunos puntos menores para grandes exportadores como China.",
         "Los datos de población son del Banco Mundial para 2023.",
-        "La intensidad de carbono de la red proviene de IEA Electricity Information para 2023.",
+        "La intensidad de carbono de la red proviene de Ember (via Our World in Data).",
       ],
     },
     {
@@ -205,7 +205,7 @@ const es: MethodologyContent = {
       note: "Fuente de la serie por país de OWID.",
     },
     {
-      title: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
       note: "Factores de emisión por actividad para transporte, combustibles y calefacción. Open Government Licence v3.0.",
     },
@@ -220,8 +220,8 @@ const es: MethodologyContent = {
       note: "Metaanálisis fundacional de las emisiones del sistema alimentario.",
     },
     {
-      title: "IEA Electricity Information",
-      url: "https://www.iea.org/data-and-statistics/data-product/electricity-information",
+      title: "Ember (via Our World in Data)",
+      url: "https://ourworldindata.org/grapher/carbon-intensity-electricity",
       note: "Intensidad de carbono de la red por país.",
     },
     {
@@ -267,7 +267,7 @@ const de: MethodologyContent = {
     {
       heading: "2. Autofahren",
       body: [
-        "Faktoren pro km aus den UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Faktoren pro km aus den UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
         "Benzin/Diesel im Mittel: 0,171 kg CO2e/km. Hybrid: 0,121. Plug-in-Hybrid: 0,084.",
         "Für Elektroautos setzen wir 0,18 kWh/km Verbrauch an und multiplizieren mit der Netz-CO2-Intensität Ihres Landes, sodass dasselbe E-Auto in Frankreich rund 6-mal weniger emittiert als in Polen.",
       ],
@@ -275,14 +275,14 @@ const de: MethodologyContent = {
     {
       heading: "3. Fliegen",
       body: [
-        "Faktoren pro Passagier-km von DEFRA, inklusive eines 1,9x-Multiplikators für Nicht-CO2-Effekte in großer Höhe (Strahlungsantrieb): kurz 0,158, mittel 0,149, lang 0,146 kg CO2e/Passagier-km.",
+        "Faktoren pro Passagier-km von DESNZ, inklusive eines 1,9x-Multiplikators für Nicht-CO2-Effekte in großer Höhe (Strahlungsantrieb): kurz 0,158, mittel 0,149, lang 0,146 kg CO2e/Passagier-km.",
         "Typische Hin- und Rückflugdistanzen: kurz 1500 km, mittel 5000 km, lang 18000 km. Ein einziger Langstrecken-Rückflug schlägt also bereits mit etwa 2,6 tCO2 zu Buche.",
       ],
     },
     {
       heading: "4. Heizen + Strom zu Hause",
       body: [
-        "Heizenergieträger (DEFRA, kg CO2e/kWh): Erdgas 0,183, Heizöl 0,247, Fernwärme 0,140 (EU-Mittel), Holz/Biomasse 0,020 (Kurzzyklus).",
+        "Heizenergieträger (DESNZ, kg CO2e/kWh): Erdgas 0,183, Heizöl 0,247, Fernwärme 0,140 (EU-Mittel), Holz/Biomasse 0,020 (Kurzzyklus).",
         "Wenn Sie elektrisch heizen, nutzen wir stattdessen die Netzintensität Ihres Landes. Eine elektrische Widerstandsheizung emittiert in Frankreich ~3 g CO2/kWh Wärme; in Polen ~119 g.",
         "Standardwerte, falls Sie die kWh-Felder leer lassen: 12.000 kWh/Jahr Heizung, 3.800 kWh/Jahr Strom. Beide werden dann durch die Haushaltsgröße geteilt.",
       ],
@@ -299,7 +299,7 @@ const de: MethodologyContent = {
       body: [
         "Pro-Kopf-Länderdurchschnitte sind territoriale CO2-Emissionen (produktionsbasiert) für 2022 aus dem Global Carbon Project über Our World in Data. Konsumbasierte Werte (mit dem in Importen verkörperten Kohlenstoff) wären für Nettoimporteure wie das Vereinigte Königreich einige Prozent höher und für große Exporteure wie China einige Prozent niedriger.",
         "Bevölkerungswerte stammen von der Weltbank für 2023.",
-        "Die Netz-CO2-Intensität stammt aus IEA Electricity Information für 2023.",
+        "Die Netz-CO2-Intensität stammt aus Ember (via Our World in Data).",
       ],
     },
     {
@@ -322,7 +322,7 @@ const de: MethodologyContent = {
       note: "Quelle der OWID-Länderzeitreihe.",
     },
     {
-      title: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
       note: "Aktivitätsemissionsfaktoren für Verkehr, Brennstoffe, Heizung. Open Government Licence v3.0.",
     },
@@ -337,8 +337,8 @@ const de: MethodologyContent = {
       note: "Grundlegende Metaanalyse der Emissionen des Lebensmittelsystems.",
     },
     {
-      title: "IEA Electricity Information",
-      url: "https://www.iea.org/data-and-statistics/data-product/electricity-information",
+      title: "Ember (via Our World in Data)",
+      url: "https://ourworldindata.org/grapher/carbon-intensity-electricity",
       note: "Netz-CO2-Intensität auf Länderebene.",
     },
     {
@@ -384,7 +384,7 @@ const fr: MethodologyContent = {
     {
       heading: "2. Voiture",
       body: [
-        "Facteurs par km issus des UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024 :",
+        "Facteurs par km issus des UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024 :",
         "Essence/diesel moyen : 0,171 kg CO2e/km. Hybride : 0,121. Hybride rechargeable : 0,084.",
         "Pour les voitures électriques, nous appliquons une consommation de 0,18 kWh/km et multiplions par l'intensité carbone du réseau de votre pays, de sorte que la même voiture électrique en France émet environ 6 fois moins qu'en Pologne.",
       ],
@@ -392,14 +392,14 @@ const fr: MethodologyContent = {
     {
       heading: "3. Avion",
       body: [
-        "Facteurs par passager-km de DEFRA, incluant un multiplicateur 1,9x pour les effets non-CO2 en haute altitude (forçage radiatif) : court 0,158, moyen 0,149, long 0,146 kg CO2e/passager-km.",
+        "Facteurs par passager-km de DESNZ, incluant un multiplicateur 1,9x pour les effets non-CO2 en haute altitude (forçage radiatif) : court 0,158, moyen 0,149, long 0,146 kg CO2e/passager-km.",
         "Distances aller-retour typiques : court 1500 km, moyen 5000 km, long 18000 km. Ainsi, un seul vol long-courrier aller-retour pèse à lui seul environ 2,6 tCO2.",
       ],
     },
     {
       heading: "4. Chauffage + électricité du logement",
       body: [
-        "Combustibles de chauffage (DEFRA, kg CO2e/kWh) : gaz naturel 0,183, fioul 0,247, chauffage urbain 0,140 (moyenne UE), bois/biomasse 0,020 (cycle court).",
+        "Combustibles de chauffage (DESNZ, kg CO2e/kWh) : gaz naturel 0,183, fioul 0,247, chauffage urbain 0,140 (moyenne UE), bois/biomasse 0,020 (cycle court).",
         "Si votre chauffage est électrique, nous appliquons à la place l'intensité du réseau de votre pays. Le chauffage électrique par effet Joule en France émet ~3 g CO2/kWh de chaleur ; en Pologne, ~119 g.",
         "Valeurs par défaut si vous laissez les champs kWh vides : 12 000 kWh/an de chauffage, 3 800 kWh/an d'électricité. Toutes deux sont ensuite divisées par la taille du foyer.",
       ],
@@ -416,7 +416,7 @@ const fr: MethodologyContent = {
       body: [
         "Les moyennes par habitant et par pays sont les émissions territoriales de CO2 (basées sur la production) pour 2022, issues du Global Carbon Project via Our World in Data. Les valeurs basées sur la consommation (qui ajoutent le carbone incorporé dans les importations) seraient quelques pour cent plus élevées pour les importateurs nets comme le Royaume-Uni, et quelques pour cent plus faibles pour les grands exportateurs comme la Chine.",
         "Les valeurs de population proviennent de la Banque mondiale pour 2023.",
-        "L'intensité carbone du réseau provient d'IEA Electricity Information pour 2023.",
+        "L'intensité carbone du réseau provient d'Ember (via Our World in Data).",
       ],
     },
     {
@@ -439,7 +439,7 @@ const fr: MethodologyContent = {
       note: "Source de la série par pays d'OWID.",
     },
     {
-      title: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
       note: "Facteurs d'émission d'activité pour les transports, combustibles, chauffage. Open Government Licence v3.0.",
     },
@@ -454,8 +454,8 @@ const fr: MethodologyContent = {
       note: "Méta-analyse fondatrice des émissions du système alimentaire.",
     },
     {
-      title: "IEA Electricity Information",
-      url: "https://www.iea.org/data-and-statistics/data-product/electricity-information",
+      title: "Ember (via Our World in Data)",
+      url: "https://ourworldindata.org/grapher/carbon-intensity-electricity",
       note: "Intensité carbone du réseau par pays.",
     },
     {
@@ -501,7 +501,7 @@ const it: MethodologyContent = {
     {
       heading: "2. Auto",
       body: [
-        "Fattori per km dai UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Fattori per km dai UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
         "Benzina/diesel media: 0,171 kg CO2e/km. Ibrida: 0,121. Ibrida plug-in: 0,084.",
         "Per le auto elettriche applichiamo un consumo di 0,18 kWh/km e moltiplichiamo per l'intensità di carbonio della rete del tuo paese, così la stessa auto elettrica in Francia emette circa 6 volte meno che in Polonia.",
       ],
@@ -509,14 +509,14 @@ const it: MethodologyContent = {
     {
       heading: "3. Volo",
       body: [
-        "Fattori per passeggero-km di DEFRA, incluso un moltiplicatore 1,9x per gli effetti non-CO2 ad alta quota (forzante radiativo): corto 0,158, medio 0,149, lungo 0,146 kg CO2e/passeggero-km.",
+        "Fattori per passeggero-km di DESNZ, incluso un moltiplicatore 1,9x per gli effetti non-CO2 ad alta quota (forzante radiativo): corto 0,158, medio 0,149, lungo 0,146 kg CO2e/passeggero-km.",
         "Distanze tipiche andata e ritorno: corto 1500 km, medio 5000 km, lungo 18000 km. Quindi un singolo volo a lungo raggio andata e ritorno pesa di per sé circa 2,6 tCO2.",
       ],
     },
     {
       heading: "4. Riscaldamento + elettricità domestica",
       body: [
-        "Combustibili di riscaldamento (DEFRA, kg CO2e/kWh): gas naturale 0,183, gasolio 0,247, teleriscaldamento 0,140 (media UE), legna/biomassa 0,020 (ciclo breve).",
+        "Combustibili di riscaldamento (DESNZ, kg CO2e/kWh): gas naturale 0,183, gasolio 0,247, teleriscaldamento 0,140 (media UE), legna/biomassa 0,020 (ciclo breve).",
         "Se il tuo riscaldamento è elettrico, applichiamo invece l'intensità della rete del tuo paese. Il riscaldamento elettrico a resistenza in Francia emette ~3 g CO2/kWh di calore; in Polonia ~119 g.",
         "Valori predefiniti se salti i campi kWh: 12.000 kWh/anno di riscaldamento, 3.800 kWh/anno di elettricità. Entrambi vengono poi divisi per la dimensione del nucleo familiare.",
       ],
@@ -533,7 +533,7 @@ const it: MethodologyContent = {
       body: [
         "Le medie pro capite per paese sono CO2 territoriali (basate sulla produzione) per il 2022, dal Global Carbon Project tramite Our World in Data. I valori basati sui consumi (che aggiungono il carbonio incorporato nelle importazioni) sarebbero qualche punto percentuale più alti per importatori netti come il Regno Unito e qualche punto più bassi per grandi esportatori come la Cina.",
         "I dati di popolazione sono della Banca Mondiale per il 2023.",
-        "L'intensità di carbonio della rete proviene da IEA Electricity Information per il 2023.",
+        "L'intensità di carbonio della rete proviene da Ember (via Our World in Data).",
       ],
     },
     {
@@ -556,7 +556,7 @@ const it: MethodologyContent = {
       note: "Fonte della serie per paese di OWID.",
     },
     {
-      title: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
       note: "Fattori di emissione per attività relativi a trasporti, combustibili, riscaldamento. Open Government Licence v3.0.",
     },
@@ -571,8 +571,8 @@ const it: MethodologyContent = {
       note: "Meta-analisi fondante delle emissioni del sistema alimentare.",
     },
     {
-      title: "IEA Electricity Information",
-      url: "https://www.iea.org/data-and-statistics/data-product/electricity-information",
+      title: "Ember (via Our World in Data)",
+      url: "https://ourworldindata.org/grapher/carbon-intensity-electricity",
       note: "Intensità di carbonio della rete a livello di paese.",
     },
     {
@@ -618,7 +618,7 @@ const pt: MethodologyContent = {
     {
       heading: "2. Conduzir",
       body: [
-        "Fatores por km dos UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024:",
+        "Fatores por km dos UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024:",
         "Gasolina/gasóleo média: 0,171 kg CO2e/km. Híbrido: 0,121. Híbrido plug-in: 0,084.",
         "Para carros elétricos aplicamos um consumo de 0,18 kWh/km e multiplicamos pela intensidade de carbono da rede do seu país, pelo que o mesmo elétrico em França emite cerca de 6 vezes menos do que na Polónia.",
       ],
@@ -626,14 +626,14 @@ const pt: MethodologyContent = {
     {
       heading: "3. Voar",
       body: [
-        "Fatores por passageiro-km da DEFRA, incluindo um multiplicador de 1,9x para os efeitos não-CO2 a grande altitude (forçamento radiativo): curto 0,158, médio 0,149, longo 0,146 kg CO2e/passageiro-km.",
+        "Fatores por passageiro-km da DESNZ, incluindo um multiplicador de 1,9x para os efeitos não-CO2 a grande altitude (forçamento radiativo): curto 0,158, médio 0,149, longo 0,146 kg CO2e/passageiro-km.",
         "Distâncias típicas ida e volta: curto 1500 km, médio 5000 km, longo 18000 km. Assim, um único voo de longo curso ida e volta representa por si só cerca de 2,6 tCO2.",
       ],
     },
     {
       heading: "4. Aquecimento + eletricidade da casa",
       body: [
-        "Combustíveis de aquecimento (DEFRA, kg CO2e/kWh): gás natural 0,183, gasóleo de aquecimento 0,247, aquecimento urbano 0,140 (média UE), lenha/biomassa 0,020 (ciclo curto).",
+        "Combustíveis de aquecimento (DESNZ, kg CO2e/kWh): gás natural 0,183, gasóleo de aquecimento 0,247, aquecimento urbano 0,140 (média UE), lenha/biomassa 0,020 (ciclo curto).",
         "Se o seu aquecimento for elétrico, aplicamos antes a intensidade da rede do seu país. O aquecimento elétrico por resistência em França emite ~3 g CO2/kWh de calor; na Polónia ~119 g.",
         "Valores por defeito se saltar os campos kWh: 12.000 kWh/ano de aquecimento, 3.800 kWh/ano de eletricidade. Ambos são depois divididos pelo tamanho do agregado.",
       ],
@@ -650,7 +650,7 @@ const pt: MethodologyContent = {
       body: [
         "As médias per capita por país são CO2 territoriais (com base na produção) para 2022, do Global Carbon Project via Our World in Data. Os valores baseados no consumo (que somam o carbono incorporado nas importações) seriam alguns pontos percentuais maiores para importadores líquidos como o Reino Unido e alguns pontos menores para grandes exportadores como a China.",
         "Os valores de população são do Banco Mundial para 2023.",
-        "A intensidade de carbono da rede provém de IEA Electricity Information para 2023.",
+        "A intensidade de carbono da rede provém de Ember (via Our World in Data).",
       ],
     },
     {
@@ -673,7 +673,7 @@ const pt: MethodologyContent = {
       note: "Fonte da série por país do OWID.",
     },
     {
-      title: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
       note: "Fatores de emissão por atividade para transportes, combustíveis e aquecimento. Open Government Licence v3.0.",
     },
@@ -688,8 +688,8 @@ const pt: MethodologyContent = {
       note: "Meta-análise fundadora das emissões do sistema alimentar.",
     },
     {
-      title: "IEA Electricity Information",
-      url: "https://www.iea.org/data-and-statistics/data-product/electricity-information",
+      title: "Ember (via Our World in Data)",
+      url: "https://ourworldindata.org/grapher/carbon-intensity-electricity",
       note: "Intensidade de carbono da rede ao nível de cada país.",
     },
     {
@@ -735,7 +735,7 @@ const ja: MethodologyContent = {
     {
       heading: "2. 自動車",
       body: [
-        "km あたりの係数は UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024 から取得しています。",
+        "km あたりの係数は UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024 から取得しています。",
         "ガソリン/ディーゼル平均: 0.171 kg CO2e/km。ハイブリッド: 0.121。プラグインハイブリッド: 0.084。",
         "電気自動車については 0.18 kWh/km の消費量を用い、あなたの国の電力網の炭素強度を掛け合わせます。そのため同じ電気自動車でも、フランスでの排出量はポーランドの約 6 分の 1 になります。",
       ],
@@ -743,14 +743,14 @@ const ja: MethodologyContent = {
     {
       heading: "3. 飛行機",
       body: [
-        "DEFRA による旅客 km あたりの係数で、高高度の非 CO2 効果 (放射強制力) について 1.9x の補正を含みます。短距離 0.158、中距離 0.149、長距離 0.146 kg CO2e/旅客 km。",
+        "DESNZ による旅客 km あたりの係数で、高高度の非 CO2 効果 (放射強制力) について 1.9x の補正を含みます。短距離 0.158、中距離 0.149、長距離 0.146 kg CO2e/旅客 km。",
         "往復距離の目安: 短距離 1500 km、中距離 5000 km、長距離 18000 km。長距離往復 1 回だけで約 2.6 tCO2 になります。",
       ],
     },
     {
       heading: "4. 家庭の暖房 + 電力",
       body: [
-        "暖房用燃料 (DEFRA、kg CO2e/kWh): 都市ガス 0.183、灯油 0.247、地域熱供給 0.140 (EU 平均)、薪/バイオマス 0.020 (短期循環)。",
+        "暖房用燃料 (DESNZ、kg CO2e/kWh): 都市ガス 0.183、灯油 0.247、地域熱供給 0.140 (EU 平均)、薪/バイオマス 0.020 (短期循環)。",
         "暖房が電気の場合は、代わりにあなたの国の電力網強度を適用します。電気抵抗暖房はフランスでは熱 1 kWh あたり約 3 g CO2、ポーランドでは約 119 g を排出します。",
         "kWh の入力をスキップした場合のデフォルト値: 暖房 12,000 kWh/年、電気 3,800 kWh/年。いずれも世帯人数で割ります。",
       ],
@@ -767,7 +767,7 @@ const ja: MethodologyContent = {
       body: [
         "国別 1 人あたり平均は、領域内 CO2 (生産ベース) で 2022 年のもの、出典は Global Carbon Project (Our World in Data 経由)。消費ベース (輸入品の体化炭素を含める) の値だと、英国のような純輸入国では数 % 高く、中国のような大輸出国では数 % 低くなります。",
         "人口は世界銀行 2023 年のデータです。",
-        "電力網の炭素強度は IEA Electricity Information 2023 年版を用いています。",
+        "電力網の炭素強度は Ember (via Our World in Data)を用いています。",
       ],
     },
     {
@@ -790,7 +790,7 @@ const ja: MethodologyContent = {
       note: "OWID 国別シリーズの一次ソース。",
     },
     {
-      title: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
       note: "交通、燃料、暖房に関する活動排出係数。Open Government Licence v3.0。",
     },
@@ -805,8 +805,8 @@ const ja: MethodologyContent = {
       note: "食料システム排出に関する基礎的なメタ分析。",
     },
     {
-      title: "IEA Electricity Information",
-      url: "https://www.iea.org/data-and-statistics/data-product/electricity-information",
+      title: "Ember (via Our World in Data)",
+      url: "https://ourworldindata.org/grapher/carbon-intensity-electricity",
       note: "国別の電力網炭素強度。",
     },
     {
@@ -852,7 +852,7 @@ const zhCn: MethodologyContent = {
     {
       heading: "2. 开车",
       body: [
-        "每公里系数取自 UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024：",
+        "每公里系数取自 UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024：",
         "汽油/柴油平均：0.171 kg CO2e/km。混合动力：0.121。插电式混合动力：0.084。",
         "对于电动汽车，我们采用 0.18 kWh/km 的耗电量，并乘以你所在国家电网的碳强度，因此同一辆电动车在法国的排放约比波兰少 6 倍。",
       ],
@@ -860,14 +860,14 @@ const zhCn: MethodologyContent = {
     {
       heading: "3. 飞行",
       body: [
-        "每旅客公里系数取自 DEFRA，并对高空非 CO2 效应（辐射强迫）使用 1.9x 倍数：短途 0.158、中途 0.149、长途 0.146 kg CO2e/旅客公里。",
+        "每旅客公里系数取自 DESNZ，并对高空非 CO2 效应（辐射强迫）使用 1.9x 倍数：短途 0.158、中途 0.149、长途 0.146 kg CO2e/旅客公里。",
         "典型往返距离：短途 1500 km、中途 5000 km、长途 18000 km。所以一次长途往返本身就约为 2.6 tCO2。",
       ],
     },
     {
       heading: "4. 家庭取暖 + 电力",
       body: [
-        "取暖燃料 (DEFRA, kg CO2e/kWh)：天然气 0.183、燃油 0.247、区域供暖 0.140 (欧盟均值)、木材/生物质 0.020 (短周期)。",
+        "取暖燃料 (DESNZ, kg CO2e/kWh)：天然气 0.183、燃油 0.247、区域供暖 0.140 (欧盟均值)、木材/生物质 0.020 (短周期)。",
         "若你使用电取暖，则改为乘以你所在国家的电网强度。电阻式电取暖在法国每 kWh 热量排放约 3 g CO2；在波兰约为 119 g。",
         "若你跳过 kWh 字段，默认值为：取暖 12,000 kWh/年、电力 3,800 kWh/年。两者随后再除以家庭人数。",
       ],
@@ -884,7 +884,7 @@ const zhCn: MethodologyContent = {
       body: [
         "各国人均均值采用 2022 年的领土排放（生产口径）CO2，来源是 Global Carbon Project（经 Our World in Data 提供）。基于消费的数据（把进口品所体现的碳计入）会让英国这样的净进口国高出几个百分点，让中国这样的大出口国低几个百分点。",
         "人口数据来自 2023 年的世界银行。",
-        "电网碳强度来自 IEA Electricity Information 2023 年。",
+        "电网碳强度来自 Ember (via Our World in Data) 年。",
       ],
     },
     {
@@ -907,7 +907,7 @@ const zhCn: MethodologyContent = {
       note: "OWID 国别序列的源头。",
     },
     {
-      title: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024",
+      title: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024",
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
       note: "交通、燃料、取暖等活动排放系数。Open Government Licence v3.0。",
     },
@@ -922,8 +922,8 @@ const zhCn: MethodologyContent = {
       note: "食物系统排放的奠基性元分析。",
     },
     {
-      title: "IEA Electricity Information",
-      url: "https://www.iea.org/data-and-statistics/data-product/electricity-information",
+      title: "Ember (via Our World in Data)",
+      url: "https://ourworldindata.org/grapher/carbon-intensity-electricity",
       note: "各国电网碳强度。",
     },
     {

@@ -1,0 +1,17 @@
+{
+  "dataset": "owid-consumption",
+  "source_id": "owid-consumption",
+  "source_url": "https://ourworldindata.org/grapher/consumption-co2-per-capita",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "71957906b7271303164e0ad91dbb9d3e62c34e6d8a6a4cdd056923cf249a1051",
+  "snapshot_sha256": "98bf8173c3e2b98ebc22b5ea8e0b375c40d84575ac28f63774b4436895ffe21b",
+  "rows": 121,
+  "countries": 121,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

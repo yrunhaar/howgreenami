@@ -16,6 +16,8 @@ export interface SeoStrings {
   readonly brand: string;
   readonly homeTitle: string;
   readonly countryTitle: string;
+  /** Grammar-free title for countries without curated in/of phrases. */
+  readonly countryTitleNeutral: string;
   readonly countryDescription: string;
   readonly sections: Readonly<Record<Section, SectionMeta>>;
 }
@@ -25,6 +27,7 @@ export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {
     brand: "How Green Am I?",
     homeTitle: "How Green Am I? · Personal Carbon Footprint Calculator",
     countryTitle: "Carbon footprint {inCountry}: {value} tCO2 per person",
+    countryTitleNeutral: "Carbon footprint · {country}: {value} tCO2 per person",
     countryDescription:
       "{country} emits {value} tonnes of CO2 per person per year, {ratio}× the world average. Calculate your own footprint and see how you compare with the Paris-aligned target.",
     sections: {
@@ -45,6 +48,7 @@ export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {
     brand: "¿Qué tan verde soy?",
     homeTitle: "¿Qué tan verde soy? · Calculadora de huella de carbono personal",
     countryTitle: "Huella de carbono {inCountry}: {value} tCO2 por persona",
+    countryTitleNeutral: "Huella de carbono · {country}: {value} tCO2 por persona",
     countryDescription:
       "{country} emite {value} toneladas de CO2 por persona al año, {ratio}× la media mundial. Calcula tu propia huella y compárala con el objetivo alineado con París.",
     sections: {
@@ -65,6 +69,7 @@ export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {
     brand: "Wie grün bin ich?",
     homeTitle: "Wie grün bin ich? · Rechner für den persönlichen CO2-Fußabdruck",
     countryTitle: "CO2-Fußabdruck {inCountry}: {value} tCO2 pro Person",
+    countryTitleNeutral: "CO2-Fußabdruck · {country}: {value} tCO2 pro Person",
     countryDescription:
       "{country} stößt {value} Tonnen CO2 pro Person und Jahr aus, das {ratio}-Fache des Weltdurchschnitts. Berechne deinen eigenen Fußabdruck und vergleiche ihn mit dem Paris-Ziel.",
     sections: {
@@ -85,6 +90,7 @@ export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {
     brand: "Suis-je écologique ?",
     homeTitle: "Suis-je écologique ? · Calculateur d'empreinte carbone personnelle",
     countryTitle: "Empreinte carbone {inCountry} : {value} tCO2 par personne",
+    countryTitleNeutral: "Empreinte carbone · {country} : {value} tCO2 par personne",
     countryDescription:
       "{country} émet {value} tonnes de CO2 par personne et par an, soit {ratio}× la moyenne mondiale. Calculez votre propre empreinte et comparez-la à l'objectif aligné sur Paris.",
     sections: {
@@ -105,6 +111,7 @@ export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {
     brand: "我有多绿？",
     homeTitle: "我有多绿？· 个人碳足迹计算器",
     countryTitle: "{inCountry}的碳足迹：人均 {value} 吨 CO2",
+    countryTitleNeutral: "{country}的碳足迹：人均 {value} 吨 CO2",
     countryDescription:
       "{country}人均每年排放 {value} 吨 CO2，是世界平均水平的 {ratio} 倍。计算你自己的碳足迹，并与符合《巴黎协定》的目标比较。",
     sections: {
@@ -125,6 +132,7 @@ export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {
     brand: "私はどれだけグリーン？",
     homeTitle: "私はどれだけグリーン？ · 個人のカーボンフットプリント計算機",
     countryTitle: "{inCountry}のカーボンフットプリント：1人あたり {value} tCO2",
+    countryTitleNeutral: "{country}のカーボンフットプリント：1人あたり {value} tCO2",
     countryDescription:
       "{country}の1人あたり年間CO2排出量は {value} トンで、世界平均の {ratio} 倍です。自分のフットプリントを計算し、パリ協定に沿った目標と比べましょう。",
     sections: {
@@ -145,6 +153,7 @@ export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {
     brand: "Quão ecológico sou?",
     homeTitle: "Quão ecológico sou? · Calculadora de pegada de carbono pessoal",
     countryTitle: "Pegada de carbono {inCountry}: {value} tCO2 por pessoa",
+    countryTitleNeutral: "Pegada de carbono · {country}: {value} tCO2 por pessoa",
     countryDescription:
       "{country} emite {value} toneladas de CO2 por pessoa por ano, {ratio}× a média mundial. Calcule a sua própria pegada e compare com a meta alinhada a Paris.",
     sections: {
@@ -165,6 +174,7 @@ export const SEO_META: Readonly<Record<LocaleCode, SeoStrings>> = {
     brand: "Quanto sono verde?",
     homeTitle: "Quanto sono verde? · Calcolatore dell'impronta di carbonio personale",
     countryTitle: "Impronta di carbonio {inCountry}: {value} tCO2 a persona",
+    countryTitleNeutral: "Impronta di carbonio · {country}: {value} tCO2 a persona",
     countryDescription:
       "{country} emette {value} tonnellate di CO2 a persona all'anno, {ratio}× la media mondiale. Calcola la tua impronta e confrontala con l'obiettivo allineato a Parigi.",
     sections: {

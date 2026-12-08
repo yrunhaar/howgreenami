@@ -41,7 +41,7 @@ const en: FaqContent = {
     {
       question: "Why is the flight number so high?",
       answer: [
-        "Two reasons. First, you are likely flying further than you remember; one return long-haul is 18,000 km of cabin time. Second, planes emit at altitude and that has a non-CO2 warming effect (contrails, NOx). DEFRA applies a 1.9x multiplier to ground-level CO2; we follow that.",
+        "Two reasons. First, you are likely flying further than you remember; one return long-haul is 18,000 km of cabin time. Second, planes emit at altitude and that has a non-CO2 warming effect (contrails, NOx). DESNZ applies a 1.9x multiplier to ground-level CO2; we follow that.",
         "If you only count CO2, divide the flight number by 1.9.",
       ],
     },
@@ -113,7 +113,7 @@ const es: FaqContent = {
     {
       question: "¿Por qué el número de los vuelos es tan alto?",
       answer: [
-        "Por dos razones. Primero, probablemente vuelas más lejos de lo que recuerdas; un solo largo recorrido ida y vuelta son 18.000 km en cabina. Segundo, los aviones emiten en altitud y eso tiene un efecto no-CO2 sobre el clima (estelas, NOx). DEFRA aplica un multiplicador de 1,9x al CO2 a nivel del suelo; nosotros seguimos ese criterio.",
+        "Por dos razones. Primero, probablemente vuelas más lejos de lo que recuerdas; un solo largo recorrido ida y vuelta son 18.000 km en cabina. Segundo, los aviones emiten en altitud y eso tiene un efecto no-CO2 sobre el clima (estelas, NOx). DESNZ aplica un multiplicador de 1,9x al CO2 a nivel del suelo; nosotros seguimos ese criterio.",
         "Si solo cuentas CO2, divide el número de los vuelos entre 1,9.",
       ],
     },
@@ -185,7 +185,7 @@ const de: FaqContent = {
     {
       question: "Warum ist die Flugzahl so hoch?",
       answer: [
-        "Zwei Gründe. Erstens fliegen Sie wahrscheinlich weiter, als Sie sich erinnern; ein Langstrecken-Hin- und Rückflug sind 18.000 km Kabinenzeit. Zweitens emittieren Flugzeuge in der Höhe, und das hat einen Nicht-CO2-Erwärmungseffekt (Kondensstreifen, NOx). DEFRA wendet einen 1,9x-Multiplikator auf das bodennahe CO2 an; wir folgen dem.",
+        "Zwei Gründe. Erstens fliegen Sie wahrscheinlich weiter, als Sie sich erinnern; ein Langstrecken-Hin- und Rückflug sind 18.000 km Kabinenzeit. Zweitens emittieren Flugzeuge in der Höhe, und das hat einen Nicht-CO2-Erwärmungseffekt (Kondensstreifen, NOx). DESNZ wendet einen 1,9x-Multiplikator auf das bodennahe CO2 an; wir folgen dem.",
         "Wenn Sie nur CO2 zählen, teilen Sie die Flugzahl durch 1,9.",
       ],
     },
@@ -257,7 +257,7 @@ const fr: FaqContent = {
     {
       question: "Pourquoi le chiffre des vols est-il si élevé ?",
       answer: [
-        "Deux raisons. D'abord, vous volez probablement plus loin que vous ne le pensez ; un seul aller-retour long-courrier représente 18 000 km en cabine. Ensuite, les avions émettent en altitude, ce qui a un effet réchauffant non-CO2 (traînées, NOx). DEFRA applique un multiplicateur de 1,9x au CO2 au sol ; nous suivons cette approche.",
+        "Deux raisons. D'abord, vous volez probablement plus loin que vous ne le pensez ; un seul aller-retour long-courrier représente 18 000 km en cabine. Ensuite, les avions émettent en altitude, ce qui a un effet réchauffant non-CO2 (traînées, NOx). DESNZ applique un multiplicateur de 1,9x au CO2 au sol ; nous suivons cette approche.",
         "Si vous ne comptez que le CO2, divisez le chiffre des vols par 1,9.",
       ],
     },
@@ -329,7 +329,7 @@ const it: FaqContent = {
     {
       question: "Perché il numero dei voli è così alto?",
       answer: [
-        "Due motivi. Primo, probabilmente voli più lontano di quanto ricordi; un singolo lungo raggio andata e ritorno sono 18.000 km di tempo a bordo. Secondo, gli aerei emettono in quota e questo ha un effetto riscaldante non-CO2 (scie, NOx). DEFRA applica un moltiplicatore 1,9x alla CO2 a livello del suolo; noi seguiamo lo stesso criterio.",
+        "Due motivi. Primo, probabilmente voli più lontano di quanto ricordi; un singolo lungo raggio andata e ritorno sono 18.000 km di tempo a bordo. Secondo, gli aerei emettono in quota e questo ha un effetto riscaldante non-CO2 (scie, NOx). DESNZ applica un moltiplicatore 1,9x alla CO2 a livello del suolo; noi seguiamo lo stesso criterio.",
         "Se conti solo la CO2, dividi il numero dei voli per 1,9.",
       ],
     },
@@ -401,7 +401,7 @@ const pt: FaqContent = {
     {
       question: "Porque é que o valor dos voos é tão alto?",
       answer: [
-        "Dois motivos. Primeiro, provavelmente voa mais longe do que se lembra; um só voo de longo curso ida e volta corresponde a 18.000 km em cabine. Segundo, os aviões emitem em altitude e isso tem um efeito de aquecimento não-CO2 (rastos de condensação, NOx). A DEFRA aplica um multiplicador de 1,9x à CO2 ao nível do solo; nós seguimos o mesmo critério.",
+        "Dois motivos. Primeiro, provavelmente voa mais longe do que se lembra; um só voo de longo curso ida e volta corresponde a 18.000 km em cabine. Segundo, os aviões emitem em altitude e isso tem um efeito de aquecimento não-CO2 (rastos de condensação, NOx). A DESNZ aplica um multiplicador de 1,9x à CO2 ao nível do solo; nós seguimos o mesmo critério.",
         "Se contar apenas CO2, divida o valor dos voos por 1,9.",
       ],
     },
@@ -473,7 +473,7 @@ const ja: FaqContent = {
     {
       question: "飛行機の数値が大きすぎませんか？",
       answer: [
-        "理由は 2 つあります。第一に、人は自分の記憶よりも遠くまで飛んでいる傾向があります。長距離往復 1 回で機内時間は 18,000 km です。第二に、航空機は高高度で排出するため、CO2 以外の温暖化効果 (飛行機雲、NOx) があります。DEFRA は地表 CO2 に 1.9x の補正をかけており、私たちもそれに従います。",
+        "理由は 2 つあります。第一に、人は自分の記憶よりも遠くまで飛んでいる傾向があります。長距離往復 1 回で機内時間は 18,000 km です。第二に、航空機は高高度で排出するため、CO2 以外の温暖化効果 (飛行機雲、NOx) があります。DESNZ は地表 CO2 に 1.9x の補正をかけており、私たちもそれに従います。",
         "CO2 のみを数えたい場合は、飛行機の数値を 1.9 で割ってください。",
       ],
     },
@@ -545,7 +545,7 @@ const zhCn: FaqContent = {
     {
       question: "为什么飞行的数值这么高？",
       answer: [
-        "两个原因。第一，你飞的距离往往比记忆中更远；一次长途往返就意味着 18,000 km 的舱内时间。第二，飞机在高空排放，会带来 CO2 之外的升温效应（凝结尾迹、NOx）。DEFRA 对地面 CO2 使用 1.9x 倍数，我们也照此处理。",
+        "两个原因。第一，你飞的距离往往比记忆中更远；一次长途往返就意味着 18,000 km 的舱内时间。第二，飞机在高空排放，会带来 CO2 之外的升温效应（凝结尾迹、NOx）。DESNZ 对地面 CO2 使用 1.9x 倍数，我们也照此处理。",
         "如果你只想计算纯 CO2，把飞行数值除以 1.9 即可。",
       ],
     },

@@ -1,0 +1,17 @@
+{
+  "dataset": "owid-food",
+  "source_id": "owid-food",
+  "source_url": "https://ourworldindata.org/grapher/food-footprints",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2010,
+  "vintage": "y2010",
+  "sha256": "aa9425a00b37eb1e8d716596e67b3e072864d9c14b67b519aec618d69296e36a",
+  "snapshot_sha256": "2005bf61c710873881adf3b9592655fa5a28dfcbf9a804a0715eba02ded95d71",
+  "rows": 38,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

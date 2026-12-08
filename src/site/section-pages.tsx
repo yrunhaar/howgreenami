@@ -40,13 +40,13 @@ const DATASET_JSON_LD = {
   license: "https://creativecommons.org/licenses/by/4.0/",
   creator: {
     "@type": "Organization",
-    name: "Our World in Data, Global Carbon Project, Ember, UK DEFRA",
+    name: "Our World in Data, Global Carbon Project, Ember, UK DESNZ",
   },
   isAccessibleForFree: true,
-  keywords: ["carbon emissions", "CO2 per capita", "grid carbon intensity", "DEFRA conversion factors", "Paris-aligned target"],
+  keywords: ["carbon emissions", "CO2 per capita", "grid carbon intensity", "DESNZ conversion factors", "Paris-aligned target"],
   citation: [
     { "@type": "CreativeWork", url: "https://ourworldindata.org/co2-emissions", name: "Our World in Data: CO2 emissions" },
-    { "@type": "CreativeWork", url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024", name: "UK DEFRA Greenhouse Gas Reporting Conversion Factors 2024" },
+    { "@type": "CreativeWork", url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024", name: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024" },
   ],
 };
 

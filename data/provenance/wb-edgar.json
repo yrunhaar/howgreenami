@@ -1,0 +1,17 @@
+{
+  "dataset": "wb-edgar",
+  "source_id": "wb-edgar",
+  "source_url": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2024,
+  "vintage": "y2024",
+  "sha256": "abb4ad228beafc55bc490bb86809be0e61660a9e0b1770a7a6adb4a8ba2ea89c",
+  "snapshot_sha256": "019d81468640116ce9a4ec343cd8c0dac847a1220eff029f7dfbef6596d824f2",
+  "rows": 203,
+  "countries": 203,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

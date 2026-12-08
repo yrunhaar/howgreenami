@@ -26,7 +26,6 @@ import {
   type CountryCode,
   type CountryData,
 } from "@/data/carbon-data";
-import { HISTORICAL_PER_CAPITA } from "@/data/historical-emissions";
 import { computeFootprint } from "@/lib/carbon-estimate";
 import { getDictionary } from "@/lib/i18n";
 import { interpolate } from "@/lib/i18n/dictionary";
@@ -500,7 +499,7 @@ function drawHistoricalConcentration(ctx: DrawContext): void {
   newPage(ctx);
   sectionHeading(ctx, "5", t.report.pdfHistoricalTitle, C.rose);
 
-  const series = HISTORICAL_PER_CAPITA[country.code] ?? [];
+  const series = country.history;
   if (series.length < 2) {
     paragraph(ctx, t.report.pdfHistoricalNoData, { marginBottom: 4 });
     return;

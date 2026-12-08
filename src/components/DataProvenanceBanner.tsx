@@ -13,7 +13,7 @@ export default function DataProvenanceBanner() {
   return (
     <div className="max-w-4xl mx-auto mt-6 px-4 text-center text-xs text-text-muted">
       <span aria-hidden="true">📊 </span>
-      Data: Our World in Data + UK DEFRA + IEA + IPCC AR6.{" "}
+      Data: Our World in Data + Ember + UK DESNZ factors + IPCC AR6.{" "}
       <Link href={localePath(locale, "/methodology")} className="underline hover:text-accent-sage">
         See methodology
       </Link>

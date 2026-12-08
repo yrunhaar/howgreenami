@@ -1,0 +1,74 @@
+{
+  "generated": "2026-12-08",
+  "sources": [
+    {
+      "id": "owid-co2",
+      "publisher": "Global Carbon Project via Our World in Data",
+      "title": "OWID CO2 and Greenhouse Gas Emissions dataset",
+      "url_human": "https://github.com/owid/co2-data",
+      "licence": "CC BY 4.0",
+      "cadence": "annual (GCP, November)",
+      "citation": "Global Carbon Budget (Friedlingstein et al.), processed by Our World in Data. CC BY 4.0."
+    },
+    {
+      "id": "owid-consumption",
+      "publisher": "Global Carbon Project via Our World in Data",
+      "title": "Consumption-based CO2 emissions per capita",
+      "url_human": "https://ourworldindata.org/grapher/consumption-co2-per-capita",
+      "licence": "CC BY 4.0",
+      "cadence": "annual",
+      "citation": "Global Carbon Budget, processed by Our World in Data. CC BY 4.0."
+    },
+    {
+      "id": "ember-grid",
+      "publisher": "Ember via Our World in Data",
+      "title": "Carbon intensity of electricity generation",
+      "url_human": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+      "licence": "CC BY 4.0",
+      "cadence": "annual",
+      "citation": "Ember Yearly Electricity Data, processed by Our World in Data. CC BY 4.0."
+    },
+    {
+      "id": "owid-food",
+      "publisher": "Poore and Nemecek (2018) via Our World in Data",
+      "title": "Greenhouse gas emissions per kilogram of food product",
+      "url_human": "https://ourworldindata.org/grapher/food-footprints",
+      "licence": "CC BY 4.0",
+      "cadence": "static (2018 study)",
+      "citation": "Poore, J. and Nemecek, T. (2018), Science 360, 987-992, processed by Our World in Data."
+    },
+    {
+      "id": "wb-edgar",
+      "publisher": "EDGAR (JRC) via World Bank",
+      "title": "CO2 emissions per capita excluding LULUCF (EN.GHG.CO2.PC.CE.AR5)",
+      "url_human": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5",
+      "licence": "CC BY 4.0",
+      "cadence": "annual",
+      "citation": "EDGAR, European Commission JRC, via World Bank WDI. Cross-check only."
+    },
+    {
+      "id": "desnz-factors",
+      "publisher": "UK Department for Energy Security and Net Zero",
+      "title": "Greenhouse gas reporting: conversion factors 2024",
+      "url_human": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024",
+      "licence": "Open Government Licence v3.0",
+      "cadence": "annual (June)",
+      "citation": "UK DESNZ greenhouse gas reporting conversion factors 2024. OGL v3.0. Manual snapshot, reviewed per edition."
+    },
+    {
+      "id": "diet-scarborough",
+      "publisher": "Scarborough et al.",
+      "title": "Per-capita annual diet emissions",
+      "url_human": "https://doi.org/10.1038/s43016-023-00795-w",
+      "licence": "CC BY 4.0",
+      "cadence": "static (2023 study)",
+      "citation": "Scarborough et al. (2023), Nature Food 4, 565-574. Manual snapshot carried over from the previous site version."
+    }
+  ],
+  "dropped": [
+    {
+      "source": "IEA Electricity Information",
+      "reason": "not openly licensed; replaced by Ember via Our World in Data"
+    }
+  ]
+}

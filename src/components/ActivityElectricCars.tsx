@@ -176,12 +176,12 @@ export default function ActivityElectricCars() {
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             <li>
               <a
-                href="https://www.iea.org/data-and-statistics/data-product/electricity-information"
+                href="https://ourworldindata.org/grapher/carbon-intensity-electricity"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent-periwinkle hover:underline"
               >
-                IEA Electricity Information
+                Ember (via Our World in Data)
               </a>
               {" "}— country grid carbon intensity.
             </li>
@@ -192,7 +192,7 @@ export default function ActivityElectricCars() {
                 rel="noopener noreferrer"
                 className="text-accent-periwinkle hover:underline"
               >
-                UK DEFRA conversion factors
+                UK DESNZ conversion factors
               </a>
               {" "}— ICE per-km factor and EV consumption assumption.
             </li>
