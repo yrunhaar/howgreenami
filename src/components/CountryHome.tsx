@@ -25,6 +25,10 @@ import { useDictionary, useLanguage } from "./LanguageProvider";
 import { interpolate } from "@/lib/i18n";
 import { countrySlug, localizedCountryName } from "@/site/countries";
 import CarbonCalculator from "./CarbonCalculator";
+import CountryCallout from "./CountryCallouts";
+import { PullQuote } from "@family/ui/PullQuote";
+import { QUOTES } from "@/lib/quotes";
+import { HOME_COPY } from "@/lib/i18n/content/home-copy";
 
 interface Props {
   readonly country: CountryData;
@@ -173,12 +177,17 @@ export default function CountryHome({ country }: Props) {
         </div>
       </section>
 
+      <CountryCallout country={country} kind="grid" />
+
       <section className="container-page border-t border-hairline py-12 sm:py-16">
         <h2 className="mb-8 font-display text-2xl font-semibold text-fg sm:text-3xl">{t.result.compareHeading}</h2>
         <div className="chart-reveal max-w-3xl rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
           <CompareBars rows={compareRows} />
         </div>
       </section>
+
+      <CountryCallout country={country} kind="imports" />
+      <PullQuote {...QUOTES.deep} sourceLabel={HOME_COPY[locale].sourceLabel} />
 
       {histSeries.length > 0 && peakPoint && (
         <section className="container-page border-t border-hairline py-12 sm:py-16">
@@ -202,6 +211,8 @@ export default function CountryHome({ country }: Props) {
           </div>
         </section>
       )}
+
+      <CountryCallout country={country} kind="since" />
 
       <section className="container-page border-t border-hairline pb-24 pt-12 sm:pt-16">
         <div className="max-w-3xl">

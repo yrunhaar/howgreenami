@@ -31,10 +31,12 @@ interface HomeClientProps {
   readonly initialCountry: CountryCode;
   /** Server-rendered "explore by topic" cards. */
   readonly topics?: ReactNode;
+  /** Server-rendered "Other ways to ask" row (intent landings). */
+  readonly otherWays?: ReactNode;
 }
 
 /** Home: editorial hero with the calculator as the hero object, then countries, topics and FAQ. */
-export default function HomeClient({ initialCountry, topics }: HomeClientProps) {
+export default function HomeClient({ initialCountry, topics, otherWays }: HomeClientProps) {
   const t = useDictionary();
   const { locale } = useLanguage();
   const ui = UI_COPY[locale];
@@ -55,7 +57,7 @@ export default function HomeClient({ initialCountry, topics }: HomeClientProps) 
               className="font-display font-semibold leading-[1.02] tracking-tight text-fg text-balance text-[clamp(2.5rem,5vw+1rem,5.5rem)]"
               style={{ fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
             >
-              {t.home.headline}
+              {copy.h1}
             </h1>
             <p className="mt-6 max-w-[36ch] text-xl leading-snug text-fg sm:text-2xl">{copy.heroValue}</p>
             <p className="mt-4 max-w-[52ch] leading-relaxed text-fg/80">{fillHome(copy.heroSub, vars)}</p>
@@ -135,6 +137,8 @@ export default function HomeClient({ initialCountry, topics }: HomeClientProps) 
           {topics}
         </section>
       ) : null}
+
+      {otherWays}
 
       <section className="container-page border-t border-hairline pb-24 pt-16 sm:pt-20">
         <div className="max-w-3xl">

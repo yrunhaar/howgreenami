@@ -109,7 +109,7 @@ if (insightPosts.length > 0) {
 for (const def of LANDING_DEFS) {
   const l = resolveLanding(def.slug, "en");
   entries.push({
-    key: def.slug, kind: "landing", path: `/${def.slug}`, locales: LOCALE_CODES, indexable: true, lastmod: def.updated, og: "home",
+    key: def.slug, kind: "landing", path: `/${def.slug}`, locales: LOCALE_CODES, indexable: true, lastmod: def.updated, og: "own",
     title: l.title, description: l.description, datasets: CORE_DATASETS, facts: 3, words: l.words, links: l.related.length,
   });
 }

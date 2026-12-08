@@ -2,6 +2,8 @@
 import type { LocaleCode } from "@family/i18n/locales";
 
 export interface HomeCopy {
+  /** Brand H1 ("How green am I?"); the SEO title keeps the "carbon footprint" query. */
+  readonly h1: string;
   readonly eyebrow: string;
   readonly heroValue: string;
   readonly heroSub: string;
@@ -22,8 +24,9 @@ export interface HomeCopy {
 export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
   en: {
     eyebrow: "CARBON · DATA TO {year}",
+    h1: "How green am I?",
     heroValue: "Turn your diet, travel and home into tonnes of CO₂ a year, then see it next to your country, the world and a 1.5 °C-compatible level.",
-    heroSub: "The world average is about {world} tonnes of CO₂ per person a year. Where are you? No login, no tracking: the calculation runs in your browser.",
+    heroSub: "Your carbon footprint, in a few questions. The world average is about {world} tonnes of CO₂ per person a year. Where are you? No login, no tracking: the calculation runs in your browser.",
     cta: "Estimate my footprint",
     ctaSecondary: "What counts in a footprint?",
     purposeHeading: "Why this site exists",
@@ -41,8 +44,9 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
   },
   es: {
     eyebrow: "CARBONO · DATOS HASTA {year}",
+    h1: "¿Qué tan verde soy?",
     heroValue: "Convierte tu dieta, tus viajes y tu hogar en toneladas de CO₂ al año y compáralas con tu país, el mundo y un nivel compatible con 1,5 °C.",
-    heroSub: "La media mundial ronda las {world} toneladas de CO₂ por persona al año. ¿Dónde estás tú? Sin registro ni rastreo: el cálculo se hace en tu navegador.",
+    heroSub: "Tu huella de carbono, en unas pocas preguntas. La media mundial ronda las {world} toneladas de CO₂ por persona al año. ¿Dónde estás tú? Sin registro ni rastreo: el cálculo se hace en tu navegador.",
     cta: "Estimar mi huella",
     ctaSecondary: "¿Qué cuenta en una huella?",
     purposeHeading: "Por qué existe este sitio",
@@ -60,8 +64,9 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
   },
   de: {
     eyebrow: "CO₂ · DATEN BIS {year}",
+    h1: "Wie grün bin ich?",
     heroValue: "Verwandle Ernährung, Reisen und Wohnen in Tonnen CO₂ pro Jahr und vergleiche sie mit deinem Land, der Welt und einem 1,5-°C-verträglichen Niveau.",
-    heroSub: "Der Weltdurchschnitt liegt bei etwa {world} Tonnen CO₂ pro Person und Jahr. Wo stehst du? Kein Login, kein Tracking: Die Berechnung läuft in deinem Browser.",
+    heroSub: "Dein CO₂-Fußabdruck in wenigen Fragen. Der Weltdurchschnitt liegt bei etwa {world} Tonnen CO₂ pro Person und Jahr. Wo stehst du? Kein Login, kein Tracking: Die Berechnung läuft in deinem Browser.",
     cta: "Meinen Fußabdruck schätzen",
     ctaSecondary: "Was zählt zum Fußabdruck?",
     purposeHeading: "Warum es diese Seite gibt",
@@ -79,8 +84,9 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
   },
   fr: {
     eyebrow: "CARBONE · DONNÉES JUSQU'EN {year}",
+    h1: "Suis-je écologique ?",
     heroValue: "Transformez votre alimentation, vos trajets et votre logement en tonnes de CO₂ par an, puis comparez-les à votre pays, au monde et à un niveau compatible avec 1,5 °C.",
-    heroSub: "La moyenne mondiale est d'environ {world} tonnes de CO₂ par personne et par an. Et vous ? Sans compte ni pistage : le calcul se fait dans votre navigateur.",
+    heroSub: "Votre empreinte carbone en quelques questions. La moyenne mondiale est d'environ {world} tonnes de CO₂ par personne et par an. Et vous ? Sans compte ni pistage : le calcul se fait dans votre navigateur.",
     cta: "Estimer mon empreinte",
     ctaSecondary: "Que compte-t-on dans une empreinte ?",
     purposeHeading: "Pourquoi ce site existe",
@@ -98,8 +104,9 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
   },
   "zh-cn": {
     eyebrow: "碳排放 · 数据截至 {year}",
+    h1: "我有多绿？",
     heroValue: "把你的饮食、出行和居家生活换算成每年多少吨二氧化碳,再与你所在的国家、全球平均以及符合 1.5 °C 目标的水平对比。",
-    heroSub: "全球人均年排放约为 {world} 吨二氧化碳。你呢?无需登录,不做追踪:计算在你的浏览器中完成。",
+    heroSub: "几个问题，算出你的碳足迹。全球人均年排放约为 {world} 吨二氧化碳。你呢?无需登录,不做追踪:计算在你的浏览器中完成。",
     cta: "估算我的碳足迹",
     ctaSecondary: "碳足迹包含哪些内容?",
     purposeHeading: "为什么有这个网站",
@@ -117,8 +124,9 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
   },
   ja: {
     eyebrow: "炭素 · データは {year} 年まで",
+    h1: "私はどれだけグリーン？",
     heroValue: "食事、移動、住まいを年間のCO₂排出量(トン)に換算し、あなたの国、世界、そして1.5 °Cに整合する水準と比べてみましょう。",
-    heroSub: "世界の平均は1人あたり年間約{world}トンのCO₂です。あなたはどのくらいでしょう。ログインも追跡もなく、計算はブラウザ内で行われます。",
+    heroSub: "いくつかの質問で、あなたのカーボンフットプリント(CO₂排出量)がわかります。世界の平均は1人あたり年間約{world}トンのCO₂です。あなたはどのくらいでしょう。ログインも追跡もなく、計算はブラウザ内で行われます。",
     cta: "自分のフットプリントを試算",
     ctaSecondary: "フットプリントに何が含まれる?",
     purposeHeading: "このサイトがある理由",
@@ -136,8 +144,9 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
   },
   pt: {
     eyebrow: "CARBONO · DADOS ATÉ {year}",
+    h1: "Quão ecológico sou?",
     heroValue: "Transforme a sua alimentação, as suas viagens e a sua casa em toneladas de CO₂ por ano e compare com o seu país, o mundo e um nível compatível com 1,5 °C.",
-    heroSub: "A média mundial é de cerca de {world} toneladas de CO₂ por pessoa por ano. E a sua? Sem registo nem rastreamento: o cálculo corre no seu navegador.",
+    heroSub: "A sua pegada de carbono em poucas perguntas. A média mundial é de cerca de {world} toneladas de CO₂ por pessoa por ano. E a sua? Sem registo nem rastreamento: o cálculo corre no seu navegador.",
     cta: "Estimar a minha pegada",
     ctaSecondary: "O que conta numa pegada?",
     purposeHeading: "Porque existe este site",
@@ -155,8 +164,9 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
   },
   it: {
     eyebrow: "CARBONIO · DATI FINO AL {year}",
+    h1: "Quanto sono verde?",
     heroValue: "Trasforma alimentazione, viaggi e casa in tonnellate di CO₂ all'anno, poi confrontale con il tuo paese, il mondo e un livello compatibile con 1,5 °C.",
-    heroSub: "La media mondiale è di circa {world} tonnellate di CO₂ a persona all'anno. E tu? Nessun accesso, nessun tracciamento: il calcolo avviene nel tuo browser.",
+    heroSub: "La tua impronta di carbonio in poche domande. La media mondiale è di circa {world} tonnellate di CO₂ a persona all'anno. E tu? Nessun accesso, nessun tracciamento: il calcolo avviene nel tuo browser.",
     cta: "Stima la mia impronta",
     ctaSecondary: "Cosa conta in un'impronta?",
     purposeHeading: "Perché esiste questo sito",

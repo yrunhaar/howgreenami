@@ -19,6 +19,7 @@ import { buildRobots } from "@family/seo/robots";
 import { buildLlmsFull, buildLlmsTxt } from "@family/seo/llms";
 import { buildStatus } from "@family/seo/catalog";
 import { renderOgPng } from "@family/og/render";
+import { resolveLanding } from "@/lib/landings";
 import type { ManifestEntry } from "@family/seo/manifest";
 
 const root = process.cwd();
@@ -66,7 +67,7 @@ async function renderOg(): Promise<number> {
   let n = 0;
   for (const e of entries.filter((x) => x.og === "own")) {
     // Guide cards stay English (translated guides point at /og/en/ and the title text is English).
-    const ogLocales = e.kind === "guide" || e.kind === "guides-hub" || e.kind === "insight" || e.kind === "insights-hub" || e.kind === "landing" ? e.locales.filter((l) => l === "en") : e.locales;
+    const ogLocales = e.kind === "guide" || e.kind === "guides-hub" || e.kind === "insight" || e.kind === "insights-hub" ? e.locales.filter((l) => l === "en") : e.locales;
     for (const locale of ogLocales) {
       const dict = getDictionary(locale);
       const brand = SEO_META[locale].brand;
@@ -77,6 +78,15 @@ async function renderOg(): Promise<number> {
       if (e.key === "home") {
         title = dict.meta.homeOgTitle;
         sentence = dict.meta.homeOgDescription;
+      } else if (e.kind === "landing") {
+        // Landings are translated: one card per locale (CJK falls back to the Noto subset faces).
+        // The card fonts lack U+2082 (CO₂ renders as "CO "); satori does not break CJK lines without
+        // spaces, so give it zero-width break opportunities between CJK characters.
+        const l = resolveLanding(e.key, locale);
+        const plain = (s: string) => s.replace(/\u2082/g, "2");
+        const cjk = locale === "ja" || locale === "zh-cn";
+        title = cjk ? [...plain(l.title)].join("\u200b") : plain(l.title);
+        sentence = cjk ? [...plain(l.description)].join("\u200b") : plain(l.description);
       } else if (e.kind === "data" || e.kind === "changelog") {
         const c = DATA_PAGES[locale][e.kind];
         title = c.h1;
