@@ -5,7 +5,7 @@ export function ActivityPage({ h1, intro, children }: Readonly<{ h1: string; int
   return (
     <main className="bg-surface text-fg container-page pt-10 sm:pt-16 pb-24">
       <article className="max-w-3xl">
-        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-balance mb-6">{h1}</h1>
+        <h1 className="font-display text-4xl sm:text-5xl font-medium text-balance mb-6">{h1}</h1>
         <p className="text-fg/80 text-lg leading-relaxed mb-12">{intro}</p>
         {children}
       </article>
@@ -16,7 +16,7 @@ export function ActivityPage({ h1, intro, children }: Readonly<{ h1: string; int
 export function Sec({ h2, children }: Readonly<{ h2: string; children: ReactNode }>) {
   return (
     <section className="mb-12">
-      <h2 className="font-display text-2xl font-semibold mb-4">{h2}</h2>
+      <h2 className="font-display text-2xl font-medium mb-4">{h2}</h2>
       {children}
     </section>
   );
@@ -40,10 +40,10 @@ export function Bullets({ items }: Readonly<{ items: readonly (readonly [string,
 
 export function TableCard({ heads, children }: Readonly<{ heads: readonly string[]; children: ReactNode }>) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-hairline bg-surface-raised shadow-card">
+    <div className="overflow-x-auto border-t border-hairline">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-fg-muted text-xs uppercase tracking-wider text-left border-b border-hairline">
+          <tr className="text-fg-muted text-xs text-left border-b border-hairline">
             {heads.map((h, i) => (
               <th key={h} scope="col" className={`py-3 px-4 ${i > 0 ? "text-right" : ""}`}>
                 {h}

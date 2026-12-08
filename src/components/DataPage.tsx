@@ -13,7 +13,7 @@ export default function DataPage({ locale }: { readonly locale: LocaleCode }) {
       <div className="mx-auto max-w-5xl">
         <h1 className="font-display text-4xl sm:text-5xl">{c.h1}</h1>
         <p className="mt-4 max-w-3xl text-fg/80 leading-relaxed">{c.intro}</p>
-        <div className="mt-8 overflow-x-auto rounded-xl border border-hairline">
+        <div className="mt-8 overflow-x-auto border-y border-hairline">
           <table className="w-full text-sm text-left">
             <thead className="bg-surface-raised text-fg/80">
               <tr>
@@ -31,10 +31,10 @@ export default function DataPage({ locale }: { readonly locale: LocaleCode }) {
                   </th>
                   <td className="px-3 py-2">{e.publisher}</td>
                   <td className="px-3 py-2">{e.licence}</td>
-                  <td className="px-3 py-2 font-mono">{e.latestYear}</td>
-                  <td className="px-3 py-2 font-mono whitespace-nowrap"><time dateTime={e.updatedAt}>{e.updatedAt}</time></td>
-                  <td className="px-3 py-2 font-mono whitespace-nowrap"><time dateTime={e.checkedAt}>{e.checkedAt}</time></td>
-                  <td className="px-3 py-2 font-mono text-xs">{e.vintage}<span className="block text-fg/80">{e.sha}</span></td>
+                  <td className="px-3 py-2">{e.latestYear}</td>
+                  <td className="px-3 py-2 whitespace-nowrap"><time dateTime={e.updatedAt}>{e.updatedAt}</time></td>
+                  <td className="px-3 py-2 whitespace-nowrap"><time dateTime={e.checkedAt}>{e.checkedAt}</time></td>
+                  <td className="px-3 py-2 text-xs">{e.vintage}<span className="block text-fg/80">{e.sha}</span></td>
                 </tr>
               ))}
             </tbody>

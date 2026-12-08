@@ -10,7 +10,7 @@ export default function AboutContent() {
   return (
     <main className="bg-surface text-fg container-page pt-10 sm:pt-16 pb-24">
       <article className="max-w-3xl">
-        <h1 className="font-display text-3xl sm:text-4xl font-semibold mb-8">
+        <h1 className="font-display text-3xl sm:text-4xl font-medium mb-8">
           {c.h1}
         </h1>
 
@@ -23,7 +23,7 @@ export default function AboutContent() {
         <Block heading={c.limits.heading} body={c.limits.body} />
 
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-semibold mb-4">
+          <h2 className="font-display text-2xl font-medium mb-4">
             {c.contact.heading}
           </h2>
           <p className="text-fg/80 leading-relaxed">{c.contact.body}</p>
@@ -36,7 +36,7 @@ export default function AboutContent() {
 function Block({ heading, body }: { heading: string; body: readonly string[] }) {
   return (
     <section className="mb-10">
-      <h2 className="font-display text-2xl font-semibold mb-4">
+      <h2 className="font-display text-2xl font-medium mb-4">
         {heading}
       </h2>
       <div className="space-y-3 text-fg/80 leading-relaxed">

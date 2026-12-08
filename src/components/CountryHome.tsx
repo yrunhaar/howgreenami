@@ -137,7 +137,7 @@ export default function CountryHome({ country }: Props) {
               <span aria-hidden="true">{country.flag}</span> {localeName}
             </p>
             <h1
-              className="font-display font-semibold leading-[1.04] tracking-tight text-fg text-balance text-[clamp(2.25rem,4.5vw+1rem,4.75rem)]"
+              className="font-display font-medium leading-[1.04] tracking-tight text-fg text-balance text-[clamp(2.25rem,4.5vw+1rem,4.75rem)]"
               style={{ fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
             >
               {interpolate(t.country.headlineTemplate, { country: localeName })}
@@ -147,7 +147,7 @@ export default function CountryHome({ country }: Props) {
               {verdict.label}
             </p>
           </header>
-          <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8 lg:col-span-5">
+          <div className="chart-reveal border-t border-hairline p-6 sm:p-8 lg:col-span-5">
             <BigNumber
               size="card"
               eyebrow={t.country.statPerCapitaLabel}
@@ -180,8 +180,8 @@ export default function CountryHome({ country }: Props) {
       <CountryCallout country={country} kind="grid" />
 
       <section className="container-page border-t border-hairline py-12 sm:py-16">
-        <h2 className="mb-8 font-display text-2xl font-semibold text-fg sm:text-3xl">{t.result.compareHeading}</h2>
-        <div className="chart-reveal max-w-3xl rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+        <h2 className="mb-8 font-display text-2xl font-medium text-fg sm:text-3xl">{t.result.compareHeading}</h2>
+        <div className="chart-reveal max-w-3xl border-t border-hairline p-6 sm:p-8">
           <CompareBars rows={compareRows} />
         </div>
       </section>
@@ -191,10 +191,10 @@ export default function CountryHome({ country }: Props) {
 
       {histSeries.length > 0 && peakPoint && (
         <section className="container-page border-t border-hairline py-12 sm:py-16">
-          <h2 className="mb-4 font-display text-2xl font-semibold text-fg sm:text-3xl">
+          <h2 className="mb-4 font-display text-2xl font-medium text-fg sm:text-3xl">
             {interpolate(t.country.historyHeading, { country: localeName })}
           </h2>
-          <div className="chart-reveal max-w-3xl rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+          <div className="chart-reveal max-w-3xl border-t border-hairline p-6 sm:p-8">
             <p className="leading-relaxed text-fg-muted">
               {interpolate(t.country.historyBodyTemplate, {
                 country: localeName,
@@ -216,7 +216,7 @@ export default function CountryHome({ country }: Props) {
 
       <section className="container-page border-t border-hairline pb-24 pt-12 sm:pt-16">
         <div className="max-w-3xl">
-          <h2 className="font-display text-2xl font-semibold text-fg sm:text-3xl">
+          <h2 className="font-display text-2xl font-medium text-fg sm:text-3xl">
             {interpolate(t.country.calculatorHeadingTemplate, { country: localeName })}
           </h2>
           <p className="mb-8 mt-2 leading-relaxed text-fg-muted">
@@ -233,9 +233,9 @@ export default function CountryHome({ country }: Props) {
 
 function Stat({ label, value, sub }: { readonly label: string; readonly value: string; readonly sub: string }) {
   return (
-    <div className="rounded-lg border border-hairline bg-surface-raised p-5">
+    <div className="border-t border-hairline p-5">
       <dt className="text-label text-fg-muted">{label}</dt>
-      <dd className="num mt-2 font-display text-2xl font-semibold text-fg">{value}</dd>
+      <dd className="num mt-2 font-display text-2xl font-medium text-fg">{value}</dd>
       <dd className="mt-1 text-sm text-fg-muted">{sub}</dd>
     </div>
   );

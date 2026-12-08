@@ -91,7 +91,7 @@ function CarbonCalculatorInner({ initialCountry, preset = "default", shared }: P
 
   return (
     <section className="w-full">
-      <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-6">
+      <div className="border-t border-hairline p-6">
         <div className="flex items-center justify-between text-sm text-fg-muted mb-3">
           <span>
             {interpolate(t.calculator.stepLabel, {
@@ -134,7 +134,7 @@ function CarbonCalculatorInner({ initialCountry, preset = "default", shared }: P
             type="button"
             disabled={stepIndex === 0}
             onClick={() => setStepIndex(Math.max(0, stepIndex - 1))}
-            className="px-4 py-2 rounded-lg border border-hairline text-fg disabled:opacity-40"
+            className="px-4 py-2 rounded-[3px] border border-hairline text-fg disabled:opacity-40"
           >
             {t.calculator.back}
           </button>
@@ -184,7 +184,7 @@ function CountrySelectMini({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
+        className="w-full px-3 py-2 rounded-[3px] border border-hairline bg-surface-raised text-fg"
       >
         {[...COUNTRY_CODES].sort((a, b) =>
           nm(a).localeCompare(nm(b), locale),
@@ -406,7 +406,7 @@ function NumberField({
           const n = Number(e.target.value);
           onChange(Number.isFinite(n) ? n : 0);
         }}
-        className="mt-1 w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
+        className="mt-1 w-full px-3 py-2 rounded-[3px] border border-hairline bg-surface-raised text-fg"
       />
     </label>
   );
@@ -429,7 +429,7 @@ function SelectField({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
+        className="mt-1 w-full px-3 py-2 rounded-[3px] border border-hairline bg-surface-raised text-fg"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

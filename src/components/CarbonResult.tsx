@@ -65,7 +65,7 @@ export default function CarbonResult({ country, inputs, result, percentile, onRe
 
   return (
     <section className="w-full space-y-8">
-      <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8" aria-live="polite">
+      <div className="chart-reveal border-t border-hairline p-6 sm:p-8" aria-live="polite">
         <BigNumber
           eyebrow={t.result.heading}
           value={formatTons(result.totalTCO2, locale)}
@@ -75,13 +75,13 @@ export default function CarbonResult({ country, inputs, result, percentile, onRe
         />
       </div>
 
-      <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
-        <h3 className="mb-6 font-display text-xl font-semibold text-fg">{t.result.compareHeading}</h3>
+      <div className="chart-reveal border-t border-hairline p-6 sm:p-8">
+        <h3 className="mb-6 font-display text-xl font-medium text-fg">{t.result.compareHeading}</h3>
         <CompareBars rows={rows} />
       </div>
 
-      <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
-        <h3 className="mb-6 font-display text-xl font-semibold text-fg">{t.result.breakdownHeading}</h3>
+      <div className="chart-reveal border-t border-hairline p-6 sm:p-8">
+        <h3 className="mb-6 font-display text-xl font-medium text-fg">{t.result.breakdownHeading}</h3>
         <CompareBars
           rows={breakdown.map((b, i) => ({
             label: b.label,

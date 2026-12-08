@@ -14,7 +14,7 @@ export default function CountryGuides({ locale }: { readonly locale: LocaleCode 
       <ul className="flex flex-wrap gap-2 text-sm">
         {list.map((g) => (
           <li key={g.slug}>
-            <Link href={localePath(locale, `/guides/${g.slug}`)} className="inline-block rounded-full border border-hairline bg-surface-raised px-3 py-1.5 hover:underline">{g.short}</Link>
+            <Link href={localePath(locale, `/guides/${g.slug}`)} className="inline-block border-b border-hairline px-3 py-1.5 hover:underline">{g.short}</Link>
           </li>
         ))}
       </ul>

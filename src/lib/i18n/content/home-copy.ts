@@ -18,7 +18,6 @@ export interface HomeCopy {
   /** Data callout: {below} of {total} countries under {paris} t. */
   readonly callout: string;
   readonly sourceLabel: string;
-  readonly otherWays: string;
 }
 
 export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
@@ -40,7 +39,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     counts: ["We add up diet, transport, home energy and the things you buy, using published emission factors. Where a figure is CO₂ only, or CO₂-equivalent including other gases, the page says so.", "Country figures come in two kinds: emissions produced inside the borders, and emissions embodied in what people there consume, including imports. Both are shown, with their year."],
     callout: "countries already emit less than {paris} t of CO₂ per person a year, the illustrative 1.5 °C-aligned 2030 level used on this site.",
     sourceLabel: "Source",
-    otherWays: "Other ways to ask",
   },
   es: {
     eyebrow: "CARBONO · DATOS HASTA {year}",
@@ -60,7 +58,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     counts: ["Sumamos alimentación, transporte, energía del hogar y lo que compras, con factores de emisión publicados. Cuando una cifra es solo CO₂, o CO₂ equivalente con otros gases, la página lo indica.", "Las cifras por país son de dos tipos: emisiones producidas dentro de sus fronteras y emisiones incorporadas en lo que consumen sus habitantes, importaciones incluidas. Mostramos ambas, con su año."],
     callout: "países ya emiten menos de {paris} t de CO₂ por persona al año, el nivel ilustrativo de 2030 compatible con 1,5 °C que usa este sitio.",
     sourceLabel: "Fuente",
-    otherWays: "Otras formas de preguntar",
   },
   de: {
     eyebrow: "CO₂ · DATEN BIS {year}",
@@ -80,7 +77,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     counts: ["Wir addieren Ernährung, Verkehr, Haushaltsenergie und Konsum anhand veröffentlichter Emissionsfaktoren. Ist eine Zahl nur CO₂ oder CO₂-Äquivalent inklusive anderer Gase, steht das auf der Seite.", "Länderzahlen gibt es in zwei Arten: Emissionen innerhalb der Grenzen und Emissionen, die im Konsum der Menschen dort stecken, einschließlich Importen. Beide zeigen wir, mit Jahr."],
     callout: "Länder emittieren bereits weniger als {paris} t CO₂ pro Person und Jahr, das auf dieser Seite verwendete illustrative 1,5-°C-Niveau für 2030.",
     sourceLabel: "Quelle",
-    otherWays: "Andere Fragen",
   },
   fr: {
     eyebrow: "CARBONE · DONNÉES JUSQU'EN {year}",
@@ -100,7 +96,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     counts: ["Nous additionnons alimentation, transports, énergie du logement et achats, avec des facteurs d'émission publiés. Quand un chiffre ne couvre que le CO₂, ou le CO₂ équivalent avec les autres gaz, la page le précise.", "Les chiffres par pays sont de deux types : les émissions produites sur le territoire et celles incorporées dans ce que ses habitants consomment, importations comprises. Nous montrons les deux, avec leur année."],
     callout: "pays émettent déjà moins de {paris} t de CO₂ par personne et par an, le niveau illustratif 2030 compatible avec 1,5 °C utilisé sur ce site.",
     sourceLabel: "Source",
-    otherWays: "Autres façons de demander",
   },
   "zh-cn": {
     eyebrow: "碳排放 · 数据截至 {year}",
@@ -120,7 +115,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     counts: ["我们依据已发布的排放系数,把饮食、交通、家庭能源和消费品加总。某个数字若只含二氧化碳,或含其他气体的二氧化碳当量,页面都会注明。", "国家数据分两类:境内产生的排放,以及该国居民消费中隐含的排放(含进口)。两者都会展示,并标注年份。"],
     callout: "个国家人均年排放已低于 {paris} 吨二氧化碳,即本站采用的、与 1.5 °C 相符的 2030 年示意水平。",
     sourceLabel: "来源",
-    otherWays: "其他问法",
   },
   ja: {
     eyebrow: "炭素 · データは {year} 年まで",
@@ -140,7 +134,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     counts: ["公表されている排出係数を使い、食事、交通、家庭のエネルギー、購入する物を合計します。数字がCO₂のみか、他のガスを含むCO₂換算かは、ページに明記します。", "国別の数字は2種類あります。国内で排出された量と、その国の人々の消費(輸入を含む)に含まれる量です。どちらも年とともに示します。"],
     callout: "か国が、このサイトで使う1.5 °Cに整合する2030年の例示水準である1人あたり年間{paris}トンのCO₂を、すでに下回っています。",
     sourceLabel: "出典",
-    otherWays: "ほかの探し方",
   },
   pt: {
     eyebrow: "CARBONO · DADOS ATÉ {year}",
@@ -160,7 +153,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     counts: ["Somamos alimentação, transportes, energia doméstica e compras, com fatores de emissão publicados. Quando um valor é só CO₂, ou CO₂ equivalente com outros gases, a página indica-o.", "Os valores por país são de dois tipos: emissões produzidas dentro das fronteiras e emissões incorporadas no que ali se consome, importações incluídas. Mostramos ambos, com o ano."],
     callout: "países já emitem menos de {paris} t de CO₂ por pessoa por ano, o nível ilustrativo de 2030 compatível com 1,5 °C usado neste site.",
     sourceLabel: "Fonte",
-    otherWays: "Outras formas de perguntar",
   },
   it: {
     eyebrow: "CARBONIO · DATI FINO AL {year}",
@@ -180,7 +172,6 @@ export const HOME_COPY: Readonly<Record<LocaleCode, HomeCopy>> = {
     counts: ["Sommiamo alimentazione, trasporti, energia domestica e acquisti, con fattori di emissione pubblicati. Quando un dato è solo CO₂, o CO₂ equivalente con altri gas, la pagina lo dice.", "I dati per paese sono di due tipi: emissioni prodotte entro i confini ed emissioni incorporate in ciò che vi si consuma, importazioni comprese. Mostriamo entrambi, con l'anno."],
     callout: "paesi emettono già meno di {paris} t di CO₂ a persona all'anno, il livello illustrativo 2030 compatibile con 1,5 °C usato in questo sito.",
     sourceLabel: "Fonte",
-    otherWays: "Altri modi di chiedere",
   },
 };
 

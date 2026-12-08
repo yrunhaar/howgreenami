@@ -11,7 +11,7 @@ export default function MethodologyContent() {
   return (
     <main className="bg-surface text-fg container-page pt-10 sm:pt-16 pb-24">
       <article className="max-w-3xl">
-        <h1 className="font-display text-3xl sm:text-4xl font-semibold mb-8">
+        <h1 className="font-display text-3xl sm:text-4xl font-medium mb-8">
           {c.h1}
         </h1>
 
@@ -19,7 +19,7 @@ export default function MethodologyContent() {
 
         {c.sections.map((s) => (
           <section key={s.heading} className="mb-10">
-            <h2 className="font-display text-2xl font-semibold mb-4">
+            <h2 className="font-display text-2xl font-medium mb-4">
               {s.heading}
             </h2>
             <div className="space-y-3 text-fg/80 leading-relaxed">
@@ -31,7 +31,7 @@ export default function MethodologyContent() {
         ))}
 
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-semibold mb-4">
+          <h2 className="font-display text-2xl font-medium mb-4">
             {c.assumptions.heading}
           </h2>
           <ul className="list-disc list-inside text-fg/80 leading-relaxed space-y-2 ml-2">
@@ -42,7 +42,7 @@ export default function MethodologyContent() {
         </section>
 
         <section className="mb-10">
-          <h2 className="font-display text-2xl font-semibold mb-4">
+          <h2 className="font-display text-2xl font-medium mb-4">
             {ACTIVITY_COMMON[locale].sources}
           </h2>
           <ul className="list-none text-fg/80 leading-relaxed space-y-3 ml-2">

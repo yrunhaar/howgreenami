@@ -78,8 +78,8 @@ export default function ReportContent() {
           />
         </div>
 
-        <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-6">
-          <h2 className="font-display text-xl font-semibold mb-1">
+        <div className="border-t border-hairline p-6">
+          <h2 className="font-display text-xl font-medium mb-1">
             {t.report.landingPicker.title}
           </h2>
           <p className="text-fg/80 text-sm mb-5">
@@ -93,7 +93,7 @@ export default function ReportContent() {
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value as CountryCode)}
-              className="w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
+              className="w-full px-3 py-2 rounded-[3px] border border-hairline bg-surface-raised text-fg"
             >
               {[...COUNTRY_CODES]
                 .sort((a, b) =>
@@ -124,7 +124,7 @@ export default function ReportContent() {
                 const n = Number(e.target.value);
                 setTons(Number.isFinite(n) ? n : 0);
               }}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
+              className="mt-1 w-full px-3 py-2 rounded-[3px] border border-hairline bg-surface-raised text-fg"
             />
           </label>
 
@@ -147,8 +147,8 @@ export default function ReportContent() {
 
 function FeatureCard({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-5">
-      <h3 className="font-display font-semibold text-fg mb-2">
+    <div className="border-t border-hairline p-5">
+      <h3 className="font-display font-medium text-fg mb-2">
         {title}
       </h3>
       <p className="text-fg/80 text-sm leading-relaxed">{body}</p>

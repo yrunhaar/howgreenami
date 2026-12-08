@@ -13,7 +13,7 @@ export default function LiveGbGrid({ label, source }: { readonly label: string; 
   }, []);
   if (!live) return null;
   return (
-    <p className="mt-2 text-center font-mono text-[11px] text-fg-subtle" data-live-grid>
+    <p className="mt-2 text-center text-[11px] text-fg-subtle" data-live-grid>
       {label}: {live.gCO2PerKWh} g/kWh <span aria-hidden="true">·</span>{" "}
       <a href={LIVE_GB_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">
         {source}
