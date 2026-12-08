@@ -20,5 +20,5 @@ export default async function InsightPage({ params }: Props) {
   const { slug } = await params;
   const p = insights().find((x) => x.slug === slug);
   if (!p) notFound();
-  return <InsightArticle post={p} chrome={insightChrome} linkLabels={LINK_LABELS} />;
+  return <InsightArticle post={p} chrome={insightChrome()} linkLabels={LINK_LABELS} />;
 }

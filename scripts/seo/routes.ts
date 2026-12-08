@@ -17,7 +17,7 @@ import { GUIDES_HUB } from "@/lib/guides-hub";
 import { loadInsights, insightReviewed } from "@family/insights/loader";
 import { LANDING_DEFS } from "@/lib/landings/defs";
 import { resolveLanding } from "@/lib/landings";
-import { INSIGHTS_HUB } from "@/lib/insights";
+import { INSIGHTS_HUB, insightLocales, insightSlugLocales } from "@/lib/insights";
 
 const guidesHub = GUIDES_HUB.en;
 import { lastmodOf } from "@family/seo/sitemap";
@@ -95,13 +95,13 @@ if (all.length > 0) {
 const insightPosts = loadInsights(process.cwd());
 if (insightPosts.length > 0) {
   entries.push({
-    key: "insights", kind: "insights-hub", path: "/insights", locales: ["en"], indexable: true,
+    key: "insights", kind: "insights-hub", path: "/insights", locales: insightLocales(), indexable: true,
     lastmod: insightPosts.map(insightReviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "home", title: "Insights", description: INSIGHTS_HUB.description,
     datasets: [], facts: 0, words: 0, links: insightPosts.length,
   });
   for (const p of insightPosts) {
     entries.push({
-      key: `insights-${p.slug}`, kind: "insight", path: `/insights/${p.slug}`, locales: ["en"], indexable: true, lastmod: insightReviewed(p), og: "home",
+      key: `insights-${p.slug}`, kind: "insight", path: `/insights/${p.slug}`, locales: insightSlugLocales(p.slug), indexable: true, lastmod: insightReviewed(p), og: "home",
       title: p.title, description: p.description, datasets: [], facts: 3, words: p.body.split(/\s+/).length, links: p.links.length,
     });
   }

@@ -6,6 +6,7 @@ import { COUNTRIES, GLOBAL_ANCHORS } from "@/data/carbon-data";
 import { getCountryByIso2, getCountryBySlug } from "@/site/countries";
 import { SEO_META } from "@/lib/i18n/seo-meta";
 import { GUIDES_HUB } from "@/lib/guides-hub";
+import { INSIGHT_LABELS } from "@family/insights/labels";
 import { fmtNumber } from "@family/lib/format";
 import { LANDING_DEFS, type LandingDef, type TableKind } from "./defs";
 import { fill, figures } from "./figures";
@@ -70,7 +71,7 @@ function relatedLinks(def: LandingDef, locale: LocaleCode, ui: LandingUi, titles
   const links: IntentLink[] = [{ href: "/", label: ui.calculator }];
   for (const href of def.related) {
     const slug = href.slice(1);
-    if (href.startsWith("/insights/")) continue; // insights are English-only; linked from the English landing below
+    if (href.startsWith("/insights/")) continue; // per-post links: English below; other locales get the localized hub
     if (href === "/guides") links.push({ href, label: GUIDES_HUB[locale].title });
     else if (LANDING_SLUGS.includes(slug)) links.push({ href, label: titles[slug] ?? slug });
     else if (getCountryBySlug(slug)) links.push({ href, label: name(getCountryBySlug(slug)?.iso2 ?? "", locale) });
@@ -79,6 +80,7 @@ function relatedLinks(def: LandingDef, locale: LocaleCode, ui: LandingUi, titles
   if (locale === "en") {
     for (const href of def.related.filter((h) => h.startsWith("/insights/"))) links.push({ href, label: `Insight: ${href.split("/").pop()?.replace(/-/g, " ") ?? href}` });
   }
+  if (locale !== "en" && def.related.some((h) => h.startsWith("/insights/"))) links.push({ href: "/insights", label: INSIGHT_LABELS[locale].insights });
   links.push({ href: "https://howpoorami.org", label: ui.poorami, external: true }, { href: "https://howaffordable.org", label: ui.afford, external: true });
   return links;
 }
