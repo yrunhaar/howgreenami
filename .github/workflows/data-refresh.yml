@@ -38,6 +38,11 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile --prefer-offline
+      - name: Ensure labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for l in data-hold data-fail deploy-fail; do gh label create "$l" --color B60205 2>/dev/null || true; done
       - name: Refresh datasets
         id: refresh
         env:
@@ -75,13 +80,14 @@ jobs:
               || gh pr create --base main --head "$BR" --title "$TITLE" --label data-hold --body "Provenance diff exceeded the auto-commit threshold. See data/changes.jsonl."
           fi
       - name: Open an issue on fetch or validation failure (deduped by title)
-        if: steps.refresh.outputs.code != '0'
+        if: always() && (failure() || steps.refresh.outputs.code != '0')
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ runner.temp }}/refresh-result.json
         run: |
           TITLE="data-fail: refresh $(date -u +%F)"
-          BODY=$(jq -r '.reports[] | select(.outcome=="fail" or .outcome=="hold") | "- \(.dataset): \(.outcome) \(.reasons|join("; "))"' "$RESULT")
+          BODY=$(jq -r '.reports[] | select(.outcome=="fail" or .outcome=="hold") | "- \(.dataset): \(.outcome) \(.reasons|join("; "))"' "$RESULT" 2>/dev/null || true)
+          [ -n "$BODY" ] || BODY="Refresh, verify or generate failed. See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           N=$(gh issue list --state open --search "in:title data-fail" --json number --jq '.[0].number')
           if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --label data-fail --body "$BODY"; fi
 

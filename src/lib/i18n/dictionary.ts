@@ -199,7 +199,6 @@ export interface Dictionary {
     readonly compareCountryAvg: string;
     readonly compareWorldAvg: string;
     readonly compareParisBudget: string;
-    readonly compareTop1: string;
     readonly breakdownHeading: string;
     readonly breakdownLabels: {
       readonly diet: string;
@@ -220,8 +219,6 @@ export interface Dictionary {
     readonly heading: string;
     readonly worldAverageLabel: string;
     readonly parisLabel: string;
-    readonly top1Label: string;
-    readonly bottom50Label: string;
     readonly perCapitaUnit: string;
   };
   readonly chart: {

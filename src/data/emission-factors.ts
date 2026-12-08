@@ -49,10 +49,10 @@ export const CAR_KG_CO2_PER_KM: Readonly<Record<Exclude<CarFuel, "electric" | "n
   plugin_hybrid: f("car_plugin_hybrid_kg_km"),
 };
 
-/** Flights per passenger-km, with radiative forcing. */
+/** Flights per passenger-km, with radiative forcing. `medium` is the DESNZ "international (non-UK) average passenger" factor, not a distance band. */
 export const FLIGHT_KG_CO2_PER_KM = {
   short: f("flight_short_kg_km"),
-  medium: f("flight_medium_kg_km"),
+  medium: f("flight_intl_avg_kg_km"),
   long: f("flight_long_kg_km"),
 } as const;
 

@@ -16,8 +16,8 @@ No login. No tracking. Static pages, all data baked at build time.
 
 - Per-capita CO2 emissions: Our World in Data, Global Carbon Project (CC BY 4.0)
 - Activity emission factors: UK DEFRA Greenhouse Gas Reporting (Open Government Licence)
-- Diet emissions: Poore and Nemecek (2018), Science 360, 987-992
-- Electricity grid carbon intensity: IEA Electricity Information (public summary)
+- Diet emissions: Scarborough et al. (2023), Nature Food (CC BY 4.0)
+- Electricity grid carbon intensity: Ember (CC BY 4.0)
 - IPCC pathways: AR6 Working Group III (2022)
 
 See `DATA_SOURCES.md` for the full provenance trail.

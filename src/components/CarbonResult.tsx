@@ -40,7 +40,6 @@ export default function CarbonResult({ country, inputs, result, percentile, onRe
     row(interpolate(t.result.compareCountryAvg, { country: name }), country.perCapitaCO2, "ref"),
     row(t.result.compareWorldAvg, GLOBAL_ANCHORS.worldAverage, "other"),
     row(t.result.compareParisBudget, GLOBAL_ANCHORS.parisAligned2030, "other"),
-    row(t.result.compareTop1, GLOBAL_ANCHORS.top1Average, "other"),
   ];
 
   type BreakdownKey = keyof FootprintResult["breakdown"];

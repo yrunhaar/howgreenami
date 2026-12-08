@@ -18,7 +18,7 @@ export const SELECTORS: readonly FactorSelector[] = [
   { metric: "car_hybrid_kg_km", l1: "Passenger vehicles", l2: "Cars (by size)", l3: "Average car", text: "Hybrid", uom: "km" },
   { metric: "car_plugin_hybrid_kg_km", l1: "Passenger vehicles", l2: "Cars (by size)", l3: "Average car", text: "Plug-in Hybrid Electric Vehicle", uom: "km" },
   { metric: "flight_short_kg_km", l1: "Business travel- air", l2: "Flights", l3: "Short-haul, to/from UK", l4: "Average passenger", text: "With RF", uom: "passenger.km" },
-  { metric: "flight_medium_kg_km", l1: "Business travel- air", l2: "Flights", l3: "International, to/from non-UK", l4: "Average passenger", text: "With RF", uom: "passenger.km" },
+  { metric: "flight_intl_avg_kg_km", l1: "Business travel- air", l2: "Flights", l3: "International, to/from non-UK", l4: "Average passenger", text: "With RF", uom: "passenger.km" },
   { metric: "flight_long_kg_km", l1: "Business travel- air", l2: "Flights", l3: "Long-haul, to/from UK", l4: "Average passenger", text: "With RF", uom: "passenger.km" },
   { metric: "transit_bus_kg_km", l1: "Business travel- land", l2: "Bus", l3: "Average local bus", uom: "passenger.km" },
   { metric: "transit_rail_kg_km", l1: "Business travel- land", l2: "Rail", l3: "National rail", uom: "passenger.km" },

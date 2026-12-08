@@ -121,7 +121,6 @@ export default function CountryHome({ country }: Props) {
     { label: localeName, value: country.perCapitaCO2, display: fmtNumber(locale, country.perCapitaCO2, 1), role: "you" as const },
     { label: t.result.compareWorldAvg, value: GLOBAL_ANCHORS.worldAverage, display: fmtNumber(locale, GLOBAL_ANCHORS.worldAverage, 1), role: "ref" as const },
     { label: t.result.compareParisBudget, value: GLOBAL_ANCHORS.parisAligned2030, display: fmtNumber(locale, GLOBAL_ANCHORS.parisAligned2030, 1), role: "other" as const },
-    { label: t.result.compareTop1, value: GLOBAL_ANCHORS.top1Average, display: fmtNumber(locale, GLOBAL_ANCHORS.top1Average, 1), role: "other" as const },
   ];
 
   return (

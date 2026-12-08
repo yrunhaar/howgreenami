@@ -238,8 +238,6 @@ function drawCover(ctx: DrawContext, totalTons: number): void {
   const cells: readonly Cell[] = [
     { label: t.statistics.worldAverageLabel, value: `${GLOBAL_ANCHORS.worldAverage} tCO2` },
     { label: t.statistics.parisLabel, value: `${GLOBAL_ANCHORS.parisAligned2030} tCO2` },
-    { label: t.statistics.top1Label, value: `${GLOBAL_ANCHORS.top1Average} tCO2` },
-    { label: t.statistics.bottom50Label, value: `${GLOBAL_ANCHORS.bottom50Average} tCO2` },
   ];
   const stripY = ctx.cursorY;
   const stripH = 28;
@@ -279,7 +277,6 @@ function drawWhereYouStand(ctx: DrawContext, totalTons: number): void {
     { label: interpolate(t.result.compareCountryAvg, { country: ctx.localeName }), value: country.perCapitaCO2, color: C.periwinkle },
     { label: t.result.compareWorldAvg, value: GLOBAL_ANCHORS.worldAverage, color: C.muted },
     { label: t.result.compareParisBudget, value: GLOBAL_ANCHORS.parisAligned2030, color: C.amber },
-    { label: t.result.compareTop1, value: GLOBAL_ANCHORS.top1Average, color: C.rose },
   ];
   const max = Math.max(...bars.map((b) => b.value), 1);
   const barWMax = W - 60;

@@ -39,7 +39,7 @@ export const dietModel = defineFetcher({
   async fetch(ctx) {
     const raw = await ctx.get(FULLTEXT_URL);
     const perDay = parseTable3(decodeText(raw));
-    const rows: Row[] = Object.entries(perDay).map(([k, v]) => ({ geo: "WO", year: YEAR, metric: `diet_${k}`, value: perYearTonnes(v), unit: "tCO2e per person per year" }));
+    const rows: Row[] = Object.entries(perDay).map(([k, v]) => ({ geo: "GB", year: YEAR, metric: `diet_${k}`, value: perYearTonnes(v), unit: "tCO2e per person per year" }));
     return { raw: new TextEncoder().encode(JSON.stringify(perDay)), rows, vintage: `e${YEAR}` };
   },
 });

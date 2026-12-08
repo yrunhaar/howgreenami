@@ -114,14 +114,9 @@ const en: MethodologyContent = {
       note: "Country populations, {popYear}.",
     },
     {
-      title: "World Inequality Lab — Climate Inequality Report 2023",
-      url: "https://wid.world/news-article/climate-inequality-report-2023/",
-      note: "Top 1 / top 10 / bottom 50 global emitter averages.",
-    },
-    {
       title: "IPCC AR6 Working Group III",
       url: "https://www.ipcc.ch/report/ar6/wg3/",
-      note: "Per-capita Paris-aligned budget for 1.5C pathway.",
+      note: "1.5C pathway cut (about -48% CO2 by 2030 vs 2019) applied to the world average per capita: an illustrative equal-share target, not an IPCC per-capita figure.",
     },
   ],
   assumptions: {
@@ -231,14 +226,9 @@ const es: MethodologyContent = {
       note: "Poblaciones por país, {popYear}.",
     },
     {
-      title: "World Inequality Lab, Climate Inequality Report 2023",
-      url: "https://wid.world/news-article/climate-inequality-report-2023/",
-      note: "Medias del 1% superior, 10% superior y 50% inferior de emisores globales.",
-    },
-    {
       title: "IPCC AR6 Grupo de Trabajo III",
       url: "https://www.ipcc.ch/report/ar6/wg3/",
-      note: "Presupuesto per cápita alineado con París para una trayectoria de 1,5 °C.",
+      note: "Recorte de la trayectoria de 1,5 °C (aprox. -48 % de CO2 en 2030 frente a 2019) aplicado a la media mundial per cápita: un objetivo ilustrativo de reparto igualitario, no una cifra per cápita del IPCC.",
     },
   ],
   assumptions: {
@@ -348,14 +338,9 @@ const de: MethodologyContent = {
       note: "Länderbevölkerungen, {popYear}.",
     },
     {
-      title: "World Inequality Lab, Climate Inequality Report 2023",
-      url: "https://wid.world/news-article/climate-inequality-report-2023/",
-      note: "Durchschnitte des oberen 1 / oberen 10 / unteren 50 Prozent globaler Emittenten.",
-    },
-    {
       title: "IPCC AR6 Arbeitsgruppe III",
       url: "https://www.ipcc.ch/report/ar6/wg3/",
-      note: "Pro-Kopf-Paris-konformes Budget für den 1,5-°C-Pfad.",
+      note: "Minderung des 1,5-°C-Pfads (etwa -48 % CO2 bis 2030 gegenüber 2019), angewandt auf den globalen Pro-Kopf-Durchschnitt: ein anschauliches Gleichverteilungsziel, keine Pro-Kopf-Zahl des IPCC.",
     },
   ],
   assumptions: {
@@ -465,14 +450,9 @@ const fr: MethodologyContent = {
       note: "Populations par pays, {popYear}.",
     },
     {
-      title: "World Inequality Lab, Climate Inequality Report 2023",
-      url: "https://wid.world/news-article/climate-inequality-report-2023/",
-      note: "Moyennes du top 1 / top 10 / bottom 50 des émetteurs mondiaux.",
-    },
-    {
       title: "IPCC AR6 Groupe de travail III",
       url: "https://www.ipcc.ch/report/ar6/wg3/",
-      note: "Budget par habitant aligné sur Paris pour une trajectoire 1,5 °C.",
+      note: "Réduction de la trajectoire 1,5 °C (environ -48 % de CO2 en 2030 par rapport à 2019) appliquée à la moyenne mondiale par habitant : une cible illustrative à parts égales, pas un chiffre par habitant du GIEC.",
     },
   ],
   assumptions: {
@@ -582,14 +562,9 @@ const it: MethodologyContent = {
       note: "Popolazioni per paese, {popYear}.",
     },
     {
-      title: "World Inequality Lab, Climate Inequality Report 2023",
-      url: "https://wid.world/news-article/climate-inequality-report-2023/",
-      note: "Medie del top 1 / top 10 / bottom 50 degli emettitori globali.",
-    },
-    {
       title: "IPCC AR6 Gruppo di lavoro III",
       url: "https://www.ipcc.ch/report/ar6/wg3/",
-      note: "Budget pro capite allineato con Parigi per un percorso a 1,5 °C.",
+      note: "Riduzione del percorso a 1,5 °C (circa -48% di CO2 al 2030 rispetto al 2019) applicata alla media mondiale pro capite: un obiettivo illustrativo a quote uguali, non un dato pro capite dell'IPCC.",
     },
   ],
   assumptions: {
@@ -699,14 +674,9 @@ const pt: MethodologyContent = {
       note: "Populações por país, {popYear}.",
     },
     {
-      title: "World Inequality Lab, Climate Inequality Report 2023",
-      url: "https://wid.world/news-article/climate-inequality-report-2023/",
-      note: "Médias do top 1 / top 10 / bottom 50 dos emissores globais.",
-    },
-    {
       title: "IPCC AR6 Grupo de Trabalho III",
       url: "https://www.ipcc.ch/report/ar6/wg3/",
-      note: "Orçamento per capita alinhado com Paris para uma trajetória de 1,5 °C.",
+      note: "Redução da trajetória de 1,5 °C (cerca de -48 % de CO2 em 2030 face a 2019) aplicada à média mundial per capita: uma meta ilustrativa de partilha igual, não um valor per capita do IPCC.",
     },
   ],
   assumptions: {
@@ -816,14 +786,9 @@ const ja: MethodologyContent = {
       note: "国別人口、{popYear} 年。",
     },
     {
-      title: "World Inequality Lab, Climate Inequality Report 2023",
-      url: "https://wid.world/news-article/climate-inequality-report-2023/",
-      note: "世界の上位 1% / 上位 10% / 下位 50% 排出者の平均値。",
-    },
-    {
       title: "IPCC AR6 第 III 作業部会",
       url: "https://www.ipcc.ch/report/ar6/wg3/",
-      note: "1.5 °C 経路における Paris-aligned な 1 人あたり予算。",
+      note: "1.5 °C 経路の削減幅(2030年までに2019年比で約48%のCO2削減)を世界の1人あたり平均に適用した、均等配分の目安。IPCCの1人あたり値ではありません。",
     },
   ],
   assumptions: {
@@ -933,14 +898,9 @@ const zhCn: MethodologyContent = {
       note: "各国人口，{popYear} 年。",
     },
     {
-      title: "World Inequality Lab，Climate Inequality Report 2023",
-      url: "https://wid.world/news-article/climate-inequality-report-2023/",
-      note: "全球前 1% / 前 10% / 后 50% 排放者的平均水平。",
-    },
-    {
       title: "IPCC AR6 第三工作组",
       url: "https://www.ipcc.ch/report/ar6/wg3/",
-      note: "与 1.5 °C 路径相符的 Paris-aligned 人均预算。",
+      note: "将 1.5 °C 路径的减排幅度(2030 年较 2019 年约减少 48% 的 CO2)应用于全球人均平均值:仅为示意性的均分目标,并非 IPCC 的人均数据。",
     },
   ],
   assumptions: {

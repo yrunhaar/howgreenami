@@ -69,22 +69,18 @@ const world = worldJson as {
 };
 
 /**
- * Global anchors. The world average comes from the snapshots. The budget lines are
- * IPCC-derived constants; the top 1% / top 10% / bottom 50% figures are carried over
- * from the previous version (Oxfam / WID Climate Inequality Report) and are not yet
- * part of the pipeline.
+ * Global anchors. The world average comes from the snapshots. The 2030 Paris-aligned
+ * figure is NOT an IPCC per-capita number: it applies the IPCC AR6 WGIII 1.5C pathway
+ * cut (about -48% CO2 by 2030 vs 2019) to the world average per capita, as an
+ * illustrative equal-share target. The earlier unsourced top 1% / top 10% / bottom 50%
+ * anchors were removed until they can be sourced through the pipeline.
  */
 export const GLOBAL_ANCHORS = {
   /** World average per-capita CO2 (tCO2/yr), latest OWID/GCP year. */
   worldAverage: Math.round((world.perCapitaCO2?.value ?? 4.7) * 10) / 10,
   worldAverageYear: world.perCapitaCO2?.year ?? 2023,
-  /** IPCC 1.5C-aligned per-capita budget for 2030 (tCO2/yr). */
+  /** Illustrative equal-share 2030 target derived from the IPCC AR6 1.5C pathway (tCO2/yr). */
   parisAligned2030: 2.3,
-  /** IPCC 1.5C-aligned per-capita budget for 2050 (tCO2/yr). */
-  parisAligned2050: 0.7,
-  top10Average: 31.0,
-  top1Average: 76.0,
-  bottom50Average: 1.4,
 } as const;
 
 /** World per-capita CO2 series (fallback and global comparison). */
