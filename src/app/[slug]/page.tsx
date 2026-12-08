@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CountryHome from "@/components/CountryHome";
 import HomeClient from "@/components/HomeClient";
+import HomeTopics from "@/components/HomeTopics";
 import { COUNTRIES } from "@/data/carbon-data";
 import { countryMetadata, homeMetadata } from "@/lib/page-meta";
 import { resolveCountryCode } from "@/lib/seo";
@@ -45,7 +46,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
     return (
       <>
         <JsonLd blocks={homeBlocks(route.locale)} />
-        <HomeClient initialCountry="US" />
+        <HomeClient initialCountry="US" topics={<HomeTopics locale={route.locale} />} />
       </>
     );
   }

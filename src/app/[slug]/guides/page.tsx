@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuideHub } from "@family/guides/GuideHub";
-import { isLocaleCode, NON_DEFAULT_LOCALES } from "@family/i18n/locales";
-import { guideChrome, guides, GUIDES_HUB, hubMetadata } from "@/lib/guides";
+import { isLocaleCode } from "@family/i18n/locales";
+import { guideChrome, guideLocales, guides, GUIDES_HUB, hubMetadata } from "@/lib/guides";
 
-interface Props {
-  readonly params: Promise<{ slug: string }>;
-}
+interface Props { readonly params: Promise<{ slug: string }> }
 
+/** Locales with at least one translated guide. With none, a sentinel keeps the static export valid (the page 404s). */
 export function generateStaticParams() {
-  return NON_DEFAULT_LOCALES.map((slug) => ({ slug }));
+  const locales = guideLocales().filter((l) => l !== "en");
+  return (locales.length > 0 ? locales : ["en"]).map((slug) => ({ slug }));
 }
 
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return isLocaleCode(slug) && slug !== "en" ? hubMetadata(slug) : {};
+  return isLocaleCode(slug) && slug !== "en" && guides(slug).length > 0 ? hubMetadata(slug) : {};
 }
 
 export default async function LocaleGuidesPage({ params }: Props) {

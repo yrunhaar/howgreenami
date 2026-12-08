@@ -10,9 +10,19 @@ import {
 import provenance from "@/generated/provenance.json";
 import LiveGbGrid from "./LiveGbGrid";
 import { SourceBadge } from "@family/ui/SourceBadge";
+import { BigNumber } from "@family/ui/BigNumber";
+import { CompareBars } from "@family/ui/CompareBars";
+import { CalculatorShell } from "@family/ui/CalculatorShell";
+import { ShareSheet } from "@family/ui/ShareSheet";
+import type { LocaleCode } from "@family/i18n/locales";
+import { UI_COPY } from "@family/i18n/ui-copy";
+import { localePath } from "@family/i18n/urls";
+import { fmtNumber } from "@family/lib/format";
+import { SITE_URL } from "@/site.config";
+import { citationFor } from "@/lib/citation";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { interpolate } from "@/lib/i18n";
-import { localizedCountryName } from "@/site/countries";
+import { countrySlug, localizedCountryName } from "@/site/countries";
 import CarbonCalculator from "./CarbonCalculator";
 
 interface Props {
@@ -27,6 +37,7 @@ interface Props {
 export default function CountryHome({ country }: Props) {
   const t = useDictionary();
   const { locale } = useLanguage();
+  const ui = UI_COPY[locale];
 
   const ranked = [...COUNTRY_CODES].sort(
     (a, b) => COUNTRIES[b].perCapitaCO2 - COUNTRIES[a].perCapitaCO2,
@@ -39,22 +50,22 @@ export default function CountryHome({ country }: Props) {
 
   const verdict =
     country.perCapitaCO2 < GLOBAL_ANCHORS.parisAligned2030
-      ? { color: "var(--accent-sage)", label: t.country.verdictBelowParis }
+      ? { color: "var(--accent-600)", label: t.country.verdictBelowParis }
       : country.perCapitaCO2 < GLOBAL_ANCHORS.worldAverage
-        ? { color: "var(--accent-periwinkle)", label: t.country.verdictBelowWorld }
+        ? { color: "var(--accent-400)", label: t.country.verdictBelowWorld }
         : country.perCapitaCO2 < 10
-          ? { color: "var(--accent-amber)", label: t.country.verdictAboveWorld }
-          : { color: "var(--accent-rose)", label: t.country.verdictHighest };
+          ? { color: "var(--pair-400)", label: t.country.verdictAboveWorld }
+          : { color: "var(--pair-600)", label: t.country.verdictHighest };
 
   const localeName = localizedCountryName(country.code, locale, country.name);
 
   const worldComparison =
     vsWorld >= 1
-      ? interpolate(t.country.bodyMultiplierAbove, { factor: vsWorld.toFixed(1) })
-      : interpolate(t.country.bodyMultiplierBelow, { factor: (1 / vsWorld).toFixed(1) });
+      ? interpolate(t.country.bodyMultiplierAbove, { factor: fmtNumber(locale, vsWorld, 1) })
+      : interpolate(t.country.bodyMultiplierBelow, { factor: fmtNumber(locale, 1 / vsWorld, 1) });
   const parisComparison =
     vsParis >= 1
-      ? interpolate(t.country.bodyParisAbove, { factor: vsParis.toFixed(1) })
+      ? interpolate(t.country.bodyParisAbove, { factor: fmtNumber(locale, vsParis, 1) })
       : t.country.bodyParisBelow;
 
   const histSeries = country.history;
@@ -85,145 +96,136 @@ export default function CountryHome({ country }: Props) {
           })
         : t.country.historyTrendFlat;
 
-  return (
-    <main className="min-h-screen pt-14">
-      <section className="px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm uppercase tracking-wider text-text-muted">
-            {country.flag} {localeName}
-          </p>
-          <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mt-2">
-            {interpolate(t.country.headlineTemplate, { country: localeName })}
-          </h1>
+  const labels = { source: t.country.sourceLabel, updated: t.country.updatedLabel };
+  const badge = (key: "owid-co2" | "ember-grid" | "owid-consumption", year: number) => (
+    <SourceBadge
+      source={provenance[key].label}
+      year={year}
+      updated={provenance[key].updated}
+      href={provenance[key].url}
+      labels={labels}
+      citation={citationFor(key)}
+      locale={locale}
+    />
+  );
+  const heroSentence = interpolate(t.country.bodyTemplate, {
+    country: localeName,
+    value: fmtNumber(locale, country.perCapitaCO2, 1),
+    worldComparison,
+    parisComparison,
+    rank,
+    total,
+  });
+  const pageUrl = `${SITE_URL}${localePath(locale, `/${countrySlug(country.code)}`)}`;
+  const compareRows = [
+    { label: localeName, value: country.perCapitaCO2, display: fmtNumber(locale, country.perCapitaCO2, 1), role: "you" as const },
+    { label: t.result.compareWorldAvg, value: GLOBAL_ANCHORS.worldAverage, display: fmtNumber(locale, GLOBAL_ANCHORS.worldAverage, 1), role: "ref" as const },
+    { label: t.result.compareParisBudget, value: GLOBAL_ANCHORS.parisAligned2030, display: fmtNumber(locale, GLOBAL_ANCHORS.parisAligned2030, 1), role: "other" as const },
+    { label: t.result.compareTop1, value: GLOBAL_ANCHORS.top1Average, display: fmtNumber(locale, GLOBAL_ANCHORS.top1Average, 1), role: "other" as const },
+  ];
 
-          <div className="mt-6 inline-flex flex-col items-center gap-3">
-            <div
-              className="inline-block px-4 py-1.5 rounded-full text-white text-sm font-semibold"
-              style={{ background: verdict.color }}
-            >
-              {verdict.label}
-            </div>
-            <p className="text-text-secondary text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
-              {interpolate(t.country.bodyTemplate, {
-                country: localeName,
-                value: country.perCapitaCO2,
-                worldComparison,
-                parisComparison,
-                rank,
-                total,
-              })}
+  return (
+    <main className="text-base sm:text-[1.0625rem]">
+      <section className="container-page pb-12 pt-10 sm:pb-16 sm:pt-16">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <header className="lg:col-span-7">
+            <p className="text-label mb-4 text-fg-muted">
+              <span aria-hidden="true">{country.flag}</span> {localeName}
             </p>
+            <h1
+              className="font-display font-semibold leading-[1.04] tracking-tight text-fg text-balance text-[clamp(2.25rem,4.5vw+1rem,4.75rem)]"
+              style={{ fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
+            >
+              {interpolate(t.country.headlineTemplate, { country: localeName })}
+            </h1>
+            <p className="hairline-pill mt-6 inline-flex items-center gap-2 text-sm font-medium text-fg">
+              <span className="size-2 rounded-full" style={{ background: verdict.color }} aria-hidden="true" />
+              {verdict.label}
+            </p>
+          </header>
+          <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8 lg:col-span-5">
+            <BigNumber
+              size="card"
+              eyebrow={t.country.statPerCapitaLabel}
+              value={fmtNumber(locale, country.perCapitaCO2, 1)}
+              unit="tCO2"
+              sentence={heroSentence}
+              source={badge("owid-co2", country.co2Year)}
+              actions={<ShareSheet url={pageUrl} title={interpolate(t.country.headlineTemplate, { country: localeName })} text={heroSentence} copy={ui} variant="ghost" />}
+            />
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto mt-10 grid sm:grid-cols-3 gap-4">
-          <StatCard
-            label={t.country.statPerCapitaLabel}
-            value={`${country.perCapitaCO2} tCO2`}
-            sub={t.country.statPerCapitaSub}
-          />
-          <StatCard
-            label={t.country.statTotalLabel}
-            value={`${country.totalMtCO2.toLocaleString()} Mt`}
-            sub={interpolate(t.country.statTotalSub, {
-              population: (country.population / 1_000_000).toFixed(1),
-            })}
-          />
-          <StatCard
-            label={t.country.statGridLabel}
-            value={`${country.gridIntensityGCO2PerKWh} g/kWh`}
-            sub={t.country.statGridSub}
-          />
+        <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Stat label={t.country.statTotalLabel} value={`${fmtNumber(locale, country.totalMtCO2)} Mt`} sub={interpolate(t.country.statTotalSub, { population: fmtNumber(locale, country.population / 1_000_000, 1) })} />
+          <Stat label={t.country.statGridLabel} value={`${fmtNumber(locale, country.gridIntensityGCO2PerKWh)} g/kWh`} sub={t.country.statGridSub} />
           {country.consumptionCO2PerCapita !== null && (
-            <StatCard
-              label={t.country.statConsumptionLabel}
-              value={`${country.consumptionCO2PerCapita} tCO2`}
-              sub={t.country.statConsumptionSub}
-            />
+            <Stat label={t.country.statConsumptionLabel} value={`${fmtNumber(locale, country.consumptionCO2PerCapita, 1)} tCO2`} sub={t.country.statConsumptionSub} />
           )}
           {country.ghgPerCapita !== null && (
-            <StatCard
-              label={t.country.statGhgLabel}
-              value={`${country.ghgPerCapita} tCO2e`}
-              sub={t.country.statGhgSub}
-            />
+            <Stat label={t.country.statGhgLabel} value={`${fmtNumber(locale, country.ghgPerCapita, 1)} tCO2e`} sub={t.country.statGhgSub} />
           )}
-        </div>
-        <div className="max-w-4xl mx-auto mt-2">
-          <SourceBadge
-            source={provenance["owid-co2"].label}
-            year={country.co2Year}
-            updated={provenance["owid-co2"].updated}
-            href={provenance["owid-co2"].url}
-            labels={{ source: t.country.sourceLabel, updated: t.country.updatedLabel }}
-          />
-          <SourceBadge
-            source={provenance["ember-grid"].label}
-            year={country.gridYear}
-            updated={provenance["ember-grid"].updated}
-            href={provenance["ember-grid"].url}
-            labels={{ source: t.country.sourceLabel, updated: t.country.updatedLabel }}
-          />
+        </dl>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {badge("ember-grid", country.gridYear)}
+          {country.consumptionYear !== null && badge("owid-consumption", country.consumptionYear)}
           {country.code === "GB" && <LiveGbGrid label={t.country.liveGridLabel} source="Carbon Intensity API (National Grid ESO)" />}
-          {country.consumptionYear !== null && (
-            <SourceBadge
-              source={provenance["owid-consumption"].label}
-              year={country.consumptionYear}
-              updated={provenance["owid-consumption"].updated}
-              href={provenance["owid-consumption"].url}
-              labels={{ source: t.country.sourceLabel, updated: t.country.updatedLabel }}
-            />
-          )}
         </div>
-
-        {histSeries.length > 0 && peakPoint && (
-          <div className="max-w-4xl mx-auto mt-10 rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-            <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-3">
-              {interpolate(t.country.historyHeading, { country: localeName })}
-            </h2>
-            <p className="text-text-secondary leading-relaxed">
-              {interpolate(t.country.historyBodyTemplate, {
-                country: localeName,
-                peakValue: peakPoint.perCapitaCO2,
-                peakYear: peakPoint.year,
-                todayValue: country.perCapitaCO2,
-                trend: trendNarrative,
-                worldStart: HISTORICAL_WORLD[0].perCapitaCO2,
-                worldYear: HISTORICAL_WORLD[0].year,
-                worldToday: GLOBAL_ANCHORS.worldAverage,
-              })}
-            </p>
-            <HistoricalSparkline
-              series={histSeries}
-              countryName={localeName}
-            />
-          </div>
-        )}
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-8 pt-2 pb-16">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl font-bold mb-2 text-center">
+      <section className="container-page border-t border-hairline py-12 sm:py-16">
+        <h2 className="mb-8 font-display text-2xl font-semibold text-fg sm:text-3xl">{t.result.compareHeading}</h2>
+        <div className="chart-reveal max-w-3xl rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+          <CompareBars rows={compareRows} />
+        </div>
+      </section>
+
+      {histSeries.length > 0 && peakPoint && (
+        <section className="container-page border-t border-hairline py-12 sm:py-16">
+          <h2 className="mb-4 font-display text-2xl font-semibold text-fg sm:text-3xl">
+            {interpolate(t.country.historyHeading, { country: localeName })}
+          </h2>
+          <div className="chart-reveal max-w-3xl rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+            <p className="leading-relaxed text-fg-muted">
+              {interpolate(t.country.historyBodyTemplate, {
+                country: localeName,
+                peakValue: fmtNumber(locale, peakPoint.perCapitaCO2, 1),
+                peakYear: peakPoint.year,
+                todayValue: fmtNumber(locale, country.perCapitaCO2, 1),
+                trend: trendNarrative,
+                worldStart: fmtNumber(locale, HISTORICAL_WORLD[0].perCapitaCO2, 1),
+                worldYear: HISTORICAL_WORLD[0].year,
+                worldToday: fmtNumber(locale, GLOBAL_ANCHORS.worldAverage, 1),
+              })}
+            </p>
+            <HistoricalSparkline series={histSeries} countryName={localeName} locale={locale} />
+          </div>
+        </section>
+      )}
+
+      <section className="container-page border-t border-hairline pb-24 pt-12 sm:pt-16">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-2xl font-semibold text-fg sm:text-3xl">
             {interpolate(t.country.calculatorHeadingTemplate, { country: localeName })}
           </h2>
-          <p className="text-text-secondary text-center max-w-2xl mx-auto leading-relaxed mb-8">
+          <p className="mb-8 mt-2 leading-relaxed text-fg-muted">
             {interpolate(t.country.calculatorSubheadingTemplate, { country: localeName })}
           </p>
-          <CarbonCalculator initialCountry={country.code} />
+          <CalculatorShell eyebrow={localeName} privacy={ui.privacy}>
+            <CarbonCalculator initialCountry={country.code} />
+          </CalculatorShell>
         </div>
       </section>
     </main>
   );
 }
 
-function StatCard({ label, value, sub }: { label: string; value: string; sub: string }) {
+function Stat({ label, value, sub }: { readonly label: string; readonly value: string; readonly sub: string }) {
   return (
-    <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-5">
-      <div className="text-xs uppercase tracking-wider text-text-muted">{label}</div>
-      <div className="font-[family-name:var(--font-heading)] text-2xl font-bold text-text-primary mt-1">
-        {value}
-      </div>
-      <div className="text-sm text-text-muted mt-1">{sub}</div>
+    <div className="rounded-lg border border-hairline bg-surface-raised p-5">
+      <dt className="text-label text-fg-muted">{label}</dt>
+      <dd className="num mt-2 font-display text-2xl font-semibold text-fg">{value}</dd>
+      <dd className="mt-1 text-sm text-fg-muted">{sub}</dd>
     </div>
   );
 }
@@ -231,9 +233,11 @@ function StatCard({ label, value, sub }: { label: string; value: string; sub: st
 function HistoricalSparkline({
   series,
   countryName,
+  locale,
 }: {
   series: ReadonlyArray<{ year: number; perCapitaCO2: number }>;
   countryName: string;
+  locale: LocaleCode;
 }) {
   if (series.length === 0) return null;
   const W = 600;
@@ -258,29 +262,29 @@ function HistoricalSparkline({
       viewBox={`0 0 ${W} ${H}`}
       className="w-full h-auto mt-4"
       role="img"
-      aria-label={`${countryName} per-capita CO2 emissions over time`}
+      aria-label={`${countryName}: ${minYear}-${maxYear}, ${fmtNumber(locale, series[0].perCapitaCO2, 1)} → ${fmtNumber(locale, series[series.length - 1].perCapitaCO2, 1)} tCO2`}
     >
       <line
         x1={PAD.left}
         x2={W - PAD.right}
         y1={H - PAD.bottom}
         y2={H - PAD.bottom}
-        stroke="var(--border-subtle)"
+        stroke="var(--hairline)"
         strokeWidth={1}
       />
-      <text x={PAD.left} y={H - 4} fontSize="10" fill="var(--text-muted)">
+      <text x={PAD.left} y={H - 4} fontSize="10" fill="var(--fg-muted)">
         {minYear}
       </text>
-      <text x={W - PAD.right} y={H - 4} fontSize="10" textAnchor="end" fill="var(--text-muted)">
+      <text x={W - PAD.right} y={H - 4} fontSize="10" textAnchor="end" fill="var(--fg-muted)">
         {maxYear}
       </text>
-      <path d={path} fill="none" stroke="var(--accent-periwinkle)" strokeWidth={2} />
+      <path d={path} pathLength={1} className="line-draw" fill="none" stroke="var(--accent)" strokeWidth={2} />
       <circle
         cx={xScale(series[series.length - 1].year)}
         cy={yScale(series[series.length - 1].perCapitaCO2)}
         r={4}
-        fill="var(--accent-periwinkle)"
-        stroke="var(--bg-card)"
+        fill="var(--accent)"
+        stroke="var(--surface-raised)"
         strokeWidth={2}
       />
     </svg>

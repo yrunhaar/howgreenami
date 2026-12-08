@@ -10,6 +10,9 @@ import { SITES } from "@family/sites";
 import { DATA_PAGES } from "@family/i18n/data-pages";
 import { getCountryBySlug } from "@family/i18n/countries";
 import { COUNTRIES, isCountryCode } from "@/data/carbon-data";
+import { getDictionary } from "@/lib/i18n";
+import { SEO_META } from "@/lib/i18n/seo-meta";
+import { fmtNumber } from "@family/lib/format";
 import { CATALOG, CHANGELOG } from "@/lib/catalog";
 import { buildSitemapIndex, buildSitemaps } from "@family/seo/sitemap";
 import { buildRobots } from "@family/seo/robots";
@@ -62,17 +65,37 @@ write("changelog/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss versio
 async function renderOg(): Promise<number> {
   let n = 0;
   for (const e of entries.filter((x) => x.og === "own")) {
-    let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How Green Am I\?$/i, "");
-    let subtitle = e.description;
-    if (e.kind === "country") {
-      const c = getCountryBySlug(e.key);
-      const d = c && isCountryCode(c.iso2) ? COUNTRIES[c.iso2] : undefined;
-      title = c?.forms.en.name ?? title;
-      subtitle = d ? `${d.perCapitaCO2} tCO2 per person (${d.co2Year}) · grid ${d.gridIntensityGCO2PerKWh} gCO2/kWh (${d.gridYear})` : subtitle;
+    // Guide cards stay English (translated guides point at /og/en/ and the title text is English).
+    const ogLocales = e.kind === "guide" || e.kind === "guides-hub" ? e.locales.filter((l) => l === "en") : e.locales;
+    for (const locale of ogLocales) {
+      const dict = getDictionary(locale);
+      const brand = SEO_META[locale].brand;
+      let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How Green Am I\?$/i, "");
+      let sentence = e.description;
+      let number: string | undefined;
+      let source = `Our World in Data \u00b7 ${site.domain}`;
+      if (e.key === "home") {
+        title = dict.meta.homeOgTitle;
+        sentence = dict.meta.homeOgDescription;
+      } else if (e.kind === "data" || e.kind === "changelog") {
+        const c = DATA_PAGES[locale][e.kind];
+        title = c.h1;
+        sentence = c.description;
+      } else if (e.kind === "country") {
+        const c = getCountryBySlug(e.key);
+        const d = c && isCountryCode(c.iso2) ? COUNTRIES[c.iso2] : undefined;
+        if (c) title = c.forms[locale].name;
+        if (d) {
+          number = `${fmtNumber(locale, d.perCapitaCO2, 1)} tCO2`;
+          sentence = `${dict.country.statPerCapitaLabel} \u00b7 ${fmtNumber(locale, d.gridIntensityGCO2PerKWh)} g/kWh`;
+          source = `Our World in Data \u00b7 ${d.co2Year}`;
+        }
+      }
+      const max = locale === "ja" || locale === "zh-cn" ? 60 : 120;
+      if ([...sentence].length > max) sentence = `${[...sentence].slice(0, max - 1).join("").trimEnd()}\u2026`;
+      write(`og/${locale}/${e.key}.png`, await renderOgPng({ locale, brand, domain: site.domain, title, number, sentence, source, accent: "#227358" }));
+      n++;
     }
-    if (subtitle.length > 120) subtitle = `${subtitle.slice(0, 117).trimEnd()}...`;
-    write(`og/en/${e.key}.png`, await renderOgPng({ brand: site.brand, domain: site.domain, title, subtitle, accent: "#449778" }));
-    n++;
   }
   return n;
 }

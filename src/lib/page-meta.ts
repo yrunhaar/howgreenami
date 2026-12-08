@@ -21,7 +21,7 @@ function common(locale: LocaleCode, defaultPath: string) {
     brand: SEO_META[locale].brand,
     locale,
     defaultPath,
-    ogImage: SITE_OG_IMAGE,
+    ogImage: `/og/${locale}/home.png`,
   };
 }
 
@@ -41,7 +41,7 @@ export function sectionMetadata(locale: LocaleCode, section: string): Metadata {
   if (section === "data" || section === "changelog") {
     const c = DATA_PAGES[locale][section];
     const base = common(locale, `/${section}`);
-    return buildMetadata({ ...base, title: c.title, description: c.description, ogImage: section === "data" ? "/og/en/data.png" : base.ogImage });
+    return buildMetadata({ ...base, title: c.title, description: c.description, ogImage: `/og/${locale}/${section === "data" ? "data" : "home"}.png` });
   }
   const [title, description] = SEO_META[locale].sections[section as ContentSection];
   return buildMetadata({ ...common(locale, `/${section}`), title, description });
@@ -62,7 +62,7 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
   const strings = SEO_META[locale];
   return buildMetadata({
     ...common(locale, `/${countrySlug}`),
-    ogImage: `/og/en/${countrySlug}.png`,
+    ogImage: `/og/${locale}/${countrySlug}.png`,
     title: interpolate(country.grammar === "neutral" ? strings.countryTitleNeutral : strings.countryTitle, vars),
     description: interpolate(strings.countryDescription, vars),
   });

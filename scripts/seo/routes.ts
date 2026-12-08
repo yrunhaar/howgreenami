@@ -13,7 +13,9 @@ import { COUNTRIES, isCountryCode } from "@/data/carbon-data";
 import { CATALOG } from "@/lib/catalog";
 import { countryMetadata, sectionMetadata } from "@/lib/page-meta";
 import { loadGuides } from "@family/guides/loader";
-import { guidesHub } from "@/lib/guides-hub";
+import { GUIDES_HUB } from "@/lib/guides-hub";
+
+const guidesHub = GUIDES_HUB.en;
 import { lastmodOf } from "@family/seo/sitemap";
 import { assess, type QualityModel } from "@family/seo/quality";
 import { COUNTRY_TEMPLATE_WORDS } from "@family/seo/page-model";

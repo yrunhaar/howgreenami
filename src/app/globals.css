@@ -62,3 +62,23 @@ main [style*="opacity"] {
   margin: 3rem auto;
   max-width: 12rem;
 }
+
+/* Chart reveal: cards rise and fade in once. Reduced motion shows them immediately. */
+@keyframes chart-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.chart-reveal { animation: chart-reveal var(--dur-slow, 600ms) var(--ease-out, ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .chart-reveal { animation: none; }
+}
+
+/* Sparkline draws in once; reduced motion shows the final line. */
+@keyframes line-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+.line-draw { animation: line-draw 900ms var(--ease-out, ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .line-draw { animation: none; }
+}

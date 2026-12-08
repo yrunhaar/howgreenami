@@ -4,6 +4,13 @@ import { useDictionary, useLanguage } from "./LanguageProvider";
 import { GLOBAL_ANCHORS, type CountryData } from "@/data/carbon-data";
 import { interpolate } from "@/lib/i18n";
 import { formatTons } from "@/lib/format";
+import { BigNumber } from "@family/ui/BigNumber";
+import { CompareBars, type CompareRow } from "@family/ui/CompareBars";
+import { ShareSheet } from "@family/ui/ShareSheet";
+import { UI_COPY } from "@family/i18n/ui-copy";
+import { fmtNumber } from "@family/lib/format";
+import { RefreshCw } from "@family/icons";
+import { localizedCountryName } from "@/site/countries";
 import type { FootprintInputs, FootprintResult } from "@/lib/carbon-estimate";
 
 interface Props {
@@ -18,14 +25,21 @@ export default function CarbonResult({ country, result, percentile, onRecalculat
   const t = useDictionary();
   const { locale } = useLanguage();
 
-  const anchors: { label: string; value: number; color: string }[] = [
-    { label: t.result.compareYou, value: result.totalTCO2, color: "var(--accent-periwinkle)" },
-    { label: interpolate(t.result.compareCountryAvg, { country: country.name }), value: country.perCapitaCO2, color: "var(--text-primary)" },
-    { label: t.result.compareWorldAvg, value: GLOBAL_ANCHORS.worldAverage, color: "var(--text-muted)" },
-    { label: t.result.compareParisBudget, value: GLOBAL_ANCHORS.parisAligned2030, color: "var(--accent-periwinkle)" },
-    { label: t.result.compareTop1, value: GLOBAL_ANCHORS.top1Average, color: "var(--accent-rose)" },
+  const ui = UI_COPY[locale];
+  const name = localizedCountryName(country.code, locale, country.name);
+  const row = (label: string, value: number, role: CompareRow["role"]): CompareRow => ({
+    label,
+    value,
+    display: `${formatTons(value, locale)} tCO2`,
+    role,
+  });
+  const rows: readonly CompareRow[] = [
+    row(t.result.compareYou, result.totalTCO2, "you"),
+    row(interpolate(t.result.compareCountryAvg, { country: name }), country.perCapitaCO2, "ref"),
+    row(t.result.compareWorldAvg, GLOBAL_ANCHORS.worldAverage, "other"),
+    row(t.result.compareParisBudget, GLOBAL_ANCHORS.parisAligned2030, "other"),
+    row(t.result.compareTop1, GLOBAL_ANCHORS.top1Average, "other"),
   ];
-  const maxValue = Math.max(...anchors.map((a) => a.value), 1);
 
   type BreakdownKey = keyof FootprintResult["breakdown"];
   const breakdown: ReadonlyArray<{ key: BreakdownKey; value: number; label: string }> = (
@@ -41,74 +55,50 @@ export default function CarbonResult({ country, result, percentile, onRecalculat
   const breakdownTotal = breakdown.reduce((s, b) => s + b.value, 0) || 1;
 
   const percentileLabel = percentile >= 50
-    ? interpolate(t.result.percentileTemplate, { percent: 100 - percentile, country: country.flag + " " + country.name })
-    : interpolate(t.result.bottomPercentileTemplate, { percent: percentile, country: country.flag + " " + country.name });
+    ? interpolate(t.result.percentileTemplate, { percent: 100 - percentile, country: country.flag + " " + name })
+    : interpolate(t.result.bottomPercentileTemplate, { percent: percentile, country: country.flag + " " + name });
+
+  const sentence = percentileLabel;
+  const shareText = `${formatTons(result.totalTCO2, locale)} tCO2e · ${percentileLabel}`;
+  const url = typeof window === "undefined" ? "" : `${window.location.origin}${window.location.pathname}`;
 
   return (
     <section className="w-full space-y-8">
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6 text-center">
-        <p className="text-sm uppercase tracking-wider text-text-muted">{t.result.heading}</p>
-        <p className="text-5xl md:text-6xl font-bold my-3 text-text-primary">
-          {formatTons(result.totalTCO2, locale)} <span className="text-text-muted text-2xl">tCO2e</span>
-        </p>
-        <p className="text-text-muted">{t.result.perYearLabel}</p>
-        <div className="mt-4 inline-block px-4 py-1.5 rounded-full bg-accent-periwinkle/15 text-text-primary text-sm font-semibold">
-          {percentileLabel}
-        </div>
+      <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8" aria-live="polite">
+        <BigNumber
+          eyebrow={t.result.heading}
+          value={formatTons(result.totalTCO2, locale)}
+          unit="tCO2e"
+          sentence={`${sentence} · ${t.result.perYearLabel}`}
+          actions={<ShareSheet url={url} title={t.result.heading} text={shareText} copy={ui} />}
+        />
       </div>
 
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h3 className="text-xl mb-4">{t.result.compareHeading}</h3>
-        <div className="space-y-2.5">
-          {anchors.map((a) => (
-            <div key={a.label}>
-              <div className="flex justify-between text-sm mb-0.5">
-                <span className="text-text-primary">{a.label}</span>
-                <span className="text-text-muted">{formatTons(a.value, locale)} tCO2</span>
-              </div>
-              <div className="h-3 rounded-full bg-border-subtle overflow-hidden">
-                <div
-                  className="h-full"
-                  style={{
-                    width: `${Math.max(2, (a.value / maxValue) * 100)}%`,
-                    background: a.color,
-                  }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+        <h3 className="mb-6 font-display text-xl font-semibold text-fg">{t.result.compareHeading}</h3>
+        <CompareBars rows={rows} />
       </div>
 
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h3 className="text-xl mb-4">{t.result.breakdownHeading}</h3>
-        <div className="space-y-2.5">
-          {breakdown.map((b) => (
-            <div key={b.key}>
-              <div className="flex justify-between text-sm mb-0.5">
-                <span className="text-text-primary">{b.label}</span>
-                <span className="text-text-muted">
-                  {formatTons(b.value, locale)} tCO2 ({Math.round((b.value / breakdownTotal) * 100)}%)
-                </span>
-              </div>
-              <div className="h-2 rounded-full bg-border-subtle overflow-hidden">
-                <div
-                  className="h-full bg-accent-periwinkle"
-                  style={{ width: `${Math.max(2, (b.value / breakdownTotal) * 100)}%` }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+        <h3 className="mb-6 font-display text-xl font-semibold text-fg">{t.result.breakdownHeading}</h3>
+        <CompareBars
+          rows={breakdown.map((b, i) => ({
+            label: b.label,
+            value: b.value,
+            display: `${formatTons(b.value, locale)} tCO2 · ${fmtNumber(locale, Math.round((b.value / breakdownTotal) * 100))}%`,
+            role: i === 0 ? ("you" as const) : ("other" as const),
+          }))}
+        />
       </div>
 
       <div className="text-center">
         <button
           type="button"
           onClick={onRecalculate}
-          className="px-5 py-2 rounded-lg border border-border-subtle text-text-primary hover:border-accent-periwinkle"
+          className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-hairline px-5 text-sm font-medium text-fg hover:border-accent"
         >
-          ↺ {t.result.recalculate}
+          <RefreshCw size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+          {t.result.recalculate}
         </button>
       </div>
     </section>

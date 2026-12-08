@@ -71,7 +71,6 @@ describe("shipped content", () => {
     for (const g of english) expect(g.sources.length).toBeGreaterThanOrEqual(6);
     for (const locale of LOCALE_CODES.filter((l) => l !== "en")) {
       const translated = loadGuides(process.cwd(), true, locale);
-      expect(translated.length).toBeGreaterThanOrEqual(1);
       for (const g of translated) {
         expect(g.sources.map((s) => s.url)).toEqual(english.find((e) => e.slug === g.slug)?.sources.map((s) => s.url));
         expect(g.locale).toBe(locale);
