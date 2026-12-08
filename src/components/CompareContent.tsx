@@ -3,7 +3,7 @@
 import { fillTemplate } from "@family/i18n/country-phrases";
 import { localizedCountryName } from "@/site/countries";
 import DatasetBadges from "./DatasetBadges";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { COUNTRIES, COUNTRY_CODES, type CountryCode } from "@/data/carbon-data";
 import { formatTons, formatInteger } from "@/lib/format";
@@ -16,13 +16,7 @@ export default function CompareContent() {
   const nm = (code: CountryCode) => localizedCountryName(code, locale, COUNTRIES[code].name);
   const [picks, setPicks] = useState<CountryCode[]>(DEFAULT_PICKS);
 
-  const sorted = useMemo(
-    () =>
-      [...COUNTRY_CODES].sort((a, b) =>
-        nm(a).localeCompare(nm(b), locale),
-      ),
-    [],
-  );
+  const sorted = [...COUNTRY_CODES].sort((a, b) => nm(a).localeCompare(nm(b), locale));
 
   const removeCountry = (code: CountryCode) => setPicks((p) => p.filter((c) => c !== code));
   const addCountry = (code: string) => {

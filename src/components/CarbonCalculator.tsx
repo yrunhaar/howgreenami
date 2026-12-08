@@ -1,7 +1,7 @@
 "use client";
 
 import { localizedCountryName } from "@/site/countries";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import {
   COUNTRIES,
@@ -34,23 +34,30 @@ interface Props {
 const STEP_KEYS = ["diet", "transport", "home", "stuff"] as const;
 type StepKey = (typeof STEP_KEYS)[number];
 
-export default function CarbonCalculator({ initialCountry, preset = "default" }: Props) {
+const subscribeNone = () => () => {};
+const readSearch = () => window.location.search;
+const serverSearch = () => "";
+
+/**
+ * A shared link (?c=..&d=..) restores the calculator and opens its result. The query string is
+ * browser-only, so it is read with useSyncExternalStore (empty on the server and during hydration)
+ * and keys the inner calculator: once the real query is known, the calculator remounts from it.
+ */
+export default function CarbonCalculator(props: Props) {
+  const search = useSyncExternalStore(subscribeNone, readSearch, serverSearch);
+  return <CarbonCalculatorInner key={search} {...props} shared={decodeShareState(search)} />;
+}
+
+type SharedState = ReturnType<typeof decodeShareState>;
+
+function CarbonCalculatorInner({ initialCountry, preset = "default", shared }: Props & { readonly shared: SharedState }) {
   const t = useDictionary();
   const { locale } = useLanguage();
-  const [countryCode, setCountryCode] = useState<CountryCode>(initialCountry);
+  const [countryCode, setCountryCode] = useState<CountryCode>(shared?.country ?? initialCountry);
   const country: CountryData = COUNTRIES[countryCode];
-  const [inputs, setInputs] = useState<FootprintInputs>(() => PRESETS[preset].apply(defaultInputs(country)));
+  const [inputs, setInputs] = useState<FootprintInputs>(() => shared?.inputs ?? PRESETS[preset].apply(defaultInputs(country)));
   const [stepIndex, setStepIndex] = useState<number>(PRESETS[preset].step);
-  const [showResult, setShowResult] = useState<boolean>(false);
-
-  // A shared link (?c=..&d=..) restores the calculator and opens its result.
-  useEffect(() => {
-    const shared = decodeShareState(window.location.search);
-    if (!shared) return;
-    setCountryCode(shared.country);
-    setInputs(shared.inputs);
-    setShowResult(true);
-  }, []);
+  const [showResult, setShowResult] = useState<boolean>(shared !== null);
 
   const result: FootprintResult = useMemo(
     () => computeFootprint(inputs, country),
