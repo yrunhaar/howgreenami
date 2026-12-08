@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedCountryName } from "@/site/countries";
 import DatasetBadges from "./DatasetBadges";
 import { useMemo, useState } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
@@ -11,12 +12,13 @@ const DEFAULT_PICKS: CountryCode[] = ["US", "GB", "DE", "FR", "CN", "IN"];
 export default function CompareContent() {
   const t = useDictionary();
   const { locale } = useLanguage();
+  const nm = (code: CountryCode) => localizedCountryName(code, locale, COUNTRIES[code].name);
   const [picks, setPicks] = useState<CountryCode[]>(DEFAULT_PICKS);
 
   const sorted = useMemo(
     () =>
       [...COUNTRY_CODES].sort((a, b) =>
-        COUNTRIES[a].name.localeCompare(COUNTRIES[b].name),
+        nm(a).localeCompare(nm(b), locale),
       ),
     [],
   );
@@ -30,25 +32,25 @@ export default function CompareContent() {
   };
 
   return (
-    <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
-      <article className="max-w-3xl mx-auto">
-        <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-4">
+    <main className="bg-surface text-fg container-page pt-10 sm:pt-16 pb-24">
+      <article className="max-w-3xl">
+        <h1 className="font-display text-3xl sm:text-4xl font-semibold mb-4">
           {t.compare.heading}
         </h1>
-        <p className="text-text-secondary text-lg leading-relaxed mb-10">{t.compare.intro}</p>
+        <p className="text-fg/80 text-lg leading-relaxed mb-10">{t.compare.intro}</p>
 
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6 mb-6 flex flex-wrap items-center gap-2">
+      <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-6 mb-6 flex flex-wrap items-center gap-2">
         {picks.map((code) => (
           <button
             key={code}
             type="button"
             onClick={() => removeCountry(code)}
-            aria-label={t.compare.removeAria.replace("{country}", COUNTRIES[code].name)}
-            className="inline-flex items-center gap-1 rounded-full border border-border-subtle px-3 py-1 text-sm hover:border-accent-periwinkle"
+            aria-label={t.compare.removeAria.replace("{country}", nm(code))}
+            className="inline-flex items-center gap-1 rounded-full border border-hairline px-3 py-1 text-sm hover:border-accent"
           >
             <span>{COUNTRIES[code].flag}</span>
-            <span>{COUNTRIES[code].name}</span>
-            <span className="text-text-muted">×</span>
+            <span>{nm(code)}</span>
+            <span className="text-fg-muted">×</span>
           </button>
         ))}
         <select
@@ -57,21 +59,21 @@ export default function CompareContent() {
             if (e.target.value) addCountry(e.target.value);
             e.currentTarget.value = "";
           }}
-          className="px-3 py-1 rounded-full border border-border-subtle bg-bg-card text-sm text-text-muted"
+          className="px-3 py-1 rounded-full border border-hairline bg-surface-raised text-sm text-fg-muted"
         >
           <option value="">+ {t.compare.addCountry}</option>
           {sorted.filter((c) => !picks.includes(c)).map((code) => (
             <option key={code} value={code}>
-              {COUNTRIES[code].flag} {COUNTRIES[code].name}
+              {COUNTRIES[code].flag} {nm(code)}
             </option>
           ))}
         </select>
       </div>
 
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6 overflow-x-auto">
+      <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-6 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-text-muted text-xs uppercase tracking-wider text-left border-b border-border-subtle">
+            <tr className="text-fg-muted text-xs uppercase tracking-wider text-left border-b border-hairline">
               <th className="py-2 pr-3">{t.compare.columnCountry}</th>
               <th className="py-2 px-3 text-right">{t.compare.columnPerCapita}</th>
               <th className="py-2 px-3 text-right">{t.compare.columnTotal}</th>
@@ -83,18 +85,18 @@ export default function CompareContent() {
               .map((code) => COUNTRIES[code])
               .sort((a, b) => b.perCapitaCO2 - a.perCapitaCO2)
               .map((c) => (
-                <tr key={c.code} className="border-b border-border-subtle/50">
+                <tr key={c.code} className="border-b border-hairline/50">
                   <td className="py-3 pr-3">
                     <span className="mr-2">{c.flag}</span>
-                    <span className="text-text-primary">{c.name}</span>
+                    <span className="text-fg">{nm(c.code as CountryCode)}</span>
                   </td>
-                  <td className="py-3 px-3 text-right text-text-primary font-semibold">
+                  <td className="py-3 px-3 text-right text-fg font-semibold">
                     {formatTons(c.perCapitaCO2, locale)} tCO2
                   </td>
-                  <td className="py-3 px-3 text-right text-text-muted">
+                  <td className="py-3 px-3 text-right text-fg-muted">
                     {formatInteger(c.totalMtCO2, locale)} Mt
                   </td>
-                  <td className="py-3 pl-3 text-right text-text-muted">
+                  <td className="py-3 pl-3 text-right text-fg-muted">
                     {formatInteger(c.gridIntensityGCO2PerKWh, locale)} g/kWh
                   </td>
                 </tr>

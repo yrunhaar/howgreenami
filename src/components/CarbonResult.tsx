@@ -4,6 +4,8 @@ import { useDictionary, useLanguage } from "./LanguageProvider";
 import { GLOBAL_ANCHORS, type CountryData } from "@/data/carbon-data";
 import { interpolate } from "@/lib/i18n";
 import { formatTons } from "@/lib/format";
+import { encodeShareState } from "@/lib/share-state";
+import type { CountryCode } from "@/data/carbon-data";
 import { BigNumber } from "@family/ui/BigNumber";
 import { CompareBars, type CompareRow } from "@family/ui/CompareBars";
 import { ShareSheet } from "@family/ui/ShareSheet";
@@ -21,7 +23,7 @@ interface Props {
   readonly onRecalculate: () => void;
 }
 
-export default function CarbonResult({ country, result, percentile, onRecalculate }: Props) {
+export default function CarbonResult({ country, inputs, result, percentile, onRecalculate }: Props) {
   const t = useDictionary();
   const { locale } = useLanguage();
 
@@ -60,7 +62,7 @@ export default function CarbonResult({ country, result, percentile, onRecalculat
 
   const sentence = percentileLabel;
   const shareText = `${formatTons(result.totalTCO2, locale)} tCO2e · ${percentileLabel}`;
-  const url = typeof window === "undefined" ? "" : `${window.location.origin}${window.location.pathname}`;
+  const url = typeof window === "undefined" ? "" : `${window.location.origin}${window.location.pathname}?${encodeShareState(country.code as CountryCode, inputs)}`;
 
   return (
     <section className="w-full space-y-8">

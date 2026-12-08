@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { localizedCountryName } from "@/site/countries";
+import { useEffect, useMemo, useState } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import {
   COUNTRIES,
@@ -20,6 +21,7 @@ import {
 import type { CarFuel, ConsumptionLevel, DietType } from "@/data/emission-factors";
 import { formatTons } from "@/lib/format";
 import { interpolate } from "@/lib/i18n";
+import { decodeShareState } from "@/lib/share-state";
 import CarbonResult from "./CarbonResult";
 
 interface Props {
@@ -37,6 +39,15 @@ export default function CarbonCalculator({ initialCountry }: Props) {
   const [inputs, setInputs] = useState<FootprintInputs>(() => defaultInputs(country));
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [showResult, setShowResult] = useState<boolean>(false);
+
+  // A shared link (?c=..&d=..) restores the calculator and opens its result.
+  useEffect(() => {
+    const shared = decodeShareState(window.location.search);
+    if (!shared) return;
+    setCountryCode(shared.country);
+    setInputs(shared.inputs);
+    setShowResult(true);
+  }, []);
 
   const result: FootprintResult = useMemo(
     () => computeFootprint(inputs, country),
@@ -70,8 +81,8 @@ export default function CarbonCalculator({ initialCountry }: Props) {
 
   return (
     <section className="w-full">
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <div className="flex items-center justify-between text-sm text-text-muted mb-3">
+      <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-6">
+        <div className="flex items-center justify-between text-sm text-fg-muted mb-3">
           <span>
             {interpolate(t.calculator.stepLabel, {
               current: stepIndex + 1,
@@ -82,7 +93,7 @@ export default function CarbonCalculator({ initialCountry }: Props) {
         </div>
 
         <h2 className="text-2xl mb-2">{t.calculator.heading}</h2>
-        <p className="text-text-muted mb-6">{t.calculator.intro}</p>
+        <p className="text-fg-muted mb-6">{t.calculator.intro}</p>
 
         <CountrySelectMini
           label={t.home.chooseCountryLabel}
@@ -113,7 +124,7 @@ export default function CarbonCalculator({ initialCountry }: Props) {
             type="button"
             disabled={stepIndex === 0}
             onClick={() => setStepIndex(Math.max(0, stepIndex - 1))}
-            className="px-4 py-2 rounded-lg border border-border-subtle text-text-primary disabled:opacity-40"
+            className="px-4 py-2 rounded-lg border border-hairline text-fg disabled:opacity-40"
           >
             {t.calculator.back}
           </button>
@@ -121,7 +132,7 @@ export default function CarbonCalculator({ initialCountry }: Props) {
             <button
               type="button"
               onClick={() => setStepIndex(stepIndex + 1)}
-              className="px-5 py-2 rounded-lg bg-accent-periwinkle text-white font-semibold"
+              className="px-5 py-2 rounded-lg bg-accent text-white font-semibold"
             >
               {t.calculator.next} →
             </button>
@@ -129,7 +140,7 @@ export default function CarbonCalculator({ initialCountry }: Props) {
             <button
               type="button"
               onClick={() => setShowResult(true)}
-              className="px-5 py-2 rounded-lg bg-accent-periwinkle text-white font-semibold"
+              className="px-5 py-2 rounded-lg bg-accent text-white font-semibold"
             >
               {t.calculator.seeResults}
             </button>
@@ -137,7 +148,7 @@ export default function CarbonCalculator({ initialCountry }: Props) {
         </div>
       </div>
 
-      <div className="mt-6 text-center text-sm text-text-muted">
+      <div className="mt-6 text-center text-sm text-fg-muted">
         Anchor: world average {formatTons(GLOBAL_ANCHORS.worldAverage, locale)} tCO2/yr · Paris-aligned 2030: {" "}
         {formatTons(GLOBAL_ANCHORS.parisAligned2030, locale)} tCO2/yr.
       </div>
@@ -154,19 +165,21 @@ function CountrySelectMini({
   onChange: (code: string) => void;
   label: string;
 }) {
+  const { locale } = useLanguage();
+  const nm = (code: CountryCode) => localizedCountryName(code, locale, COUNTRIES[code].name);
   return (
     <label className="block">
-      <span className="block text-sm text-text-muted mb-1">{label}</span>
+      <span className="block text-sm text-fg-muted mb-1">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 rounded-lg border border-border-subtle bg-bg-card text-text-primary"
+        className="w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
       >
-        {COUNTRY_CODES.sort((a, b) =>
-          COUNTRIES[a].name.localeCompare(COUNTRIES[b].name),
+        {[...COUNTRY_CODES].sort((a, b) =>
+          nm(a).localeCompare(nm(b), locale),
         ).map((code) => (
           <option key={code} value={code}>
-            {COUNTRIES[code].flag} {COUNTRIES[code].name}
+            {COUNTRIES[code].flag} {nm(code)}
           </option>
         ))}
       </select>
@@ -186,7 +199,7 @@ function DietStep({
   return (
     <div>
       <h3 className="text-xl mb-2">{t.calculator.diet.heading}</h3>
-      <p className="text-sm text-text-muted mb-4">{t.calculator.diet.help}</p>
+      <p className="text-sm text-fg-muted mb-4">{t.calculator.diet.help}</p>
       <div className="grid sm:grid-cols-2 gap-2">
         {opts.map((o) => (
           <button
@@ -195,12 +208,12 @@ function DietStep({
             onClick={() => onChange(o)}
             className={`text-left p-3 rounded-lg border transition ${
               value === o
-                ? "border-accent-periwinkle bg-accent-periwinkle/15"
-                : "border-border-subtle hover:border-text-muted"
+                ? "border-accent bg-accent/15"
+                : "border-hairline hover:border-hairline-strong"
             }`}
           >
-            <div className="font-semibold text-text-primary">{t.calculator.diet.options[o]}</div>
-            <div className="text-xs text-text-muted mt-0.5">
+            <div className="font-semibold text-fg">{t.calculator.diet.options[o]}</div>
+            <div className="text-xs text-fg-muted mt-0.5">
               {t.calculator.diet.optionsHelp[o]}
             </div>
           </button>
@@ -222,7 +235,7 @@ function TransportStep({
   return (
     <div className="space-y-5">
       <h3 className="text-xl mb-1">{t.calculator.transport.heading}</h3>
-      <p className="text-sm text-text-muted">{t.calculator.transport.help}</p>
+      <p className="text-sm text-fg-muted">{t.calculator.transport.help}</p>
 
       <NumberField
         label={t.calculator.transport.carKmLabel}
@@ -289,7 +302,7 @@ function HomeStep({
   return (
     <div className="space-y-5">
       <h3 className="text-xl mb-1">{t.calculator.home.heading}</h3>
-      <p className="text-sm text-text-muted">{t.calculator.home.help}</p>
+      <p className="text-sm text-fg-muted">{t.calculator.home.help}</p>
 
       <NumberField
         label={t.calculator.home.householdSizeLabel}
@@ -332,7 +345,7 @@ function ConsumptionStep({
   return (
     <div>
       <h3 className="text-xl mb-2">{t.calculator.consumption.heading}</h3>
-      <p className="text-sm text-text-muted mb-4">{t.calculator.consumption.help}</p>
+      <p className="text-sm text-fg-muted mb-4">{t.calculator.consumption.help}</p>
       <div className="grid sm:grid-cols-3 gap-2">
         {opts.map((o) => (
           <button
@@ -341,14 +354,14 @@ function ConsumptionStep({
             onClick={() => onChange(o)}
             className={`text-left p-3 rounded-lg border transition ${
               value === o
-                ? "border-accent-periwinkle bg-accent-periwinkle/15"
-                : "border-border-subtle hover:border-text-muted"
+                ? "border-accent bg-accent/15"
+                : "border-hairline hover:border-hairline-strong"
             }`}
           >
-            <div className="font-semibold text-text-primary">
+            <div className="font-semibold text-fg">
               {t.calculator.consumption.options[o]}
             </div>
-            <div className="text-xs text-text-muted mt-0.5">
+            <div className="text-xs text-fg-muted mt-0.5">
               {t.calculator.consumption.optionsHelp[o]}
             </div>
           </button>
@@ -371,8 +384,8 @@ function NumberField({
 }) {
   return (
     <label className="block">
-      <span className="block text-sm font-medium text-text-primary">{label}</span>
-      {help && <span className="block text-xs text-text-muted mt-0.5">{help}</span>}
+      <span className="block text-sm font-medium text-fg">{label}</span>
+      {help && <span className="block text-xs text-fg-muted mt-0.5">{help}</span>}
       <input
         type="number"
         inputMode="numeric"
@@ -382,7 +395,7 @@ function NumberField({
           const n = Number(e.target.value);
           onChange(Number.isFinite(n) ? n : 0);
         }}
-        className="mt-1 w-full px-3 py-2 rounded-lg border border-border-subtle bg-bg-card text-text-primary"
+        className="mt-1 w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
       />
     </label>
   );
@@ -401,11 +414,11 @@ function SelectField({
 }) {
   return (
     <label className="block">
-      <span className="block text-sm font-medium text-text-primary">{label}</span>
+      <span className="block text-sm font-medium text-fg">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full px-3 py-2 rounded-lg border border-border-subtle bg-bg-card text-text-primary"
+        className="mt-1 w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

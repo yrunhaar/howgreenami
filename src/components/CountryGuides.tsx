@@ -10,11 +10,11 @@ export default function CountryGuides({ locale }: { readonly locale: LocaleCode 
   if (list.length === 0) return null;
   return (
     <section aria-label={GUIDE_LABELS[locale].countryGuides} className="mx-auto max-w-5xl px-4 pb-10">
-      <h2 className="font-[family-name:var(--font-heading)] text-xl mb-3">{GUIDE_LABELS[locale].countryGuides}</h2>
+      <h2 className="font-display text-xl mb-3">{GUIDE_LABELS[locale].countryGuides}</h2>
       <ul className="flex flex-wrap gap-2 text-sm">
         {list.map((g) => (
           <li key={g.slug}>
-            <Link href={localePath(locale, `/guides/${g.slug}`)} className="inline-block rounded-full border border-border-subtle bg-bg-card px-3 py-1.5 hover:underline">{g.short}</Link>
+            <Link href={localePath(locale, `/guides/${g.slug}`)} className="inline-block rounded-full border border-hairline bg-surface-raised px-3 py-1.5 hover:underline">{g.short}</Link>
           </li>
         ))}
       </ul>

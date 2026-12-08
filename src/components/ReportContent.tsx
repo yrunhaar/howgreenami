@@ -1,5 +1,6 @@
 "use client";
 
+import { localizedCountryName } from "@/site/countries";
 import DatasetBadges from "./DatasetBadges";
 import { useState } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
@@ -17,6 +18,7 @@ const FALLBACK_TONS = 4.7;
 export default function ReportContent() {
   const t = useDictionary();
   const { locale } = useLanguage();
+  const nm = (code: CountryCode) => localizedCountryName(code, locale, COUNTRIES[code].name);
   const [country, setCountry] = useState<CountryCode>("US");
   const [tons, setTons] = useState<number>(FALLBACK_TONS);
   const [generating, setGenerating] = useState(false);
@@ -50,13 +52,13 @@ export default function ReportContent() {
   };
 
   return (
-    <main className="min-h-screen pt-14 pb-16 px-4">
-      <article className="max-w-3xl mx-auto">
+    <main className="container-page pt-10 sm:pt-16 pb-24">
+      <article className="max-w-3xl">
         <header className="text-center mb-10">
-          <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-tight">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-fg leading-tight">
             {t.report.landingTitle}
           </h1>
-          <span className="inline-block mt-6 text-xs font-semibold text-accent-amber bg-accent-amber/15 border border-accent-amber/30 rounded-full px-3 py-1.5">
+          <span className="inline-block mt-6 text-xs font-semibold text-warning bg-warning/15 border border-warning/30 rounded-full px-3 py-1.5">
             ☕ {t.report.landingFreeBadge}
           </span>
         </header>
@@ -76,40 +78,40 @@ export default function ReportContent() {
           />
         </div>
 
-        <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-          <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-1">
+        <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-6">
+          <h2 className="font-display text-xl font-semibold mb-1">
             {t.report.landingPicker.title}
           </h2>
-          <p className="text-text-secondary text-sm mb-5">
+          <p className="text-fg/80 text-sm mb-5">
             {t.report.landingPicker.subtitle}
           </p>
 
           <label className="block mb-4">
-            <span className="block text-sm font-medium text-text-primary mb-1">
+            <span className="block text-sm font-medium text-fg mb-1">
               {t.report.landingPicker.countryLabel}
             </span>
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value as CountryCode)}
-              className="w-full px-3 py-2 rounded-lg border border-border-subtle bg-bg-card text-text-primary"
+              className="w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
             >
               {[...COUNTRY_CODES]
                 .sort((a, b) =>
-                  COUNTRIES[a].name.localeCompare(COUNTRIES[b].name),
+                  nm(a).localeCompare(nm(b), locale),
                 )
                 .map((code) => (
                   <option key={code} value={code}>
-                    {COUNTRIES[code].flag} {COUNTRIES[code].name}
+                    {COUNTRIES[code].flag} {nm(code)}
                   </option>
                 ))}
             </select>
           </label>
 
           <label className="block mb-4">
-            <span className="block text-sm font-medium text-text-primary">
+            <span className="block text-sm font-medium text-fg">
               {t.report.landingPicker.tonsLabel}
             </span>
-            <span className="block text-xs text-text-muted mt-0.5">
+            <span className="block text-xs text-fg-muted mt-0.5">
               {t.report.landingPicker.tonsHelp}
             </span>
             <input
@@ -122,7 +124,7 @@ export default function ReportContent() {
                 const n = Number(e.target.value);
                 setTons(Number.isFinite(n) ? n : 0);
               }}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-border-subtle bg-bg-card text-text-primary"
+              className="mt-1 w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
             />
           </label>
 
@@ -130,7 +132,7 @@ export default function ReportContent() {
             type="button"
             onClick={onGenerate}
             disabled={generating || tons <= 0}
-            className="w-full mt-2 px-5 py-3 rounded-lg bg-accent-sage text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
+            className="w-full mt-2 px-5 py-3 rounded-lg bg-positive text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
           >
             {generating
               ? t.report.landingPicker.generatingButton
@@ -145,11 +147,11 @@ export default function ReportContent() {
 
 function FeatureCard({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-5">
-      <h3 className="font-[family-name:var(--font-heading)] font-bold text-text-primary mb-2">
+    <div className="rounded-2xl border border-hairline bg-surface-raised shadow-card p-5">
+      <h3 className="font-display font-semibold text-fg mb-2">
         {title}
       </h3>
-      <p className="text-text-secondary text-sm leading-relaxed">{body}</p>
+      <p className="text-fg/80 text-sm leading-relaxed">{body}</p>
     </div>
   );
 }

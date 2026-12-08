@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_COPY } from "@/lib/i18n/site-copy";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { COUNTRIES, GLOBAL_ANCHORS, type CountryCode } from "@/data/carbon-data";
@@ -95,7 +96,7 @@ export default function HomeClient({ initialCountry, topics }: HomeClientProps) 
           })}
         </CountryGrid>
         <Link href={localePath(locale, "/compare")} className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent-text hover:underline">
-          {ui.allCountries}
+          {SITE_COPY[locale].compareCountries}
           <ChevronRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         </Link>
       </section>
