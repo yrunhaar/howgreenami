@@ -53,3 +53,4 @@ copilot-*
 # generated data models
 /src/generated
 data/.refresh-result.json
+.indexnow/

@@ -8,7 +8,7 @@ import { SITE_COUNTRIES } from "@/site/countries";
 
 export const SITE_URL = "https://howgreenami.org";
 export const SITE_NAME = "How Green Am I?";
-export const SITE_OG_IMAGE = "/opengraph-image";
+export const SITE_OG_IMAGE = "/og/en/home.png";
 
 /** Top-level static pages (each has an English and a localized version). */
 export const SECTIONS = [
@@ -23,9 +23,13 @@ export const SECTIONS = [
   "about",
   "faq",
   "methodology",
+  "data",
+  "changelog",
 ] as const;
 
 export type Section = (typeof SECTIONS)[number];
+/** Sections with hand-written page content (data and changelog are generated). */
+export type ContentSection = Exclude<Section, "data" | "changelog">;
 
 /** howgreenami has no `/{section}/{country}` pages. */
 export const NESTED_COUNTRY_SECTIONS: readonly string[] = [];

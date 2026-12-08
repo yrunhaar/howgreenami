@@ -9,7 +9,8 @@ import { SEO_META } from "@/lib/i18n/seo-meta";
 import type { LocaleCode } from "@family/i18n/locales";
 import { buildMetadata } from "@family/seo/metadata";
 import { getCountryBySlug } from "@/site/countries";
-import { SITE_OG_IMAGE, SITE_URL, SECTIONS, type Section } from "@/site.config";
+import { SITE_OG_IMAGE, SITE_URL, SECTIONS, type ContentSection, type Section } from "@/site.config";
+import { DATA_PAGES } from "@family/i18n/data-pages";
 import { resolveCountryCode } from "@/lib/seo";
 
 const isSection = (s: string): s is Section => (SECTIONS as readonly string[]).includes(s);
@@ -37,7 +38,12 @@ export function homeMetadata(locale: LocaleCode): Metadata {
 
 export function sectionMetadata(locale: LocaleCode, section: string): Metadata {
   if (!isSection(section)) return {};
-  const [title, description] = SEO_META[locale].sections[section];
+  if (section === "data" || section === "changelog") {
+    const c = DATA_PAGES[locale][section];
+    const base = common(locale, `/${section}`);
+    return buildMetadata({ ...base, title: c.title, description: c.description, ogImage: section === "data" ? "/og/en/data.png" : base.ogImage });
+  }
+  const [title, description] = SEO_META[locale].sections[section as ContentSection];
   return buildMetadata({ ...common(locale, `/${section}`), title, description });
 }
 
@@ -56,6 +62,7 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
   const strings = SEO_META[locale];
   return buildMetadata({
     ...common(locale, `/${countrySlug}`),
+    ogImage: `/og/en/${countrySlug}.png`,
     title: interpolate(country.grammar === "neutral" ? strings.countryTitleNeutral : strings.countryTitle, vars),
     description: interpolate(strings.countryDescription, vars),
   });

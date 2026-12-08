@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import CountryHome from "@/components/CountryHome";
 import { COUNTRIES } from "@/data/carbon-data";
 import { countryMetadata } from "@/lib/page-meta";
-import { resolveCountryCode, SITE_URL } from "@/lib/seo";
+import { resolveCountryCode } from "@/lib/seo";
 import { router } from "@/site.config";
-import { SEO_META } from "@/lib/i18n/seo-meta";
+import { JsonLd } from "@family/ui/JsonLd";
+import { countryBlocks } from "@/lib/jsonld-site";
+import CountryCrossLinks from "@/components/CountryCrossLinks";
 import { getCountryBySlug } from "@/site/countries";
 import { isLocaleCode } from "@family/i18n/locales";
-import { localePath } from "@family/i18n/urls";
 
 interface ChildPageProps {
   readonly params: Promise<{ slug: string; child: string }>;
@@ -34,23 +35,11 @@ export default async function LocaleCountryPage({ params }: ChildPageProps) {
   const siteCountry = getCountryBySlug(child);
   if (!code || !siteCountry) notFound();
 
-  const url = `${SITE_URL}${localePath(slug, `/${child}`)}`;
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: SEO_META[slug].brand, item: `${SITE_URL}${localePath(slug, "/")}` },
-      { "@type": "ListItem", position: 2, name: siteCountry.forms[slug].name, item: url },
-    ],
-  };
-
   return (
     <>
       <CountryHome country={COUNTRIES[code]} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <CountryCrossLinks slug={siteCountry.slug} locale={slug} />
+      <JsonLd blocks={countryBlocks(slug, siteCountry, code)} />
     </>
   );
 }

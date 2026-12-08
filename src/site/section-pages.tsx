@@ -14,9 +14,12 @@ import ReportContent from "@/components/ReportContent";
 import { SEO_META } from "@/lib/i18n/seo-meta";
 import type { LocaleCode } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";
-import { SITE_URL, type Section } from "@/site.config";
+import type { ContentSection } from "@/site.config";
+import { JsonLd } from "@family/ui/JsonLd";
+import { catalogBlock } from "@/lib/jsonld-site";
+import MethodologyDataSection from "@/components/MethodologyDataSection";
 
-const CONTENT: Readonly<Record<Section, ComponentType>> = {
+const CONTENT: Readonly<Record<ContentSection, ComponentType>> = {
   compare: CompareContent,
   flights: ActivityFlights,
   diet: ActivityDiet,
@@ -30,28 +33,8 @@ const CONTENT: Readonly<Record<Section, ComponentType>> = {
   methodology: MethodologyContent,
 };
 
-const DATASET_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Dataset",
-  name: "Per-capita CO2 emissions and electricity grid carbon intensity",
-  description:
-    "Country-level per-capita CO2 (tonnes/year), total emissions, and electricity grid carbon intensity (g CO2/kWh) used by howgreenami.org.",
-  url: `${SITE_URL}/methodology`,
-  license: "https://creativecommons.org/licenses/by/4.0/",
-  creator: {
-    "@type": "Organization",
-    name: "Our World in Data, Global Carbon Project, Ember, UK DESNZ",
-  },
-  isAccessibleForFree: true,
-  keywords: ["carbon emissions", "CO2 per capita", "grid carbon intensity", "DESNZ conversion factors", "Paris-aligned target"],
-  citation: [
-    { "@type": "CreativeWork", url: "https://ourworldindata.org/co2-emissions", name: "Our World in Data: CO2 emissions" },
-    { "@type": "CreativeWork", url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2024", name: "UK DESNZ Greenhouse Gas Reporting Conversion Factors 2024" },
-  ],
-};
-
 /** The body of a section page in any locale: breadcrumb, optional dataset schema, content. */
-export default function SectionPage({ section, locale }: Readonly<{ section: Section; locale: LocaleCode }>) {
+export default function SectionPage({ section, locale }: Readonly<{ section: ContentSection; locale: LocaleCode }>) {
   const Content = CONTENT[section];
   const seo = SEO_META[locale];
   return (
@@ -62,10 +45,9 @@ export default function SectionPage({ section, locale }: Readonly<{ section: Sec
           { name: seo.sections[section][0], path: localePath(locale, `/${section}`) },
         ]}
       />
-      {section === "methodology" && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(DATASET_JSON_LD) }} />
-      )}
+      {section === "methodology" && <JsonLd blocks={[catalogBlock(locale, "/methodology", seo.sections.methodology[0], seo.sections.methodology[1])]} />}
       <Content />
+      {section === "methodology" && <MethodologyDataSection locale={locale} />}
     </>
   );
 }
