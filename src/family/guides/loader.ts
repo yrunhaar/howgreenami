@@ -69,7 +69,7 @@ export function loadGuides(root: string = process.cwd(), includeDrafts = process
   const guides = all
     .filter((g) => includeDrafts || !g.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
-  const slugs = new Set(guides.map((g) => g.slug));
+  const slugs = new Set(english.map((g) => g.slug));
   for (const g of guides) {
     const missing = g.related.filter((r) => !slugs.has(r));
     if (missing.length > 0) throw new Error(`guide ${g.slug}: related guides not found: ${missing.join(", ")}`);
