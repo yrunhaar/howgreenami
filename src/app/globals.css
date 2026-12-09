@@ -44,3 +44,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .line-draw { animation: none; }
 }
+
+/* Long URLs and unbroken strings wrap instead of widening the page on narrow screens. */
+main p, main li { overflow-wrap: break-word; }

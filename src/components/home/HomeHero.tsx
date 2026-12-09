@@ -56,6 +56,8 @@ export function HomeHero({ locale, h1, copy, initialCountry, dietLabels, source,
   const world = GLOBAL_ANCHORS.worldAverage;
   const vars = { country: name, avg: one(data.perCapitaCO2), world: one(world) };
   const tier = quipTier(est.total, world, GLOBAL_ANCHORS.parisAligned2030);
+  // Long unbroken CJK headings rise as one unit, so they get a smaller fluid size.
+  const wide = !copy.lens && Array.from(h1).length > 6;
   const mark = (fn: () => void) => () => {
     fn();
     setEdited(true);
@@ -65,14 +67,14 @@ export function HomeHero({ locale, h1, copy, initialCountry, dietLabels, source,
     <>
       <section className="container-page grid items-end gap-12 pb-24 pt-[clamp(48px,10vh,120px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
         <div>
-          <RiseWords words={toRiseWords(h1, copy.lens || undefined)} className="m-0 font-display text-hero font-medium leading-[0.94] text-balance" />
+          <RiseWords words={toRiseWords(h1, copy.lens || undefined)} className={`m-0 font-display font-medium leading-[0.94] text-balance ${wide ? "text-[length:clamp(1.75rem,1rem+2.4vw,3.6rem)]" : "text-hero"}`} />
           <p className="mt-6 max-w-[34ch] text-lg leading-[1.45] text-fg-muted">{copy.sub}</p>
           <div className="mt-12 border-t-2 border-fg pt-6">
-            <p className="m-0 max-w-[32ch] font-display text-xl leading-[2.1] [font-variation-settings:'opsz'_36]">
+            <p className="m-0 font-display text-xl leading-[2.1] [font-variation-settings:'opsz'_36]">
               {copy.s1}{" "}
               <label htmlFor={`${id}-cty`} className={FIELD}>
                 <span className="sr-only">{copy.countryLabel}</span>
-                <select id={`${id}-cty`} value={data.code} onChange={(e) => mark(() => setIso(e.target.value))()} className={`${CONTROL} max-w-[12em]`} style={CHEVRON}>
+                <select id={`${id}-cty`} value={data.code} onChange={(e) => mark(() => setIso(e.target.value))()} className={`${CONTROL} max-w-[12em] [field-sizing:content]`} style={CHEVRON}>
                   {options.map((o) => (
                     <option key={o.iso2} value={o.iso2} className="text-[#15171A]">{o.name}</option>
                   ))}
@@ -81,7 +83,7 @@ export function HomeHero({ locale, h1, copy, initialCountry, dietLabels, source,
               {copy.s2}{" "}
               <label htmlFor={`${id}-diet`} className={FIELD}>
                 <span className="sr-only">{copy.dietLabel}</span>
-                <select id={`${id}-diet`} value={diet} onChange={(e) => mark(() => setDiet(e.target.value as DietType))()} className={`${CONTROL} max-w-[12em]`} style={CHEVRON}>
+                <select id={`${id}-diet`} value={diet} onChange={(e) => mark(() => setDiet(e.target.value as DietType))()} className={`${CONTROL} max-w-[12em] [field-sizing:content]`} style={CHEVRON}>
                   {DIETS.map((d) => (
                     <option key={d} value={d} className="text-[#15171A]">{dietLabels[d]}</option>
                   ))}
