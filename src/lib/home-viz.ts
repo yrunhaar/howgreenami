@@ -5,7 +5,7 @@ import { computeFootprint, defaultInputs, estimatePercentile, type FootprintResu
 /** Spread of the per-country footprint distribution (matches `estimatePercentile`). */
 export const SIGMA = 0.55;
 
-/** Oxfam, "Carbon Billionaires" (2022): a billionaire's investments emit about this many tCO2e a year. */
+/** Oxfam, "Carbon Billionaires" (2022): a billionaire's investments emit about this many t CO₂e a year. */
 export const BILLIONAIRE_T_CO2 = 3_000_000;
 
 export const DIETS: readonly DietType[] = ["heavy_meat", "medium_meat", "low_meat", "pescatarian", "vegetarian", "vegan"];

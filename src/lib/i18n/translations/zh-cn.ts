@@ -55,7 +55,7 @@ export const zhCn: Dictionary = {
     verdictAboveWorld: "高于世界平均水平",
     verdictHighest: "人均排放量最高之列",
     bodyTemplate:
-      "{country} 人均年排放 {value} tCO2，{worldComparison}，{parisComparison}。在 {total} 个国家中按人均排放排第 {rank} 位。",
+      "{country} 人均年排放 {value} t CO₂，{worldComparison}，{parisComparison}。在 {total} 个国家中按人均排放排第 {rank} 位。",
     bodyMultiplierAbove: "世界平均的 {factor} 倍",
     bodyMultiplierBelow: "比世界平均低 {factor} 倍",
     bodyParisAbove: "2030 年巴黎协定目标的 {factor} 倍",
@@ -75,7 +75,7 @@ export const zhCn: Dictionary = {
     liveGridLabel: "实时（英国电网）",
     historyHeading: "{country} 的排放量如何随时间变化",
     historyBodyTemplate:
-      "{country} 的人均排放量在 {peakYear} 年达到峰值 {peakValue} tCO2。如今：{todayValue} tCO2。{trend} 同期世界平均水平从 {worldYear} 年的 {worldStart} tCO2 变为如今的 {worldToday} tCO2。",
+      "{country} 的人均排放量在 {peakYear} 年达到峰值 {peakValue} t CO₂。如今：{todayValue} t CO₂。{trend} 同期世界平均水平从 {worldYear} 年的 {worldStart} t CO₂ 变为如今的 {worldToday} t CO₂。",
     historyTrendDropTemplate: "自 {startYear} 年以来下降了 {pct}%。",
     historyTrendRiseTemplate: "自 {startYear} 年以来上升了 {pct}%。",
     historyTrendFlat: "在整个时期内基本持平。",
@@ -88,7 +88,7 @@ export const zhCn: Dictionary = {
     intro:
       "四个简短步骤。不知道的可以跳过。默认值反映你所在国家的典型生活方式。",
     stepLabel: "第 {current} 步，共 {total} 步",
-    anchorLine: "参考：世界平均 {avg} tCO2/年 · 符合巴黎协定的 2030 年水平：{paris} tCO2/年。",
+    anchorLine: "参考：世界平均 {avg} t CO₂/年 · 符合巴黎协定的 2030 年水平：{paris} t CO₂/年。",
     steps: {
       diet: "饮食",
       transport: "出行",
@@ -203,7 +203,7 @@ export const zhCn: Dictionary = {
     heading: "幕后的数字",
     worldAverageLabel: "世界平均值",
     parisLabel: "巴黎协定目标",
-    perCapitaUnit: "tCO2 每人每年",
+    perCapitaUnit: "t CO₂ 每人每年",
   },
   chart: {
     historicalHeading: "人均二氧化碳排放历年变化",
@@ -259,7 +259,7 @@ export const zhCn: Dictionary = {
     buildDateTemplate: "数据更新于 {date}",
   },
   common: {
-    tonsCO2Unit: "tCO2",
+    tonsCO2Unit: "t CO₂",
     perPersonPerYear: "每人每年",
     loading: "加载中. .",
     errorTitle: "出错了",
@@ -276,7 +276,7 @@ export const zhCn: Dictionary = {
     footer: "howgreenami.org",
     cover: {
       heading: "你的年度碳足迹",
-      subhead: "每年 {tons} tCO2",
+      subhead: "每年 {tons} t CO₂",
     },
     summary: {
       heading: "概要",
@@ -320,7 +320,7 @@ export const zhCn: Dictionary = {
       title: "生成你的报告",
       subtitle: "选择一个国家，输入你的年排放吨数，剩下的交给我们。",
       countryLabel: "国家",
-      tonsLabel: "你的年排放量 (tCO2)",
+      tonsLabel: "你的年排放量 (t CO₂)",
       tonsHelp: "如果你已经使用过计算器，你的数字会显示在上方。否则请选择一个具有代表性的值，或先使用主页的计算器。",
       generateButton: "生成 PDF",
       generatingButton: "生成中...",
@@ -332,9 +332,9 @@ export const zhCn: Dictionary = {
     pdfPercentileLeadIn: "你排放",
     pdfPercentilePopulation: "吨 CO2 当量每年",
     pdfCoverNarrativeAboveTemplate:
-      "你年度 {tons} tCO2 的足迹是世界人均水平的 {factor} 倍，是 2030 年巴黎协定预算的 {parisFactor} 倍。后续页面会逐项分析你的排放来源、跨国对比，以及对数字影响最大的因素。",
+      "你年度 {tons} t CO₂ 的足迹是世界人均水平的 {factor} 倍，是 2030 年巴黎协定预算的 {parisFactor} 倍。后续页面会逐项分析你的排放来源、跨国对比，以及对数字影响最大的因素。",
     pdfCoverNarrativeBelowTemplate:
-      "你年度 {tons} tCO2 的足迹低于世界人均水平。后续页面展示你的分类构成、你所在国家在全球版图中的位置，以及还有哪些杠杆能让数字继续下降。",
+      "你年度 {tons} t CO₂ 的足迹低于世界人均水平。后续页面展示你的分类构成、你所在国家在全球版图中的位置，以及还有哪些杠杆能让数字继续下降。",
     pdfSection1Title: "你处于何位置",
     pdfSection1Body:
       "三条参考线：2030 年巴黎协定个人预算、世界人均水平、你所在国家的人均水平。你的数字将与之并列绘制。",
@@ -356,14 +356,14 @@ export const zhCn: Dictionary = {
     pdfHistoricalBody:
       "Our World in Data 拥有领土排放记录的时段内，你所在国家的人均 CO2。曲线越高，意味着人均排放越高。",
     pdfHistoricalInsightTemplate:
-      "{country} 的人均排放在 {firstYear} 年为 {firstValue} tCO2。到 {lastYear} 年为 {lastValue} tCO2。整个时期内人均 {direction} {magnitude} tCO2。",
+      "{country} 的人均排放在 {firstYear} 年为 {firstValue} t CO₂。到 {lastYear} 年为 {lastValue} t CO₂。整个时期内人均 {direction} {magnitude} t CO₂。",
     pdfHistoricalNoData:
       "该国家没有长期的历史序列。上面的跨国对比和快照页面仍然适用。",
     pdfTakeawaysTitle: "真正能改变这个数字的因素",
     pdfTakeawaysIntro:
       "对你这一刻数据的个人解读。行动按每单位努力的碳减排量大致排序，而不是按容易程度。",
     pdfTakeawaysHigh:
-      "你明显高于该国平均水平。对你而言最大的单一杠杆几乎可以肯定是飞行：一次跨大西洋往返就是 1.6 tCO2，比一辆小型汽油车一整年小心驾驶的排放还要多。",
+      "你明显高于该国平均水平。对你而言最大的单一杠杆几乎可以肯定是飞行：一次跨大西洋往返就是 1.6 t CO₂，比一辆小型汽油车一整年小心驾驶的排放还要多。",
     pdfTakeawaysMedium:
       "你大致处于该国平均水平。从这里能起作用的杠杆是改变三大类别之一：饮食（红肉转向植物性）、出行（少坐一次长途飞机）或住房（保温加上供暖电气化）。",
     pdfTakeawaysLow:

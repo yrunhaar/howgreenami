@@ -37,7 +37,7 @@ export default function ActivityHeating() {
             <tr key={r.name} className="border-b border-hairline/50 last:border-b-0">
               <td className="py-3 px-4"><div className="text-fg">{r.name}</div><div className="text-xs text-fg-muted">{r.note}</div></td>
               <td className="py-3 px-4 text-right tabular-nums text-fg-muted">{fmtNumber(locale, r.factor, 3)}</td>
-              <td className="py-3 px-4 text-right tabular-nums font-semibold">{fmtNumber(locale, (r.factor * annualKWh) / 1000, 2)} tCO2</td>
+              <td className="py-3 px-4 text-right tabular-nums font-semibold">{fmtNumber(locale, (r.factor * annualKWh) / 1000, 2)} t CO₂</td>
             </tr>
           ))}
         </TableCard>

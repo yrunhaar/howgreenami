@@ -28,7 +28,7 @@ const METRIC_CONFIG: Record<
 > = {
   perCapita: {
     accessor: (c) => c.perCapitaCO2,
-    unit: "tCO2",
+    unit: "t CO₂",
     format: (v) => v.toFixed(1),
     scaleMin: 0,
     scaleMax: 25,

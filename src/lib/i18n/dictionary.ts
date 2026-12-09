@@ -67,7 +67,7 @@ export interface Dictionary {
     readonly verdictBelowWorld: string;
     readonly verdictAboveWorld: string;
     readonly verdictHighest: string;
-    /** "{country} emits {value} tCO2 per person per year — {factor}× the world average and {factor2}× the Paris-aligned target. Ranked {rank} of {total} countries by per-capita emissions." */
+    /** "{country} emits {value} t CO₂ per person per year — {factor}× the world average and {factor2}× the Paris-aligned target. Ranked {rank} of {total} countries by per-capita emissions." */
     readonly bodyTemplate: string;
     readonly bodyMultiplierAbove: string;
     readonly bodyMultiplierBelow: string;
@@ -89,7 +89,7 @@ export interface Dictionary {
     readonly liveGridLabel: string;
     /** Historical block */
     readonly historyHeading: string;
-    /** "{country} per-capita emissions peaked at {peakValue} tCO2 in {peakYear}. Today: {todayValue} tCO2. {trend}. The world average over the same period went from {worldStart} tCO2 in {worldYear} to {worldToday} tCO2 today." */
+    /** "{country} per-capita emissions peaked at {peakValue} t CO₂ in {peakYear}. Today: {todayValue} t CO₂. {trend}. The world average over the same period went from {worldStart} t CO₂ in {worldYear} to {worldToday} t CO₂ today." */
     readonly historyBodyTemplate: string;
     readonly historyTrendDropTemplate: string;
     readonly historyTrendRiseTemplate: string;
@@ -102,7 +102,7 @@ export interface Dictionary {
     readonly heading: string;
     readonly intro: string;
     readonly stepLabel: string;
-    /** Reference line under the calculator; `{avg}` and `{paris}` are tCO2/yr values. */
+    /** Reference line under the calculator; `{avg}` and `{paris}` are t CO₂/yr values. */
     readonly anchorLine: string;
     /** Step labels */
     readonly steps: {

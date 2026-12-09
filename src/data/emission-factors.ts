@@ -91,7 +91,7 @@ export const HOME_DEFAULTS = {
   electricityKWhPerYear: 3_800,
 } as const;
 
-/** Other consumption (goods, services) by spending level, tCO2e per year. */
+/** Other consumption (goods, services) by spending level, t CO₂e per year. */
 export const CONSUMPTION_T_CO2_PER_YEAR = {
   light: 0.6,
   moderate: 1.4,

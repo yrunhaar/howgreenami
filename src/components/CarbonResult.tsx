@@ -32,7 +32,7 @@ export default function CarbonResult({ country, inputs, result, percentile, onRe
   const row = (label: string, value: number, role: CompareRow["role"]): CompareRow => ({
     label,
     value,
-    display: `${formatTons(value, locale)} tCO2`,
+    display: `${formatTons(value, locale)} t CO₂`,
     role,
   });
   const rows: readonly CompareRow[] = [
@@ -60,7 +60,7 @@ export default function CarbonResult({ country, inputs, result, percentile, onRe
     : interpolate(t.result.bottomPercentileTemplate, { percent: percentile, country: country.flag + " " + name });
 
   const sentence = percentileLabel;
-  const shareText = `${formatTons(result.totalTCO2, locale)} tCO2e · ${percentileLabel}`;
+  const shareText = `${formatTons(result.totalTCO2, locale)} t CO₂e · ${percentileLabel}`;
   const url = typeof window === "undefined" ? "" : `${window.location.origin}${window.location.pathname}?${encodeShareState(country.code as CountryCode, inputs)}`;
 
   return (
@@ -69,7 +69,7 @@ export default function CarbonResult({ country, inputs, result, percentile, onRe
         <BigNumber
           eyebrow={t.result.heading}
           value={formatTons(result.totalTCO2, locale)}
-          unit="tCO2e"
+          unit="t CO₂e"
           sentence={`${sentence} · ${t.result.perYearLabel}`}
           actions={<ShareSheet url={url} title={t.result.heading} text={shareText} copy={ui} />}
         />
@@ -86,7 +86,7 @@ export default function CarbonResult({ country, inputs, result, percentile, onRe
           rows={breakdown.map((b, i) => ({
             label: b.label,
             value: b.value,
-            display: `${formatTons(b.value, locale)} tCO2 · ${fmtNumber(locale, Math.round((b.value / breakdownTotal) * 100))}%`,
+            display: `${formatTons(b.value, locale)} t CO₂ · ${fmtNumber(locale, Math.round((b.value / breakdownTotal) * 100))}%`,
             role: i === 0 ? ("you" as const) : ("other" as const),
           }))}
         />

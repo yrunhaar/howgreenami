@@ -14,7 +14,7 @@ export const en: Dictionary = {
       "{country} emits {value} tonnes of CO2 per person per year. See where you fit, and how that compares to the climate target.",
   },
   nav: {
-    home: "How Green Am I?",
+    home: "How green am I?",
     compare: "Compare countries",
     map: "Map",
     methodology: "Methodology",
@@ -55,7 +55,7 @@ export const en: Dictionary = {
     verdictAboveWorld: "Above the world average",
     verdictHighest: "Among the highest emitters per person",
     bodyTemplate:
-      "{country} emits {value} tCO2 per person per year, {worldComparison}, and {parisComparison}. Ranked {rank} of {total} countries by per-capita emissions.",
+      "{country} emits {value} t CO₂ per person per year, {worldComparison}, and {parisComparison}. Ranked {rank} of {total} countries by per-capita emissions.",
     bodyMultiplierAbove: "{factor}× the world average",
     bodyMultiplierBelow: "{factor}× lower than the world average",
     bodyParisAbove: "{factor}× the Paris-aligned 2030 target",
@@ -75,7 +75,7 @@ export const en: Dictionary = {
     liveGridLabel: "Live now (GB grid)",
     historyHeading: "How {country}'s emissions changed over time",
     historyBodyTemplate:
-      "{country} per-capita emissions peaked at {peakValue} tCO2 in {peakYear}. Today: {todayValue} tCO2. {trend} The world average over the same period went from {worldStart} tCO2 in {worldYear} to {worldToday} tCO2 today.",
+      "{country} per-capita emissions peaked at {peakValue} t CO₂ in {peakYear}. Today: {todayValue} t CO₂. {trend} The world average over the same period went from {worldStart} t CO₂ in {worldYear} to {worldToday} t CO₂ today.",
     historyTrendDropTemplate: "That's a {pct}% drop since {startYear}.",
     historyTrendRiseTemplate: "That's a {pct}% rise since {startYear}.",
     historyTrendFlat: "Roughly flat across the period.",
@@ -88,7 +88,7 @@ export const en: Dictionary = {
     intro:
       "Four short steps. Skip what you do not know. Defaults reflect a typical lifestyle in your country.",
     stepLabel: "Step {current} of {total}",
-    anchorLine: "Anchor: world average {avg} tCO2/yr · Paris-aligned 2030: {paris} tCO2/yr.",
+    anchorLine: "Anchor: world average {avg} t CO₂/yr · Paris-aligned 2030: {paris} t CO₂/yr.",
     steps: {
       diet: "Diet",
       transport: "Travel",
@@ -204,7 +204,7 @@ export const en: Dictionary = {
     heading: "The numbers behind the curtain",
     worldAverageLabel: "World average",
     parisLabel: "Paris-aligned target",
-    perCapitaUnit: "tCO2 per person/year",
+    perCapitaUnit: "t CO₂ per person/year",
   },
   chart: {
     historicalHeading: "Per-capita CO2 over time",
@@ -260,7 +260,7 @@ export const en: Dictionary = {
     buildDateTemplate: "Data built {date}",
   },
   common: {
-    tonsCO2Unit: "tCO2",
+    tonsCO2Unit: "t CO₂",
     perPersonPerYear: "per person per year",
     loading: "Loading. .",
     errorTitle: "Something went wrong",
@@ -277,7 +277,7 @@ export const en: Dictionary = {
     footer: "howgreenami.org",
     cover: {
       heading: "Your annual carbon footprint",
-      subhead: "{tons} tCO2 per year",
+      subhead: "{tons} t CO₂ per year",
     },
     summary: {
       heading: "Summary",
@@ -321,7 +321,7 @@ export const en: Dictionary = {
       title: "Generate your report",
       subtitle: "Pick a country, enter your annual tonnes, and we'll do the rest.",
       countryLabel: "Country",
-      tonsLabel: "Your annual emissions (tCO2)",
+      tonsLabel: "Your annual emissions (t CO₂)",
       tonsHelp: "If you've used the calculator, your number is shown above. Otherwise pick a representative value or use the home page calculator first.",
       generateButton: "Generate the PDF",
       generatingButton: "Generating...",
@@ -333,9 +333,9 @@ export const en: Dictionary = {
     pdfPercentileLeadIn: "You emit",
     pdfPercentilePopulation: "tonnes of CO2 equivalent per year",
     pdfCoverNarrativeAboveTemplate:
-      "Your annual footprint of {tons} tCO2 sits {factor}× above the world per-capita average and {parisFactor}× above the Paris-aligned 2030 budget. The pages that follow break down where your emissions come from, how they compare across borders, and what shifts the number most.",
+      "Your annual footprint of {tons} t CO₂ sits {factor}× above the world per-capita average and {parisFactor}× above the Paris-aligned 2030 budget. The pages that follow break down where your emissions come from, how they compare across borders, and what shifts the number most.",
     pdfCoverNarrativeBelowTemplate:
-      "Your annual footprint of {tons} tCO2 sits below the world per-capita average. The pages that follow show your category breakdown, where your country fits in the global picture, and what would push the number further down.",
+      "Your annual footprint of {tons} t CO₂ sits below the world per-capita average. The pages that follow show your category breakdown, where your country fits in the global picture, and what would push the number further down.",
     pdfSection1Title: "Where you stand",
     pdfSection1Body:
       "Three reference lines: the Paris-aligned 2030 personal budget, the world per-capita average, and your country's per-capita average. Your number is plotted alongside.",
@@ -357,14 +357,14 @@ export const en: Dictionary = {
     pdfHistoricalBody:
       "Per-capita CO2 in your country across the period for which Our World in Data has territorial-emissions records. Higher line means higher per-person output.",
     pdfHistoricalInsightTemplate:
-      "{country} per-capita emissions were {firstValue} tCO2 in {firstYear}. By {lastYear}: {lastValue} tCO2. {direction} {magnitude} tCO2 per person over the period.",
+      "{country} per-capita emissions were {firstValue} t CO₂ in {firstYear}. By {lastYear}: {lastValue} t CO₂. {direction} {magnitude} t CO₂ per person over the period.",
     pdfHistoricalNoData:
       "No long-running historical series for this country. The cross-country and snapshot pages above still apply.",
     pdfTakeawaysTitle: "What actually moves the number",
     pdfTakeawaysIntro:
       "Personal reads of your snapshot. Action ranked roughly by carbon-per-effort, not by ease.",
     pdfTakeawaysHigh:
-      "You sit well above the country average. The biggest single move for you is almost certainly air travel: one transatlantic return is 1.6 tCO2, more than a full year of careful driving on a small petrol car.",
+      "You sit well above the country average. The biggest single move for you is almost certainly air travel: one transatlantic return is 1.6 t CO₂, more than a full year of careful driving on a small petrol car.",
     pdfTakeawaysMedium:
       "You sit roughly at the country average. The dominant lever from here is shifting one of the big three categories: diet (red meat → plant-based), travel (one long-haul flight skipped), or home (insulation + electrify heat).",
     pdfTakeawaysLow:

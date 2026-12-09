@@ -76,10 +76,10 @@ const world = worldJson as {
  * anchors were removed until they can be sourced through the pipeline.
  */
 export const GLOBAL_ANCHORS = {
-  /** World average per-capita CO2 (tCO2/yr), latest OWID/GCP year. */
+  /** World average per-capita CO2 (t CO₂/yr), latest OWID/GCP year. */
   worldAverage: Math.round((world.perCapitaCO2?.value ?? 4.7) * 10) / 10,
   worldAverageYear: world.perCapitaCO2?.year ?? 2023,
-  /** Illustrative equal-share 2030 target derived from the IPCC AR6 1.5C pathway (tCO2/yr). */
+  /** Illustrative equal-share 2030 target derived from the IPCC AR6 1.5C pathway (t CO₂/yr). */
   parisAligned2030: 2.3,
 } as const;
 

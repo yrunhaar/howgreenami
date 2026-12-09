@@ -48,7 +48,7 @@ export default function ActivityFlights() {
               <tr key={`${r.from}-${r.to}`} className="border-b border-hairline/50 last:border-b-0">
                 <td className="py-3 px-4 text-fg">{k.cities[r.from]} ↔ {k.cities[r.to]}</td>
                 <td className="py-3 px-4 text-right tabular-nums text-fg-muted">{fmtNumber(locale, r.distanceKm)}</td>
-                <td className="py-3 px-4 text-right tabular-nums font-semibold">{fmtNumber(locale, tCO2, 2)} tCO2e</td>
+                <td className="py-3 px-4 text-right tabular-nums font-semibold">{fmtNumber(locale, tCO2, 2)} t CO₂e</td>
                 <td className="py-3 px-4 text-right tabular-nums text-fg-muted">{pct}%</td>
               </tr>
             );

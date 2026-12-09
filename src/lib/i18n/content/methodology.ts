@@ -28,7 +28,7 @@ const en: MethodologyContent = {
       heading: "1. Diet",
       body: [
         "We use per-capita annual diet emissions from Scarborough et al. (2023, Nature Food), based on the EPIC-Oxford cohort. Six diet categories: heavy meat (>100 g/day), medium meat (50-100 g/day), low meat (<50 g/day), pescatarian, vegetarian, vegan.",
-        "Values: heavy 3.32, medium 2.42, low 1.88, pescatarian 1.66, vegetarian 1.39, vegan 1.05 tCO2e/yr. These cover food production from farm to retail; they do not include cooking energy (which sits under home electricity).",
+        "Values: heavy 3.32, medium 2.42, low 1.88, pescatarian 1.66, vegetarian 1.39, vegan 1.05 t CO₂e/yr. These cover food production from farm to retail; they do not include cooking energy (which sits under home electricity).",
       ],
     },
     {
@@ -43,7 +43,7 @@ const en: MethodologyContent = {
       heading: "3. Flying",
       body: [
         "Per-passenger-km factors from DESNZ, including a 1.9x multiplier for non-CO2 high-altitude effects (radiative forcing): short 0.158, medium 0.149, long 0.146 kg CO2e/passenger-km.",
-        "Typical round-trip distances: short 1500 km, medium 5000 km, long 18000 km. So one long-haul return is roughly 2.6 tCO2 by itself.",
+        "Typical round-trip distances: short 1500 km, medium 5000 km, long 18000 km. So one long-haul return is roughly 2.6 t CO₂ by itself.",
       ],
     },
     {
@@ -57,7 +57,7 @@ const en: MethodologyContent = {
     {
       heading: "5. Stuff",
       body: [
-        "Lifestyle consumption (clothes, electronics, furniture, services) is grouped into three OECD-style buckets: light 0.6, moderate 1.4, heavy 2.6 tCO2e/yr.",
+        "Lifestyle consumption (clothes, electronics, furniture, services) is grouped into three OECD-style buckets: light 0.6, moderate 1.4, heavy 2.6 t CO₂e/yr.",
         "These are rough averages, not granular line items. The big variance in this category is fast fashion and electronics churn.",
       ],
     },
@@ -73,7 +73,7 @@ const en: MethodologyContent = {
       heading: "7. Percentile estimation",
       body: [
         "There is no public micro-data on personal carbon footprints by country. We approximate the within-country distribution as log-normal around the country mean, with sigma ~0.55 (calibrated against UK and US household survey distributions).",
-        "Treat the percentile as a ranking signal, not a precise statistic. The total tCO2 number is more reliable than the percentile.",
+        "Treat the percentile as a ranking signal, not a precise statistic. The total t CO₂ number is more reliable than the percentile.",
       ],
     },
   ],
@@ -140,7 +140,7 @@ const es: MethodologyContent = {
       heading: "1. Dieta",
       body: [
         "Usamos las emisiones anuales per cápita por dieta de Scarborough et al. (2023, Nature Food), basadas en la cohorte EPIC-Oxford. Seis categorías de dieta: mucha carne (>100 g/día), carne media (50-100 g/día), poca carne (<50 g/día), pescetariana, vegetariana, vegana.",
-        "Valores: mucha 3,32, media 2,42, poca 1,88, pescetariana 1,66, vegetariana 1,39, vegana 1,05 tCO2e/año. Cubren la producción de alimentos de la granja al comercio; no incluyen la energía de cocinado (que va con la electricidad del hogar).",
+        "Valores: mucha 3,32, media 2,42, poca 1,88, pescetariana 1,66, vegetariana 1,39, vegana 1,05 t CO₂e/año. Cubren la producción de alimentos de la granja al comercio; no incluyen la energía de cocinado (que va con la electricidad del hogar).",
       ],
     },
     {
@@ -155,7 +155,7 @@ const es: MethodologyContent = {
       heading: "3. Vuelos",
       body: [
         "Factores por pasajero-km de DESNZ, incluyendo un multiplicador 1,9x por los efectos no-CO2 a gran altitud (forzamiento radiativo): corto 0,158, medio 0,149, largo 0,146 kg CO2e/pasajero-km.",
-        "Distancias típicas de ida y vuelta: corto 1500 km, medio 5000 km, largo 18000 km. Así, un solo vuelo de largo recorrido ida y vuelta supone por sí mismo unas 2,6 tCO2.",
+        "Distancias típicas de ida y vuelta: corto 1500 km, medio 5000 km, largo 18000 km. Así, un solo vuelo de largo recorrido ida y vuelta supone por sí mismo unas 2,6 t CO₂.",
       ],
     },
     {
@@ -169,7 +169,7 @@ const es: MethodologyContent = {
     {
       heading: "5. Cosas",
       body: [
-        "El consumo de estilo de vida (ropa, electrónica, mobiliario, servicios) se agrupa en tres tramos al estilo OCDE: ligero 0,6, moderado 1,4, intenso 2,6 tCO2e/año.",
+        "El consumo de estilo de vida (ropa, electrónica, mobiliario, servicios) se agrupa en tres tramos al estilo OCDE: ligero 0,6, moderado 1,4, intenso 2,6 t CO₂e/año.",
         "Son medias gruesas, no líneas detalladas. La gran variabilidad en esta categoría está en la moda rápida y en la rotación de electrónica.",
       ],
     },
@@ -185,7 +185,7 @@ const es: MethodologyContent = {
       heading: "7. Estimación del percentil",
       body: [
         "No hay microdatos públicos de huellas de carbono personales por país. Aproximamos la distribución dentro de cada país como log-normal en torno a la media nacional, con sigma ~0,55 (calibrada con distribuciones de encuestas de hogares de Reino Unido y EE. UU.).",
-        "Trata el percentil como una señal de posicionamiento, no como una estadística precisa. El número total en tCO2 es más fiable que el percentil.",
+        "Trata el percentil como una señal de posicionamiento, no como una estadística precisa. El número total en t CO₂ es más fiable que el percentil.",
       ],
     },
   ],
@@ -252,7 +252,7 @@ const de: MethodologyContent = {
       heading: "1. Ernährung",
       body: [
         "Wir verwenden jährliche Pro-Kopf-Emissionen je Ernährungsweise aus Scarborough et al. (2023, Nature Food), basierend auf der EPIC-Oxford-Kohorte. Sechs Ernährungskategorien: viel Fleisch (>100 g/Tag), mittel Fleisch (50-100 g/Tag), wenig Fleisch (<50 g/Tag), pescetarisch, vegetarisch, vegan.",
-        "Werte: viel 3,32, mittel 2,42, wenig 1,88, pescetarisch 1,66, vegetarisch 1,39, vegan 1,05 tCO2e/Jahr. Sie umfassen die Lebensmittelproduktion vom Hof bis zum Handel; sie enthalten keine Kochenergie (die unter Haushaltsstrom fällt).",
+        "Werte: viel 3,32, mittel 2,42, wenig 1,88, pescetarisch 1,66, vegetarisch 1,39, vegan 1,05 t CO₂e/Jahr. Sie umfassen die Lebensmittelproduktion vom Hof bis zum Handel; sie enthalten keine Kochenergie (die unter Haushaltsstrom fällt).",
       ],
     },
     {
@@ -267,7 +267,7 @@ const de: MethodologyContent = {
       heading: "3. Fliegen",
       body: [
         "Faktoren pro Passagier-km von DESNZ, inklusive eines 1,9x-Multiplikators für Nicht-CO2-Effekte in großer Höhe (Strahlungsantrieb): kurz 0,158, mittel 0,149, lang 0,146 kg CO2e/Passagier-km.",
-        "Typische Hin- und Rückflugdistanzen: kurz 1500 km, mittel 5000 km, lang 18000 km. Ein einziger Langstrecken-Rückflug schlägt also bereits mit etwa 2,6 tCO2 zu Buche.",
+        "Typische Hin- und Rückflugdistanzen: kurz 1500 km, mittel 5000 km, lang 18000 km. Ein einziger Langstrecken-Rückflug schlägt also bereits mit etwa 2,6 t CO₂ zu Buche.",
       ],
     },
     {
@@ -281,7 +281,7 @@ const de: MethodologyContent = {
     {
       heading: "5. Konsumgüter",
       body: [
-        "Lebensstilkonsum (Kleidung, Elektronik, Möbel, Dienstleistungen) wird in drei OECD-artige Klassen gruppiert: leicht 0,6, mittel 1,4, schwer 2,6 tCO2e/Jahr.",
+        "Lebensstilkonsum (Kleidung, Elektronik, Möbel, Dienstleistungen) wird in drei OECD-artige Klassen gruppiert: leicht 0,6, mittel 1,4, schwer 2,6 t CO₂e/Jahr.",
         "Es handelt sich um grobe Mittelwerte, nicht um Einzelposten. Die größte Streuung in dieser Kategorie kommt von Fast Fashion und schnellem Elektronikwechsel.",
       ],
     },
@@ -297,7 +297,7 @@ const de: MethodologyContent = {
       heading: "7. Perzentilschätzung",
       body: [
         "Es gibt keine öffentlichen Mikrodaten zu persönlichen CO2-Fußabdrücken nach Land. Wir nähern die landesinterne Verteilung als log-normal um den Landesmittelwert an, mit Sigma ~0,55 (kalibriert anhand britischer und US-amerikanischer Haushaltsumfrageverteilungen).",
-        "Behandeln Sie das Perzentil als Rangsignal, nicht als präzise Statistik. Der Gesamtwert in tCO2 ist verlässlicher als das Perzentil.",
+        "Behandeln Sie das Perzentil als Rangsignal, nicht als präzise Statistik. Der Gesamtwert in t CO₂ ist verlässlicher als das Perzentil.",
       ],
     },
   ],
@@ -364,7 +364,7 @@ const fr: MethodologyContent = {
       heading: "1. Alimentation",
       body: [
         "Nous utilisons les émissions annuelles par habitant selon le régime alimentaire de Scarborough et al. (2023, Nature Food), à partir de la cohorte EPIC-Oxford. Six catégories de régime : forte consommation de viande (>100 g/jour), moyenne (50-100 g/jour), faible (<50 g/jour), pesco-végétarien, végétarien, végétalien.",
-        "Valeurs : forte 3,32, moyenne 2,42, faible 1,88, pesco-végétarien 1,66, végétarien 1,39, végétalien 1,05 tCO2e/an. Elles couvrent la production alimentaire de la ferme au commerce ; elles n'incluent pas l'énergie de cuisson (qui relève de l'électricité domestique).",
+        "Valeurs : forte 3,32, moyenne 2,42, faible 1,88, pesco-végétarien 1,66, végétarien 1,39, végétalien 1,05 t CO₂e/an. Elles couvrent la production alimentaire de la ferme au commerce ; elles n'incluent pas l'énergie de cuisson (qui relève de l'électricité domestique).",
       ],
     },
     {
@@ -379,7 +379,7 @@ const fr: MethodologyContent = {
       heading: "3. Avion",
       body: [
         "Facteurs par passager-km de DESNZ, incluant un multiplicateur 1,9x pour les effets non-CO2 en haute altitude (forçage radiatif) : court 0,158, moyen 0,149, long 0,146 kg CO2e/passager-km.",
-        "Distances aller-retour typiques : court 1500 km, moyen 5000 km, long 18000 km. Ainsi, un seul vol long-courrier aller-retour pèse à lui seul environ 2,6 tCO2.",
+        "Distances aller-retour typiques : court 1500 km, moyen 5000 km, long 18000 km. Ainsi, un seul vol long-courrier aller-retour pèse à lui seul environ 2,6 t CO₂.",
       ],
     },
     {
@@ -393,7 +393,7 @@ const fr: MethodologyContent = {
     {
       heading: "5. Biens",
       body: [
-        "La consommation de mode de vie (vêtements, électronique, mobilier, services) est regroupée en trois catégories de type OCDE : légère 0,6, modérée 1,4, lourde 2,6 tCO2e/an.",
+        "La consommation de mode de vie (vêtements, électronique, mobilier, services) est regroupée en trois catégories de type OCDE : légère 0,6, modérée 1,4, lourde 2,6 t CO₂e/an.",
         "Ce sont des moyennes grossières, pas des lignes détaillées. La grande variabilité de cette catégorie tient à la fast fashion et à la rotation de l'électronique.",
       ],
     },
@@ -409,7 +409,7 @@ const fr: MethodologyContent = {
       heading: "7. Estimation du centile",
       body: [
         "Il n'existe pas de microdonnées publiques sur les empreintes carbone personnelles par pays. Nous approchons la distribution intra-pays par une loi log-normale autour de la moyenne nationale, avec un sigma ~0,55 (calibré sur les distributions des enquêtes ménages du Royaume-Uni et des États-Unis).",
-        "Considérez le centile comme un signal de classement, pas comme une statistique précise. Le total en tCO2 est plus fiable que le centile.",
+        "Considérez le centile comme un signal de classement, pas comme une statistique précise. Le total en t CO₂ est plus fiable que le centile.",
       ],
     },
   ],
@@ -476,7 +476,7 @@ const it: MethodologyContent = {
       heading: "1. Dieta",
       body: [
         "Usiamo le emissioni annuali pro capite per dieta da Scarborough et al. (2023, Nature Food), basate sulla coorte EPIC-Oxford. Sei categorie di dieta: molta carne (>100 g/giorno), media (50-100 g/giorno), poca (<50 g/giorno), pescetariana, vegetariana, vegana.",
-        "Valori: molta 3,32, media 2,42, poca 1,88, pescetariana 1,66, vegetariana 1,39, vegana 1,05 tCO2e/anno. Coprono la produzione alimentare dalla fattoria al commercio; non includono l'energia di cottura (che rientra nell'elettricità domestica).",
+        "Valori: molta 3,32, media 2,42, poca 1,88, pescetariana 1,66, vegetariana 1,39, vegana 1,05 t CO₂e/anno. Coprono la produzione alimentare dalla fattoria al commercio; non includono l'energia di cottura (che rientra nell'elettricità domestica).",
       ],
     },
     {
@@ -491,7 +491,7 @@ const it: MethodologyContent = {
       heading: "3. Volo",
       body: [
         "Fattori per passeggero-km di DESNZ, incluso un moltiplicatore 1,9x per gli effetti non-CO2 ad alta quota (forzante radiativo): corto 0,158, medio 0,149, lungo 0,146 kg CO2e/passeggero-km.",
-        "Distanze tipiche andata e ritorno: corto 1500 km, medio 5000 km, lungo 18000 km. Quindi un singolo volo a lungo raggio andata e ritorno pesa di per sé circa 2,6 tCO2.",
+        "Distanze tipiche andata e ritorno: corto 1500 km, medio 5000 km, lungo 18000 km. Quindi un singolo volo a lungo raggio andata e ritorno pesa di per sé circa 2,6 t CO₂.",
       ],
     },
     {
@@ -505,7 +505,7 @@ const it: MethodologyContent = {
     {
       heading: "5. Beni",
       body: [
-        "I consumi di stile di vita (vestiti, elettronica, mobili, servizi) sono raggruppati in tre fasce di stampo OCSE: leggero 0,6, moderato 1,4, intenso 2,6 tCO2e/anno.",
+        "I consumi di stile di vita (vestiti, elettronica, mobili, servizi) sono raggruppati in tre fasce di stampo OCSE: leggero 0,6, moderato 1,4, intenso 2,6 t CO₂e/anno.",
         "Sono medie grossolane, non voci dettagliate. La grande variabilità di questa categoria deriva dal fast fashion e dal ricambio dell'elettronica.",
       ],
     },
@@ -521,7 +521,7 @@ const it: MethodologyContent = {
       heading: "7. Stima del percentile",
       body: [
         "Non esistono microdati pubblici sulle impronte di carbonio personali per paese. Approssimiamo la distribuzione interna a ciascun paese come log-normale attorno alla media nazionale, con sigma ~0,55 (calibrata sulle distribuzioni delle indagini sui nuclei familiari di Regno Unito e USA).",
-        "Considera il percentile come un segnale di posizionamento, non come una statistica precisa. Il totale in tCO2 è più affidabile del percentile.",
+        "Considera il percentile come un segnale di posizionamento, non come una statistica precisa. Il totale in t CO₂ è più affidabile del percentile.",
       ],
     },
   ],
@@ -588,7 +588,7 @@ const pt: MethodologyContent = {
       heading: "1. Dieta",
       body: [
         "Usamos as emissões anuais per capita por dieta de Scarborough et al. (2023, Nature Food), com base na coorte EPIC-Oxford. Seis categorias de dieta: muita carne (>100 g/dia), média (50-100 g/dia), pouca (<50 g/dia), pescetariana, vegetariana, vegana.",
-        "Valores: muita 3,32, média 2,42, pouca 1,88, pescetariana 1,66, vegetariana 1,39, vegana 1,05 tCO2e/ano. Cobrem a produção alimentar da quinta ao retalho; não incluem a energia de cozedura (que entra na eletricidade da casa).",
+        "Valores: muita 3,32, média 2,42, pouca 1,88, pescetariana 1,66, vegetariana 1,39, vegana 1,05 t CO₂e/ano. Cobrem a produção alimentar da quinta ao retalho; não incluem a energia de cozedura (que entra na eletricidade da casa).",
       ],
     },
     {
@@ -603,7 +603,7 @@ const pt: MethodologyContent = {
       heading: "3. Voar",
       body: [
         "Fatores por passageiro-km da DESNZ, incluindo um multiplicador de 1,9x para os efeitos não-CO2 a grande altitude (forçamento radiativo): curto 0,158, médio 0,149, longo 0,146 kg CO2e/passageiro-km.",
-        "Distâncias típicas ida e volta: curto 1500 km, médio 5000 km, longo 18000 km. Assim, um único voo de longo curso ida e volta representa por si só cerca de 2,6 tCO2.",
+        "Distâncias típicas ida e volta: curto 1500 km, médio 5000 km, longo 18000 km. Assim, um único voo de longo curso ida e volta representa por si só cerca de 2,6 t CO₂.",
       ],
     },
     {
@@ -617,7 +617,7 @@ const pt: MethodologyContent = {
     {
       heading: "5. Coisas",
       body: [
-        "O consumo de estilo de vida (roupa, eletrónica, mobiliário, serviços) é agrupado em três escalões ao estilo OCDE: ligeiro 0,6, moderado 1,4, intenso 2,6 tCO2e/ano.",
+        "O consumo de estilo de vida (roupa, eletrónica, mobiliário, serviços) é agrupado em três escalões ao estilo OCDE: ligeiro 0,6, moderado 1,4, intenso 2,6 t CO₂e/ano.",
         "São médias grosseiras, não rubricas detalhadas. A grande variabilidade desta categoria está na fast fashion e na rotação de eletrónica.",
       ],
     },
@@ -633,7 +633,7 @@ const pt: MethodologyContent = {
       heading: "7. Estimativa do percentil",
       body: [
         "Não existem microdados públicos sobre pegadas de carbono pessoais por país. Aproximamos a distribuição interna de cada país como log-normal em torno da média nacional, com sigma ~0,55 (calibrado contra distribuições de inquéritos a famílias do Reino Unido e dos EUA).",
-        "Trate o percentil como um sinal de posicionamento, não como uma estatística precisa. O total em tCO2 é mais fiável do que o percentil.",
+        "Trate o percentil como um sinal de posicionamento, não como uma estatística precisa. O total em t CO₂ é mais fiável do que o percentil.",
       ],
     },
   ],
@@ -694,13 +694,13 @@ const pt: MethodologyContent = {
 const ja: MethodologyContent = {
   h1: "方法論",
   intro:
-    "計算ツールがあなたの回答をどのように二酸化炭素換算トン (tCO2) に変換しているか、そしてすべての数値の出所を説明します。魔法はなく、独自モデルもありません。",
+    "計算ツールがあなたの回答をどのように二酸化炭素換算トン (t CO₂) に変換しているか、そしてすべての数値の出所を説明します。魔法はなく、独自モデルもありません。",
   sections: [
     {
       heading: "1. 食事",
       body: [
         "Scarborough et al. (2023, Nature Food) による EPIC-Oxford コホートに基づく、食事別の年間 1 人あたり排出量を使用しています。食事は 6 区分です。多肉食 (>100 g/日)、中肉食 (50-100 g/日)、少肉食 (<50 g/日)、ペスカタリアン、ベジタリアン、ヴィーガン。",
-        "値: 多肉 3.32、中肉 2.42、少肉 1.88、ペスカタリアン 1.66、ベジタリアン 1.39、ヴィーガン 1.05 tCO2e/年。これらは農場から小売までの食料生産を対象とし、調理エネルギーは含みません (家庭電力に計上されます)。",
+        "値: 多肉 3.32、中肉 2.42、少肉 1.88、ペスカタリアン 1.66、ベジタリアン 1.39、ヴィーガン 1.05 t CO₂e/年。これらは農場から小売までの食料生産を対象とし、調理エネルギーは含みません (家庭電力に計上されます)。",
       ],
     },
     {
@@ -715,7 +715,7 @@ const ja: MethodologyContent = {
       heading: "3. 飛行機",
       body: [
         "DESNZ による旅客 km あたりの係数で、高高度の非 CO2 効果 (放射強制力) について 1.9x の補正を含みます。短距離 0.158、中距離 0.149、長距離 0.146 kg CO2e/旅客 km。",
-        "往復距離の目安: 短距離 1500 km、中距離 5000 km、長距離 18000 km。長距離往復 1 回だけで約 2.6 tCO2 になります。",
+        "往復距離の目安: 短距離 1500 km、中距離 5000 km、長距離 18000 km。長距離往復 1 回だけで約 2.6 t CO₂ になります。",
       ],
     },
     {
@@ -729,7 +729,7 @@ const ja: MethodologyContent = {
     {
       heading: "5. 物の購入",
       body: [
-        "ライフスタイル消費 (衣料、電子機器、家具、サービス) は OECD 風の 3 区分にまとめています。少 0.6、中 1.4、多 2.6 tCO2e/年。",
+        "ライフスタイル消費 (衣料、電子機器、家具、サービス) は OECD 風の 3 区分にまとめています。少 0.6、中 1.4、多 2.6 t CO₂e/年。",
         "これは粗い平均値であり、品目別の積み上げではありません。このカテゴリーで大きなばらつきを生むのは、ファストファッションと電子機器の買い替え頻度です。",
       ],
     },
@@ -745,7 +745,7 @@ const ja: MethodologyContent = {
       heading: "7. パーセンタイル推定",
       body: [
         "国別の個人カーボンフットプリントに関する公的なミクロデータは存在しません。私たちは国内の分布を、国の平均値を中心とする対数正規分布、シグマ ~0.55 (英国および米国の世帯調査分布で較正) として近似しています。",
-        "パーセンタイルは順位の目安として扱い、精密な統計値とはみなさないでください。合計の tCO2 値の方がパーセンタイルよりも信頼できます。",
+        "パーセンタイルは順位の目安として扱い、精密な統計値とはみなさないでください。合計の t CO₂ 値の方がパーセンタイルよりも信頼できます。",
       ],
     },
   ],
@@ -806,13 +806,13 @@ const ja: MethodologyContent = {
 const zhCn: MethodologyContent = {
   h1: "方法说明",
   intro:
-    "计算器如何把你的答案换算成二氧化碳当量吨数 (tCO2)，以及每个数字的来源。没有黑箱，也没有自家专有模型。",
+    "计算器如何把你的答案换算成二氧化碳当量吨数 (t CO₂)，以及每个数字的来源。没有黑箱，也没有自家专有模型。",
   sections: [
     {
       heading: "1. 饮食",
       body: [
         "我们使用 Scarborough et al. (2023, Nature Food) 基于 EPIC-Oxford 队列的人均年度饮食排放数据。饮食分为六类：高肉量 (每日 >100 g)、中肉量 (每日 50-100 g)、低肉量 (每日 <50 g)、鱼食者、素食者、纯素食者。",
-        "数值：高肉 3.32、中肉 2.42、低肉 1.88、鱼食 1.66、素食 1.39、纯素 1.05 tCO2e/年。涵盖从农场到零售的食物生产，不包括烹饪能耗（计入家庭电力）。",
+        "数值：高肉 3.32、中肉 2.42、低肉 1.88、鱼食 1.66、素食 1.39、纯素 1.05 t CO₂e/年。涵盖从农场到零售的食物生产，不包括烹饪能耗（计入家庭电力）。",
       ],
     },
     {
@@ -827,7 +827,7 @@ const zhCn: MethodologyContent = {
       heading: "3. 飞行",
       body: [
         "每旅客公里系数取自 DESNZ，并对高空非 CO2 效应（辐射强迫）使用 1.9x 倍数：短途 0.158、中途 0.149、长途 0.146 kg CO2e/旅客公里。",
-        "典型往返距离：短途 1500 km、中途 5000 km、长途 18000 km。所以一次长途往返本身就约为 2.6 tCO2。",
+        "典型往返距离：短途 1500 km、中途 5000 km、长途 18000 km。所以一次长途往返本身就约为 2.6 t CO₂。",
       ],
     },
     {
@@ -841,7 +841,7 @@ const zhCn: MethodologyContent = {
     {
       heading: "5. 物品",
       body: [
-        "生活方式消费（衣物、电子产品、家具、服务）按 OECD 风格分为三档：轻 0.6、中 1.4、重 2.6 tCO2e/年。",
+        "生活方式消费（衣物、电子产品、家具、服务）按 OECD 风格分为三档：轻 0.6、中 1.4、重 2.6 t CO₂e/年。",
         "这些只是粗略平均值，不是逐项明细。该类别中差异最大的部分来自快时尚和电子产品的频繁更换。",
       ],
     },
@@ -857,7 +857,7 @@ const zhCn: MethodologyContent = {
       heading: "7. 百分位估计",
       body: [
         "公开的国别个人碳足迹微观数据并不存在。我们将每个国家内部的分布近似为以国家均值为中心的对数正态分布，sigma 约为 0.55（用英美两国家庭调查分布校准）。",
-        "请把百分位当作排名信号，而不是精确统计。tCO2 总量比百分位更可靠。",
+        "请把百分位当作排名信号，而不是精确统计。t CO₂ 总量比百分位更可靠。",
       ],
     },
   ],

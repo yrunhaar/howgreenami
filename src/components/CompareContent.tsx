@@ -86,7 +86,7 @@ export default function CompareContent() {
                     <span className="text-fg">{nm(c.code as CountryCode)}</span>
                   </td>
                   <td className="py-3 px-3 text-right text-fg font-semibold">
-                    {formatTons(c.perCapitaCO2, locale)} tCO2
+                    {formatTons(c.perCapitaCO2, locale)} t CO₂
                   </td>
                   <td className="py-3 px-3 text-right text-fg-muted">
                     {formatInteger(c.totalMtCO2, locale)} Mt

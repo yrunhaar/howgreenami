@@ -55,7 +55,7 @@ export const fr: Dictionary = {
     verdictAboveWorld: "Au-dessus de la moyenne mondiale",
     verdictHighest: "Parmi les plus gros émetteurs par personne",
     bodyTemplate:
-      "{country} émet {value} tCO2 par personne et par an, {worldComparison}, et {parisComparison}. Classé {rank}e sur {total} pays par émissions par habitant.",
+      "{country} émet {value} t CO₂ par personne et par an, {worldComparison}, et {parisComparison}. Classé {rank}e sur {total} pays par émissions par habitant.",
     bodyMultiplierAbove: "{factor}× la moyenne mondiale",
     bodyMultiplierBelow: "{factor}× moins que la moyenne mondiale",
     bodyParisAbove: "{factor}× l'objectif Paris pour 2030",
@@ -75,7 +75,7 @@ export const fr: Dictionary = {
     liveGridLabel: "En direct (réseau GB)",
     historyHeading: "Comment les émissions de {country} ont évolué",
     historyBodyTemplate:
-      "Les émissions par habitant de {country} ont atteint un pic de {peakValue} tCO2 en {peakYear}. Aujourd'hui : {todayValue} tCO2. {trend} Sur la même période, la moyenne mondiale est passée de {worldStart} tCO2 en {worldYear} à {worldToday} tCO2 aujourd'hui.",
+      "Les émissions par habitant de {country} ont atteint un pic de {peakValue} t CO₂ en {peakYear}. Aujourd'hui : {todayValue} t CO₂. {trend} Sur la même période, la moyenne mondiale est passée de {worldStart} t CO₂ en {worldYear} à {worldToday} t CO₂ aujourd'hui.",
     historyTrendDropTemplate: "Soit une baisse de {pct}% depuis {startYear}.",
     historyTrendRiseTemplate: "Soit une hausse de {pct}% depuis {startYear}.",
     historyTrendFlat: "Globalement stable sur la période.",
@@ -88,7 +88,7 @@ export const fr: Dictionary = {
     intro:
       "Quatre étapes courtes. Sautez ce que vous ignorez. Les valeurs par défaut reflètent un mode de vie typique dans votre pays.",
     stepLabel: "Étape {current} sur {total}",
-    anchorLine: "Repère : moyenne mondiale {avg} tCO2/an · compatible avec Paris en 2030 : {paris} tCO2/an.",
+    anchorLine: "Repère : moyenne mondiale {avg} t CO₂/an · compatible avec Paris en 2030 : {paris} t CO₂/an.",
     steps: {
       diet: "Alimentation",
       transport: "Transports",
@@ -203,7 +203,7 @@ export const fr: Dictionary = {
     heading: "Les chiffres derrière",
     worldAverageLabel: "Moyenne mondiale",
     parisLabel: "Objectif Paris",
-    perCapitaUnit: "tCO2 par personne/an",
+    perCapitaUnit: "t CO₂ par personne/an",
   },
   chart: {
     historicalHeading: "CO2 par habitant dans le temps",
@@ -259,7 +259,7 @@ export const fr: Dictionary = {
     buildDateTemplate: "Données du {date}",
   },
   common: {
-    tonsCO2Unit: "tCO2",
+    tonsCO2Unit: "t CO₂",
     perPersonPerYear: "par personne et par an",
     loading: "Chargement. .",
     errorTitle: "Quelque chose s'est mal passé",
@@ -276,7 +276,7 @@ export const fr: Dictionary = {
     footer: "howgreenami.org",
     cover: {
       heading: "Votre empreinte carbone annuelle",
-      subhead: "{tons} tCO2 par an",
+      subhead: "{tons} t CO₂ par an",
     },
     summary: {
       heading: "Résumé",
@@ -320,7 +320,7 @@ export const fr: Dictionary = {
       title: "Générez votre rapport",
       subtitle: "Choisissez un pays, indiquez vos tonnes annuelles, on s'occupe du reste.",
       countryLabel: "Pays",
-      tonsLabel: "Vos émissions annuelles (tCO2)",
+      tonsLabel: "Vos émissions annuelles (t CO₂)",
       tonsHelp: "Si vous avez utilisé le calculateur, votre chiffre apparaît ci-dessus. Sinon, choisissez une valeur représentative ou utilisez d'abord le calculateur de la page d'accueil.",
       generateButton: "Générer le PDF",
       generatingButton: "Génération...",
@@ -332,9 +332,9 @@ export const fr: Dictionary = {
     pdfPercentileLeadIn: "Vous émettez",
     pdfPercentilePopulation: "tonnes de CO2 équivalent par an",
     pdfCoverNarrativeAboveTemplate:
-      "Votre empreinte annuelle de {tons} tCO2 se situe {factor}× au-dessus de la moyenne mondiale par habitant et {parisFactor}× au-dessus du budget Paris pour 2030. Les pages qui suivent détaillent l'origine de vos émissions, leur comparaison entre pays et ce qui fait le plus bouger le chiffre.",
+      "Votre empreinte annuelle de {tons} t CO₂ se situe {factor}× au-dessus de la moyenne mondiale par habitant et {parisFactor}× au-dessus du budget Paris pour 2030. Les pages qui suivent détaillent l'origine de vos émissions, leur comparaison entre pays et ce qui fait le plus bouger le chiffre.",
     pdfCoverNarrativeBelowTemplate:
-      "Votre empreinte annuelle de {tons} tCO2 se situe sous la moyenne mondiale par habitant. Les pages qui suivent montrent votre répartition par catégorie, la place de votre pays dans le tableau mondial et ce qui pousserait le chiffre encore plus bas.",
+      "Votre empreinte annuelle de {tons} t CO₂ se situe sous la moyenne mondiale par habitant. Les pages qui suivent montrent votre répartition par catégorie, la place de votre pays dans le tableau mondial et ce qui pousserait le chiffre encore plus bas.",
     pdfSection1Title: "Où vous vous situez",
     pdfSection1Body:
       "Trois lignes de référence : le budget personnel aligné sur Paris pour 2030, la moyenne mondiale par habitant et la moyenne par habitant de votre pays. Votre chiffre est tracé à côté.",
@@ -356,14 +356,14 @@ export const fr: Dictionary = {
     pdfHistoricalBody:
       "CO2 par habitant dans votre pays sur la période pour laquelle Our World in Data dispose des registres d'émissions territoriales. Une ligne plus haute signifie plus d'émissions par personne.",
     pdfHistoricalInsightTemplate:
-      "Les émissions par habitant de {country} étaient de {firstValue} tCO2 en {firstYear}. En {lastYear} : {lastValue} tCO2. {direction} {magnitude} tCO2 par personne sur la période.",
+      "Les émissions par habitant de {country} étaient de {firstValue} t CO₂ en {firstYear}. En {lastYear} : {lastValue} t CO₂. {direction} {magnitude} t CO₂ par personne sur la période.",
     pdfHistoricalNoData:
       "Pas de série historique de longue durée pour ce pays. Les pages de comparaison entre pays et d'instantané ci-dessus restent valables.",
     pdfTakeawaysTitle: "Ce qui fait vraiment bouger le chiffre",
     pdfTakeawaysIntro:
       "Lectures personnelles de votre instantané. Actions classées approximativement par carbone évité par effort, et non par facilité.",
     pdfTakeawaysHigh:
-      "Vous êtes bien au-dessus de la moyenne nationale. Le plus gros levier pour vous est presque à coup sûr l'avion : un seul aller-retour transatlantique représente 1,6 tCO2, plus qu'une année entière de conduite sobre avec une petite voiture essence.",
+      "Vous êtes bien au-dessus de la moyenne nationale. Le plus gros levier pour vous est presque à coup sûr l'avion : un seul aller-retour transatlantique représente 1,6 t CO₂, plus qu'une année entière de conduite sobre avec une petite voiture essence.",
     pdfTakeawaysMedium:
       "Vous êtes à peu près dans la moyenne nationale. Le levier dominant est de faire bouger l'une des trois grandes catégories : alimentation (viande rouge vers végétal), voyages (un vol long-courrier en moins) ou logement (isolation puis électrification du chauffage).",
     pdfTakeawaysLow:

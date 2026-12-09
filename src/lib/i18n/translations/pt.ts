@@ -55,7 +55,7 @@ export const pt: Dictionary = {
     verdictAboveWorld: "Acima da média mundial",
     verdictHighest: "Entre os maiores emissores por pessoa",
     bodyTemplate:
-      "{country} emite {value} tCO2 por pessoa por ano, {worldComparison}, e {parisComparison}. Posição {rank} de {total} países por emissões per capita.",
+      "{country} emite {value} t CO₂ por pessoa por ano, {worldComparison}, e {parisComparison}. Posição {rank} de {total} países por emissões per capita.",
     bodyMultiplierAbove: "{factor}× a média mundial",
     bodyMultiplierBelow: "{factor}× menos do que a média mundial",
     bodyParisAbove: "{factor}× a meta de Paris para 2030",
@@ -75,7 +75,7 @@ export const pt: Dictionary = {
     liveGridLabel: "Agora (rede do Reino Unido)",
     historyHeading: "Como mudaram as emissões de {country} ao longo do tempo",
     historyBodyTemplate:
-      "As emissões per capita de {country} atingiram o pico de {peakValue} tCO2 em {peakYear}. Hoje: {todayValue} tCO2. {trend} No mesmo período, a média mundial passou de {worldStart} tCO2 em {worldYear} para {worldToday} tCO2 hoje.",
+      "As emissões per capita de {country} atingiram o pico de {peakValue} t CO₂ em {peakYear}. Hoje: {todayValue} t CO₂. {trend} No mesmo período, a média mundial passou de {worldStart} t CO₂ em {worldYear} para {worldToday} t CO₂ hoje.",
     historyTrendDropTemplate: "Isso é uma queda de {pct}% desde {startYear}.",
     historyTrendRiseTemplate: "Isso é uma subida de {pct}% desde {startYear}.",
     historyTrendFlat: "Praticamente estável ao longo do período.",
@@ -88,7 +88,7 @@ export const pt: Dictionary = {
     intro:
       "Quatro passos curtos. Salte o que não souber. Os valores predefinidos refletem um estilo de vida típico no seu país.",
     stepLabel: "Passo {current} de {total}",
-    anchorLine: "Referência: média mundial {avg} tCO2/ano · alinhado com Paris em 2030: {paris} tCO2/ano.",
+    anchorLine: "Referência: média mundial {avg} t CO₂/ano · alinhado com Paris em 2030: {paris} t CO₂/ano.",
     steps: {
       diet: "Dieta",
       transport: "Transportes",
@@ -203,7 +203,7 @@ export const pt: Dictionary = {
     heading: "Os números por trás",
     worldAverageLabel: "Média mundial",
     parisLabel: "Objetivo Paris",
-    perCapitaUnit: "tCO2 por pessoa/ano",
+    perCapitaUnit: "t CO₂ por pessoa/ano",
   },
   chart: {
     historicalHeading: "CO2 per capita ao longo do tempo",
@@ -259,7 +259,7 @@ export const pt: Dictionary = {
     buildDateTemplate: "Dados de {date}",
   },
   common: {
-    tonsCO2Unit: "tCO2",
+    tonsCO2Unit: "t CO₂",
     perPersonPerYear: "por pessoa por ano",
     loading: "A carregar. .",
     errorTitle: "Algo correu mal",
@@ -276,7 +276,7 @@ export const pt: Dictionary = {
     footer: "howgreenami.org",
     cover: {
       heading: "A sua pegada de carbono anual",
-      subhead: "{tons} tCO2 por ano",
+      subhead: "{tons} t CO₂ por ano",
     },
     summary: {
       heading: "Resumo",
@@ -320,7 +320,7 @@ export const pt: Dictionary = {
       title: "Gere o seu relatório",
       subtitle: "Escolha um país, indique as suas toneladas anuais e nós tratamos do resto.",
       countryLabel: "País",
-      tonsLabel: "As suas emissões anuais (tCO2)",
+      tonsLabel: "As suas emissões anuais (t CO₂)",
       tonsHelp: "Se já usou a calculadora, o seu valor aparece acima. Caso contrário, escolha um valor representativo ou use primeiro a calculadora da página inicial.",
       generateButton: "Gerar o PDF",
       generatingButton: "A gerar...",
@@ -332,9 +332,9 @@ export const pt: Dictionary = {
     pdfPercentileLeadIn: "Emite",
     pdfPercentilePopulation: "toneladas de CO2 equivalente por ano",
     pdfCoverNarrativeAboveTemplate:
-      "A sua pegada anual de {tons} tCO2 está {factor}× acima da média mundial per capita e {parisFactor}× acima do orçamento de Paris para 2030. As páginas seguintes detalham de onde vêm as suas emissões, como se comparam entre países e o que mais altera o número.",
+      "A sua pegada anual de {tons} t CO₂ está {factor}× acima da média mundial per capita e {parisFactor}× acima do orçamento de Paris para 2030. As páginas seguintes detalham de onde vêm as suas emissões, como se comparam entre países e o que mais altera o número.",
     pdfCoverNarrativeBelowTemplate:
-      "A sua pegada anual de {tons} tCO2 está abaixo da média mundial per capita. As páginas seguintes mostram a sua repartição por categoria, onde o seu país encaixa no panorama global e o que poderia baixar ainda mais o número.",
+      "A sua pegada anual de {tons} t CO₂ está abaixo da média mundial per capita. As páginas seguintes mostram a sua repartição por categoria, onde o seu país encaixa no panorama global e o que poderia baixar ainda mais o número.",
     pdfSection1Title: "Onde está",
     pdfSection1Body:
       "Três linhas de referência: o orçamento pessoal alinhado com Paris para 2030, a média mundial per capita e a média per capita do seu país. O seu número é traçado ao lado.",
@@ -356,14 +356,14 @@ export const pt: Dictionary = {
     pdfHistoricalBody:
       "CO2 per capita no seu país no período para o qual a Our World in Data tem registos de emissões territoriais. Uma linha mais alta significa mais emissões por pessoa.",
     pdfHistoricalInsightTemplate:
-      "As emissões per capita de {country} eram de {firstValue} tCO2 em {firstYear}. Em {lastYear}: {lastValue} tCO2. {direction} {magnitude} tCO2 por pessoa ao longo do período.",
+      "As emissões per capita de {country} eram de {firstValue} t CO₂ em {firstYear}. Em {lastYear}: {lastValue} t CO₂. {direction} {magnitude} t CO₂ por pessoa ao longo do período.",
     pdfHistoricalNoData:
       "Sem série histórica de longo prazo para este país. As páginas anteriores de comparação entre países e instantâneo continuam a aplicar-se.",
     pdfTakeawaysTitle: "O que verdadeiramente move o número",
     pdfTakeawaysIntro:
       "Leitura pessoal do seu instantâneo. Ações ordenadas aproximadamente pelo carbono evitado por esforço, não pela facilidade.",
     pdfTakeawaysHigh:
-      "Está bastante acima da média do país. A maior alavanca para si é quase certamente o avião: uma única ida e volta transatlântica equivale a 1,6 tCO2, mais do que um ano inteiro de condução cuidadosa num pequeno carro a gasolina.",
+      "Está bastante acima da média do país. A maior alavanca para si é quase certamente o avião: uma única ida e volta transatlântica equivale a 1,6 t CO₂, mais do que um ano inteiro de condução cuidadosa num pequeno carro a gasolina.",
     pdfTakeawaysMedium:
       "Está aproximadamente na média do país. A alavanca dominante é mexer numa das três grandes categorias: dieta (carne vermelha para base vegetal), viagens (um voo de longo curso a menos) ou casa (isolar e eletrificar o aquecimento).",
     pdfTakeawaysLow:

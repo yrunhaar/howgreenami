@@ -55,7 +55,7 @@ export const ja: Dictionary = {
     verdictAboveWorld: "世界平均を上回る",
     verdictHighest: "一人あたり排出量の上位",
     bodyTemplate:
-      "{country} は一人あたり年間 {value} tCO2 を排出しており、{worldComparison}、{parisComparison}。一人あたり排出量で {total} カ国中 {rank} 位です。",
+      "{country} は一人あたり年間 {value} t CO₂ を排出しており、{worldComparison}、{parisComparison}。一人あたり排出量で {total} カ国中 {rank} 位です。",
     bodyMultiplierAbove: "世界平均の {factor} 倍",
     bodyMultiplierBelow: "世界平均の {factor} 分の 1",
     bodyParisAbove: "2030 年パリ目標の {factor} 倍",
@@ -75,7 +75,7 @@ export const ja: Dictionary = {
     liveGridLabel: "現在値（英国の電力網）",
     historyHeading: "{country} の排出量の推移",
     historyBodyTemplate:
-      "{country} の一人あたり排出量は {peakYear} 年に {peakValue} tCO2 でピークに達しました。現在：{todayValue} tCO2。{trend} 同じ期間に世界平均は {worldYear} 年の {worldStart} tCO2 から現在の {worldToday} tCO2 まで変化しました。",
+      "{country} の一人あたり排出量は {peakYear} 年に {peakValue} t CO₂ でピークに達しました。現在：{todayValue} t CO₂。{trend} 同じ期間に世界平均は {worldYear} 年の {worldStart} t CO₂ から現在の {worldToday} t CO₂ まで変化しました。",
     historyTrendDropTemplate: "{startYear} 年以来 {pct}% 減少しています。",
     historyTrendRiseTemplate: "{startYear} 年以来 {pct}% 増加しています。",
     historyTrendFlat: "期間を通じてほぼ横ばいです。",
@@ -88,7 +88,7 @@ export const ja: Dictionary = {
     intro:
       "短い4ステップです。わからないところは飛ばしてください。デフォルト値はお住まいの国の典型的なライフスタイルを反映しています。",
     stepLabel: "ステップ {current} / {total}",
-    anchorLine: "目安：世界平均 {avg} tCO2/年 · パリ協定に整合する2030年水準：{paris} tCO2/年。",
+    anchorLine: "目安：世界平均 {avg} t CO₂/年 · パリ協定に整合する2030年水準：{paris} t CO₂/年。",
     steps: {
       diet: "食生活",
       transport: "移動",
@@ -203,7 +203,7 @@ export const ja: Dictionary = {
     heading: "舞台裏の数字",
     worldAverageLabel: "世界平均",
     parisLabel: "パリ協定目標",
-    perCapitaUnit: "tCO2 / 人 / 年",
+    perCapitaUnit: "t CO₂ / 人 / 年",
   },
   chart: {
     historicalHeading: "一人当たり CO2 の推移",
@@ -259,7 +259,7 @@ export const ja: Dictionary = {
     buildDateTemplate: "データ更新日 {date}",
   },
   common: {
-    tonsCO2Unit: "tCO2",
+    tonsCO2Unit: "t CO₂",
     perPersonPerYear: "1人あたり年間",
     loading: "読み込み中. .",
     errorTitle: "問題が発生しました",
@@ -276,7 +276,7 @@ export const ja: Dictionary = {
     footer: "howgreenami.org",
     cover: {
       heading: "あなたの年間カーボンフットプリント",
-      subhead: "年間 {tons} tCO2",
+      subhead: "年間 {tons} t CO₂",
     },
     summary: {
       heading: "サマリー",
@@ -320,7 +320,7 @@ export const ja: Dictionary = {
       title: "レポートを作成する",
       subtitle: "国を選び、年間トン数を入力してください。残りはこちらで処理します。",
       countryLabel: "国",
-      tonsLabel: "あなたの年間排出量 (tCO2)",
+      tonsLabel: "あなたの年間排出量 (t CO₂)",
       tonsHelp: "計算機をすでに使用された場合、上に数値が表示されています。そうでなければ代表的な値を選ぶか、まずホームページの計算機をお使いください。",
       generateButton: "PDF を作成",
       generatingButton: "作成中...",
@@ -332,9 +332,9 @@ export const ja: Dictionary = {
     pdfPercentileLeadIn: "あなたの排出量",
     pdfPercentilePopulation: "年間 CO2 換算トン",
     pdfCoverNarrativeAboveTemplate:
-      "あなたの年間 {tons} tCO2 のフットプリントは、世界一人あたり平均の {factor} 倍、2030 年パリ協定予算の {parisFactor} 倍にあたります。以下のページでは、排出がどこから来るのか、国境を越えた比較、そして数字を最も動かす要因を分解します。",
+      "あなたの年間 {tons} t CO₂ のフットプリントは、世界一人あたり平均の {factor} 倍、2030 年パリ協定予算の {parisFactor} 倍にあたります。以下のページでは、排出がどこから来るのか、国境を越えた比較、そして数字を最も動かす要因を分解します。",
     pdfCoverNarrativeBelowTemplate:
-      "あなたの年間 {tons} tCO2 のフットプリントは、世界一人あたり平均を下回っています。以下のページではカテゴリー別の内訳、世界における自国の位置、そしてさらに数字を下げるために何が効くかを示します。",
+      "あなたの年間 {tons} t CO₂ のフットプリントは、世界一人あたり平均を下回っています。以下のページではカテゴリー別の内訳、世界における自国の位置、そしてさらに数字を下げるために何が効くかを示します。",
     pdfSection1Title: "あなたの位置",
     pdfSection1Body:
       "3 つの基準線があります。2030 年パリ協定対応の個人予算、世界一人あたり平均、そしてあなたの国の一人あたり平均です。あなたの数値はその横にプロットされます。",
@@ -356,14 +356,14 @@ export const ja: Dictionary = {
     pdfHistoricalBody:
       "Our World in Data に領域排出量の記録がある期間における、あなたの国の一人あたり CO2 です。線が高いほど一人あたりの排出量が多いことを意味します。",
     pdfHistoricalInsightTemplate:
-      "{country} の一人あたり排出量は {firstYear} 年に {firstValue} tCO2 でした。{lastYear} 年には {lastValue} tCO2。期間中に一人あたり {direction} {magnitude} tCO2 の変化です。",
+      "{country} の一人あたり排出量は {firstYear} 年に {firstValue} t CO₂ でした。{lastYear} 年には {lastValue} t CO₂。期間中に一人あたり {direction} {magnitude} t CO₂ の変化です。",
     pdfHistoricalNoData:
       "この国には長期の歴史的シリーズがありません。上記の国別比較とスナップショットのページは引き続き有効です。",
     pdfTakeawaysTitle: "実際に数字を動かすもの",
     pdfTakeawaysIntro:
       "あなたのスナップショットに対する個人的な読み解きです。アクションは難易度ではなく、努力あたりの CO2 削減量で大まかに並べています。",
     pdfTakeawaysHigh:
-      "あなたは国の平均をかなり上回っています。最大の単一のレバーはほぼ確実に飛行機です。大西洋横断の往復 1 回で 1.6 tCO2、小型ガソリン車を 1 年丁寧に運転するよりも多い量です。",
+      "あなたは国の平均をかなり上回っています。最大の単一のレバーはほぼ確実に飛行機です。大西洋横断の往復 1 回で 1.6 t CO₂、小型ガソリン車を 1 年丁寧に運転するよりも多い量です。",
     pdfTakeawaysMedium:
       "あなたはおおよそ国の平均にいます。ここから効くのは、3 つの大きなカテゴリーのいずれかを動かすことです。食事 (赤身肉から植物性へ)、移動 (長距離フライト 1 回を見送る)、住まい (断熱と暖房の電化)。",
     pdfTakeawaysLow:

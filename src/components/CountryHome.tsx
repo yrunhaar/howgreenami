@@ -152,7 +152,7 @@ export default function CountryHome({ country }: Props) {
               size="card"
               eyebrow={t.country.statPerCapitaLabel}
               value={fmtNumber(locale, country.perCapitaCO2, 1)}
-              unit="tCO2"
+              unit="t CO₂"
               sentence={heroSentence}
               source={badge("owid-co2", country.co2Year)}
               actions={<ShareSheet url={pageUrl} title={interpolate(t.country.headlineTemplate, { country: localeName })} text={heroSentence} copy={ui} variant="ghost" />}
@@ -164,10 +164,10 @@ export default function CountryHome({ country }: Props) {
           <Stat label={t.country.statTotalLabel} value={`${fmtNumber(locale, country.totalMtCO2)} Mt`} sub={interpolate(t.country.statTotalSub, { population: fmtNumber(locale, country.population / 1_000_000, 1) })} />
           <Stat label={t.country.statGridLabel} value={`${fmtNumber(locale, country.gridIntensityGCO2PerKWh)} g/kWh`} sub={t.country.statGridSub} />
           {country.consumptionCO2PerCapita !== null && (
-            <Stat label={t.country.statConsumptionLabel} value={`${fmtNumber(locale, country.consumptionCO2PerCapita, 1)} tCO2`} sub={t.country.statConsumptionSub} />
+            <Stat label={t.country.statConsumptionLabel} value={`${fmtNumber(locale, country.consumptionCO2PerCapita, 1)} t CO₂`} sub={t.country.statConsumptionSub} />
           )}
           {country.ghgPerCapita !== null && (
-            <Stat label={t.country.statGhgLabel} value={`${fmtNumber(locale, country.ghgPerCapita, 1)} tCO2e`} sub={t.country.statGhgSub} />
+            <Stat label={t.country.statGhgLabel} value={`${fmtNumber(locale, country.ghgPerCapita, 1)} t CO₂e`} sub={t.country.statGhgSub} />
           )}
         </dl>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
@@ -273,7 +273,7 @@ function HistoricalSparkline({
       viewBox={`0 0 ${W} ${H}`}
       className="w-full h-auto mt-4"
       role="img"
-      aria-label={`${countryName}: ${minYear}-${maxYear}, ${fmtNumber(locale, series[0].perCapitaCO2, 1)} → ${fmtNumber(locale, series[series.length - 1].perCapitaCO2, 1)} tCO2`}
+      aria-label={`${countryName}: ${minYear}-${maxYear}, ${fmtNumber(locale, series[0].perCapitaCO2, 1)} → ${fmtNumber(locale, series[series.length - 1].perCapitaCO2, 1)} t CO₂`}
     >
       <line
         x1={PAD.left}

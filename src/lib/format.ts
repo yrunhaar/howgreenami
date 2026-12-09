@@ -1,5 +1,5 @@
 /**
- * Locale-aware formatters for numbers, percentages, and tCO2 quantities.
+ * Locale-aware formatters for numbers, percentages, and t CO₂ quantities.
  */
 
 import type { LocaleCode } from "@family/i18n/locales";
@@ -19,7 +19,7 @@ function bcp47(locale: LocaleCode): string {
   return LOCALE_TO_BCP47[locale];
 }
 
-/** Format a number as a tCO2 figure with one decimal place. */
+/** Format a number as a t CO₂ figure with one decimal place. */
 export function formatTons(value: number, locale: LocaleCode = "en"): string {
   return new Intl.NumberFormat(bcp47(locale), {
     minimumFractionDigits: 1,

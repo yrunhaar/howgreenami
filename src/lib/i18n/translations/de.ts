@@ -55,7 +55,7 @@ export const de: Dictionary = {
     verdictAboveWorld: "Über dem Weltdurchschnitt",
     verdictHighest: "Unter den höchsten Pro-Kopf-Emittenten",
     bodyTemplate:
-      "{country} emittiert {value} tCO2 pro Person und Jahr, {worldComparison}, und {parisComparison}. Platz {rank} von {total} Ländern nach Pro-Kopf-Emissionen.",
+      "{country} emittiert {value} t CO₂ pro Person und Jahr, {worldComparison}, und {parisComparison}. Platz {rank} von {total} Ländern nach Pro-Kopf-Emissionen.",
     bodyMultiplierAbove: "{factor}× der Weltdurchschnitt",
     bodyMultiplierBelow: "{factor}× weniger als der Weltdurchschnitt",
     bodyParisAbove: "{factor}× das Paris-konforme Ziel für 2030",
@@ -75,7 +75,7 @@ export const de: Dictionary = {
     liveGridLabel: "Aktuell (GB-Netz)",
     historyHeading: "Wie sich die Emissionen in {country} im Lauf der Zeit verändert haben",
     historyBodyTemplate:
-      "Die Pro-Kopf-Emissionen in {country} erreichten in {peakYear} mit {peakValue} tCO2 ihren Höchststand. Heute: {todayValue} tCO2. {trend} Der Weltdurchschnitt im gleichen Zeitraum stieg von {worldStart} tCO2 in {worldYear} auf {worldToday} tCO2 heute.",
+      "Die Pro-Kopf-Emissionen in {country} erreichten in {peakYear} mit {peakValue} t CO₂ ihren Höchststand. Heute: {todayValue} t CO₂. {trend} Der Weltdurchschnitt im gleichen Zeitraum stieg von {worldStart} t CO₂ in {worldYear} auf {worldToday} t CO₂ heute.",
     historyTrendDropTemplate: "Das ist ein Rückgang von {pct}% seit {startYear}.",
     historyTrendRiseTemplate: "Das ist ein Anstieg von {pct}% seit {startYear}.",
     historyTrendFlat: "Im Zeitraum weitgehend stabil.",
@@ -88,7 +88,7 @@ export const de: Dictionary = {
     intro:
       "Vier kurze Schritte. Überspringen Sie, was Sie nicht wissen. Die Voreinstellungen entsprechen einem typischen Lebensstil in Ihrem Land.",
     stepLabel: "Schritt {current} von {total}",
-    anchorLine: "Richtwert: Weltdurchschnitt {avg} tCO2/Jahr · Paris-konform 2030: {paris} tCO2/Jahr.",
+    anchorLine: "Richtwert: Weltdurchschnitt {avg} t CO₂/Jahr · Paris-konform 2030: {paris} t CO₂/Jahr.",
     steps: {
       diet: "Ernährung",
       transport: "Verkehr",
@@ -203,7 +203,7 @@ export const de: Dictionary = {
     heading: "Die Zahlen dahinter",
     worldAverageLabel: "Weltdurchschnitt",
     parisLabel: "Paris-konformes Ziel",
-    perCapitaUnit: "tCO2 pro Person/Jahr",
+    perCapitaUnit: "t CO₂ pro Person/Jahr",
   },
   chart: {
     historicalHeading: "Pro-Kopf-CO2 im Zeitverlauf",
@@ -259,7 +259,7 @@ export const de: Dictionary = {
     buildDateTemplate: "Daten Stand {date}",
   },
   common: {
-    tonsCO2Unit: "tCO2",
+    tonsCO2Unit: "t CO₂",
     perPersonPerYear: "pro Person und Jahr",
     loading: "Lädt. .",
     errorTitle: "Etwas ist schiefgelaufen",
@@ -276,7 +276,7 @@ export const de: Dictionary = {
     footer: "howgreenami.org",
     cover: {
       heading: "Ihr jährlicher CO2-Fußabdruck",
-      subhead: "{tons} tCO2 pro Jahr",
+      subhead: "{tons} t CO₂ pro Jahr",
     },
     summary: {
       heading: "Zusammenfassung",
@@ -320,7 +320,7 @@ export const de: Dictionary = {
       title: "Bericht erstellen",
       subtitle: "Wählen Sie ein Land, geben Sie Ihre jährlichen Tonnen ein, den Rest erledigen wir.",
       countryLabel: "Land",
-      tonsLabel: "Ihre jährlichen Emissionen (tCO2)",
+      tonsLabel: "Ihre jährlichen Emissionen (t CO₂)",
       tonsHelp: "Wenn Sie den Rechner verwendet haben, steht Ihre Zahl oben. Andernfalls wählen Sie einen repräsentativen Wert oder nutzen zuerst den Rechner auf der Startseite.",
       generateButton: "PDF erstellen",
       generatingButton: "Wird erstellt...",
@@ -332,9 +332,9 @@ export const de: Dictionary = {
     pdfPercentileLeadIn: "Sie emittieren",
     pdfPercentilePopulation: "Tonnen CO2-Äquivalent pro Jahr",
     pdfCoverNarrativeAboveTemplate:
-      "Ihr jährlicher Fußabdruck von {tons} tCO2 liegt {factor}× über dem weltweiten Pro-Kopf-Durchschnitt und {parisFactor}× über dem Paris-konformen 2030-Budget. Die folgenden Seiten zeigen, woher Ihre Emissionen stammen, wie sie über Ländergrenzen hinweg verglichen werden und was die Zahl am stärksten verändert.",
+      "Ihr jährlicher Fußabdruck von {tons} t CO₂ liegt {factor}× über dem weltweiten Pro-Kopf-Durchschnitt und {parisFactor}× über dem Paris-konformen 2030-Budget. Die folgenden Seiten zeigen, woher Ihre Emissionen stammen, wie sie über Ländergrenzen hinweg verglichen werden und was die Zahl am stärksten verändert.",
     pdfCoverNarrativeBelowTemplate:
-      "Ihr jährlicher Fußabdruck von {tons} tCO2 liegt unter dem weltweiten Pro-Kopf-Durchschnitt. Die folgenden Seiten zeigen Ihre Kategorienaufteilung, wo Ihr Land im globalen Bild steht und was die Zahl noch weiter senken würde.",
+      "Ihr jährlicher Fußabdruck von {tons} t CO₂ liegt unter dem weltweiten Pro-Kopf-Durchschnitt. Die folgenden Seiten zeigen Ihre Kategorienaufteilung, wo Ihr Land im globalen Bild steht und was die Zahl noch weiter senken würde.",
     pdfSection1Title: "Wo Sie stehen",
     pdfSection1Body:
       "Drei Referenzlinien: das Paris-konforme persönliche Budget für 2030, der weltweite Pro-Kopf-Durchschnitt und der Pro-Kopf-Durchschnitt Ihres Landes. Ihre Zahl wird daneben dargestellt.",
@@ -356,14 +356,14 @@ export const de: Dictionary = {
     pdfHistoricalBody:
       "Pro-Kopf-CO2 in Ihrem Land über den Zeitraum, für den Our World in Data territoriale Emissionsdaten vorliegen. Eine höhere Linie bedeutet höhere Pro-Kopf-Emissionen.",
     pdfHistoricalInsightTemplate:
-      "Die Pro-Kopf-Emissionen in {country} betrugen {firstValue} tCO2 im Jahr {firstYear}. Bis {lastYear}: {lastValue} tCO2. {direction} {magnitude} tCO2 pro Person im Zeitraum.",
+      "Die Pro-Kopf-Emissionen in {country} betrugen {firstValue} t CO₂ im Jahr {firstYear}. Bis {lastYear}: {lastValue} t CO₂. {direction} {magnitude} t CO₂ pro Person im Zeitraum.",
     pdfHistoricalNoData:
       "Keine langfristige historische Reihe für dieses Land verfügbar. Die Länder- und Snapshot-Seiten oben gelten weiterhin.",
     pdfTakeawaysTitle: "Was die Zahl wirklich bewegt",
     pdfTakeawaysIntro:
       "Persönliche Lesart Ihrer Momentaufnahme. Maßnahmen ungefähr nach Wirkung pro Aufwand sortiert, nicht nach Bequemlichkeit.",
     pdfTakeawaysHigh:
-      "Sie liegen deutlich über dem Landesdurchschnitt. Der größte Einzelhebel für Sie ist mit ziemlicher Sicherheit das Fliegen: ein einziger Transatlantik-Hin- und Rückflug entspricht 1,6 tCO2, mehr als ein ganzes Jahr sparsames Fahren mit einem kleinen Benziner.",
+      "Sie liegen deutlich über dem Landesdurchschnitt. Der größte Einzelhebel für Sie ist mit ziemlicher Sicherheit das Fliegen: ein einziger Transatlantik-Hin- und Rückflug entspricht 1,6 t CO₂, mehr als ein ganzes Jahr sparsames Fahren mit einem kleinen Benziner.",
     pdfTakeawaysMedium:
       "Sie liegen ungefähr im Landesdurchschnitt. Der dominante Hebel besteht darin, eine der drei großen Kategorien zu verschieben: Ernährung (rotes Fleisch zu pflanzlich), Reisen (ein Langstreckenflug weniger) oder Zuhause (dämmen und Heizung elektrifizieren).",
     pdfTakeawaysLow:

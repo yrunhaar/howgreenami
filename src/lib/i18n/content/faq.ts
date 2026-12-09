@@ -69,7 +69,7 @@ const en: FaqContent = {
     {
       question: "Is going vegan really the biggest move?",
       answer: [
-        "For diet, yes (meat-heavy to vegan saves about 2.3 tCO2/yr). But for an average European, a single skipped long-haul flight saves about as much as a full year vegan. Insulating a leaky house and switching to a heat pump is bigger than either.",
+        "For diet, yes (meat-heavy to vegan saves about 2.3 t CO₂/yr). But for an average European, a single skipped long-haul flight saves about as much as a full year vegan. Insulating a leaky house and switching to a heat pump is bigger than either.",
         "The biggest leverage usually lives in housing and air travel, not the dinner plate.",
       ],
     },
@@ -141,7 +141,7 @@ const es: FaqContent = {
     {
       question: "¿Hacerse vegano es realmente el mayor cambio?",
       answer: [
-        "Para la dieta, sí (pasar de mucha carne a vegano ahorra unos 2,3 tCO2/año). Pero para un europeo medio, dejar de hacer un solo vuelo de largo recorrido ahorra aproximadamente lo mismo que un año entero siendo vegano. Aislar una casa con fugas y cambiar a una bomba de calor es mayor que cualquiera de los dos.",
+        "Para la dieta, sí (pasar de mucha carne a vegano ahorra unos 2,3 t CO₂/año). Pero para un europeo medio, dejar de hacer un solo vuelo de largo recorrido ahorra aproximadamente lo mismo que un año entero siendo vegano. Aislar una casa con fugas y cambiar a una bomba de calor es mayor que cualquiera de los dos.",
         "La mayor palanca suele estar en la vivienda y los viajes en avión, no en el plato.",
       ],
     },
@@ -213,7 +213,7 @@ const de: FaqContent = {
     {
       question: "Ist Veganerwerden wirklich der größte Hebel?",
       answer: [
-        "Bei der Ernährung ja (von viel Fleisch zu vegan spart etwa 2,3 tCO2/Jahr). Aber für eine durchschnittliche Europäerin oder einen durchschnittlichen Europäer spart ein einziger ausgelassener Langstreckenflug ungefähr so viel wie ein ganzes Jahr vegan. Ein zugiges Haus zu dämmen und auf eine Wärmepumpe umzusteigen, ist größer als beides.",
+        "Bei der Ernährung ja (von viel Fleisch zu vegan spart etwa 2,3 t CO₂/Jahr). Aber für eine durchschnittliche Europäerin oder einen durchschnittlichen Europäer spart ein einziger ausgelassener Langstreckenflug ungefähr so viel wie ein ganzes Jahr vegan. Ein zugiges Haus zu dämmen und auf eine Wärmepumpe umzusteigen, ist größer als beides.",
         "Der größte Hebel liegt meist in Wohnen und Flugreisen, nicht auf dem Teller.",
       ],
     },
@@ -285,7 +285,7 @@ const fr: FaqContent = {
     {
       question: "Devenir végétalien est-il vraiment le plus gros levier ?",
       answer: [
-        "Pour l'alimentation, oui (passer d'une alimentation très carnée au végétalisme épargne environ 2,3 tCO2/an). Mais pour une Européenne ou un Européen moyen, un seul vol long-courrier auquel on renonce épargne à peu près autant qu'une année entière de végétalisme. Isoler une maison passoire et passer à une pompe à chaleur est plus important que l'un comme l'autre.",
+        "Pour l'alimentation, oui (passer d'une alimentation très carnée au végétalisme épargne environ 2,3 t CO₂/an). Mais pour une Européenne ou un Européen moyen, un seul vol long-courrier auquel on renonce épargne à peu près autant qu'une année entière de végétalisme. Isoler une maison passoire et passer à une pompe à chaleur est plus important que l'un comme l'autre.",
         "Le plus grand levier se trouve généralement dans le logement et les voyages en avion, pas dans l'assiette.",
       ],
     },
@@ -357,7 +357,7 @@ const it: FaqContent = {
     {
       question: "Diventare vegano è davvero la mossa più importante?",
       answer: [
-        "Per la dieta, sì (passare da molta carne a vegano risparmia circa 2,3 tCO2/anno). Ma per un europeo medio, un singolo volo a lungo raggio evitato risparmia circa quanto un intero anno da vegano. Isolare una casa colabrodo e passare a una pompa di calore pesa più di entrambi.",
+        "Per la dieta, sì (passare da molta carne a vegano risparmia circa 2,3 t CO₂/anno). Ma per un europeo medio, un singolo volo a lungo raggio evitato risparmia circa quanto un intero anno da vegano. Isolare una casa colabrodo e passare a una pompa di calore pesa più di entrambi.",
         "La leva più grande di solito sta nell'abitazione e nei viaggi aerei, non nel piatto.",
       ],
     },
@@ -429,7 +429,7 @@ const pt: FaqContent = {
     {
       question: "Tornar-se vegano é mesmo o maior passo?",
       answer: [
-        "Para a dieta, sim (passar de muita carne para vegano poupa cerca de 2,3 tCO2/ano). Mas para um europeu médio, deixar de fazer um único voo de longo curso poupa aproximadamente tanto como um ano inteiro vegano. Isolar uma casa com fugas e mudar para uma bomba de calor pesa mais do que ambos.",
+        "Para a dieta, sim (passar de muita carne para vegano poupa cerca de 2,3 t CO₂/ano). Mas para um europeu médio, deixar de fazer um único voo de longo curso poupa aproximadamente tanto como um ano inteiro vegano. Isolar uma casa com fugas e mudar para uma bomba de calor pesa mais do que ambos.",
         "A maior alavanca costuma estar na habitação e nas viagens aéreas, não no prato.",
       ],
     },
@@ -501,7 +501,7 @@ const ja: FaqContent = {
     {
       question: "ヴィーガンになるのが本当に最大の手段ですか？",
       answer: [
-        "食事に関しては、はい (多肉食からヴィーガンへの転換で年間およそ 2.3 tCO2 の削減です)。しかし平均的な欧州人にとって、長距離フライトを 1 回見送るだけで、ヴィーガンとして過ごす 1 年とほぼ同じ削減量になります。隙間風だらけの家を断熱しヒートポンプに切り替えることは、いずれよりも大きな効果があります。",
+        "食事に関しては、はい (多肉食からヴィーガンへの転換で年間およそ 2.3 t CO₂ の削減です)。しかし平均的な欧州人にとって、長距離フライトを 1 回見送るだけで、ヴィーガンとして過ごす 1 年とほぼ同じ削減量になります。隙間風だらけの家を断熱しヒートポンプに切り替えることは、いずれよりも大きな効果があります。",
         "最大のレバーは通常、住まいと航空移動にあり、食卓ではありません。",
       ],
     },
@@ -573,7 +573,7 @@ const zhCn: FaqContent = {
     {
       question: "改吃纯素真的是最大的一步吗？",
       answer: [
-        "就饮食而言，是的（从高肉量改为纯素，每年大约能减少 2.3 tCO2）。但对一个普通欧洲人来说，少坐一次长途飞机的减排量，就接近一整年纯素的效果。把漏风的房子做保温并改用热泵，比上述任何一项都更显著。",
+        "就饮食而言，是的（从高肉量改为纯素，每年大约能减少 2.3 t CO₂）。但对一个普通欧洲人来说，少坐一次长途飞机的减排量，就接近一整年纯素的效果。把漏风的房子做保温并改用热泵，比上述任何一项都更显著。",
         "最大的杠杆通常在住房和航空旅行里，而不在餐桌上。",
       ],
     },
