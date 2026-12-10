@@ -7,3 +7,4 @@
 {"date":"2026-12-08","dataset":"diet-scarborough","source_id":"diet-scarborough","vintage_from":null,"vintage_to":"e2023","kind":"added","changes":0,"rows":6}
 {"date":"2026-12-08","dataset":"desnz-factors","source_id":"desnz-factors","vintage_from":"e2024","vintage_to":"e2026","kind":"new-vintage","changes":0,"rows":15}
 {"date":"2026-12-08","dataset":"diet-scarborough","source_id":"diet-scarborough","vintage_from":"e2023","vintage_to":"e2023","kind":"revised","changes":6,"rows":6}
+{"date":"2026-12-10","dataset":"desnz-factors","source_id":"desnz-factors","vintage_from":"e2026","vintage_to":"e2026","kind":"revised","changes":0,"rows":15}
