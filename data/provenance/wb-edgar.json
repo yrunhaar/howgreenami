@@ -3,15 +3,15 @@
   "source_id": "wb-edgar",
   "source_url": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5",
   "licence": "CC BY 4.0",
-  "retrieved_at": "2026-12-08",
-  "checked_at": "2026-12-16",
+  "retrieved_at": "2026-12-19",
+  "checked_at": "2026-12-19",
   "latest_year": 2024,
   "vintage": "y2024",
-  "sha256": "abb4ad228beafc55bc490bb86809be0e61660a9e0b1770a7a6adb4a8ba2ea89c",
-  "snapshot_sha256": "019d81468640116ce9a4ec343cd8c0dac847a1220eff029f7dfbef6596d824f2",
+  "sha256": "09742b45bdf38e403e61b32055b9ee2e201b091c128cf23b4199dd5f950eda95",
+  "snapshot_sha256": "883e3c26d9c121e21474e9dd139f48a7ed3221e80fb296d135f1b94f456142a8",
   "rows": 203,
   "countries": 203,
   "schema_v": 1,
   "fetcher_v": 1,
-  "updated_at": "2026-12-08"
+  "updated_at": "2026-12-19"
 }
